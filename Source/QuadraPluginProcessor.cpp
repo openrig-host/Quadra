@@ -305,9 +305,10 @@ void QuadraPluginProcessor::pushEngineStateToParameters() {
 void QuadraPluginProcessor::prepareToPlay(double sampleRate,
                                           int samplesPerBlock) {
   currentSampleRate = sampleRate;
-  // Prepare all five engines up front for the largest block we will ever hand
-  // over so switching instruments live never allocates on the audio thread.
-  preparedMaxBlock = juce::jmax(8192, samplesPerBlock);
+  // Match the host's actual block size so SoundFontProcessor's layerScratch
+  // has exact length samplesPerBlock; oversized blocks are chunked in
+  // processBlock without audio-thread reallocation.
+  preparedMaxBlock = juce::jmax(1, samplesPerBlock);
   getEngine().prepare(sampleRate, preparedMaxBlock);
   getB3Organ().prepare(sampleRate, preparedMaxBlock);
   getEpPiano().prepare(sampleRate, preparedMaxBlock);
