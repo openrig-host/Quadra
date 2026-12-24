@@ -1,0 +1,168 @@
+name: Build Quadra (Windows & macOS AU/VST3/Standalone)
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    name: "Windows (x64 VST3 + Standalone with ASIO)"
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout Quadra
+        uses: actions/checkout@v4
+        with:
+          path: quadra
+
+      - name: Checkout Fanfare trunk (read-only engine & UI sources)
+        uses: actions/checkout@v4
+        with:
+          repository: openrig-host/fanfare
+          ref: trunk
+          path: fanfare
+
+      - name: Cache JUCE 8.0.12
+        id: cache-juce
+        uses: actions/cache@v4
+        with:
+          path: C:/JUCE
+          key: juce-8.0.12-win
+
+      - name: Clone JUCE 8.0.12
+        if: steps.cache-juce.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git C:/JUCE
+
+      - name: Verify bundled ASIO headers
+        shell: pwsh
+        run: |
+          $asioDir = "C:/JUCE/modules/juce_audio_devices/native/asio"
+          if (-not (Test-Path "$asioDir/asio.h")) {
+            Write-Error "Missing ASIO headers in $asioDir"
+            exit 1
+          }
+          Write-Host "ASIO headers found in $asioDir (JUCE_ASIO=1 enabled)"
+
+      - name: Configure CMake
+        shell: pwsh
+        run: |
+          cmake -S quadra -B build-win -A x64 `
+            -DJUCE_ROOT=C:/JUCE `
+            -DFANFARE_SOURCE_DIR="${{ github.workspace }}/fanfare/Source"
+
+      - name: Build Quadra (VST3, Standalone, Tests)
+        shell: pwsh
+        run: |
+          cmake --build build-win --config Release --parallel
+
+      - name: Run CTest
+        shell: pwsh
+        run: |
+          ctest --test-dir build-win -C Release --output-on-failure
+
+      - name: Stage Windows x64 Artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist-win | Out-Null
+          Copy-Item -Recurse -Force build-win/FanfareQuadra_artefacts/Release/VST3/Quadra.vst3 dist-win/
+          Copy-Item -Force build-win/FanfareQuadra_artefacts/Release/Standalone/Quadra.exe dist-win/
+
+      - name: Upload Windows x64 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quadra-Windows-x64
+          path: dist-win
+          if-no-files-found: error
+
+  build-macos:
+    name: "macOS (${{ matrix.arch }} AU + VST3 + Standalone)"
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x86_64]
+    steps:
+      - name: Checkout Quadra
+        uses: actions/checkout@v4
+        with:
+          path: quadra
+
+      - name: Checkout Fanfare trunk (read-only engine & UI sources)
+        uses: actions/checkout@v4
+        with:
+          repository: openrig-host/fanfare
+          ref: trunk
+          path: fanfare
+
+      - name: Install Ninja & ccache
+        run: brew install ninja ccache
+
+      - name: Cache ccache (${{ matrix.arch }})
+        uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/ccache
+          key: ccache-quadra-macos-${{ matrix.arch }}-${{ github.sha }}
+          restore-keys: |
+            ccache-quadra-macos-${{ matrix.arch }}-
+
+      - name: Cache JUCE 8.0.12
+        id: cache-juce
+        uses: actions/cache@v4
+        with:
+          path: ~/JUCE
+          key: juce-8.0.12-mac
+
+      - name: Clone JUCE 8.0.12
+        if: steps.cache-juce.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 8.0.12 https://github.com/juce-framework/JUCE.git ~/JUCE
+
+      - name: Configure CMake (${{ matrix.arch }})
+        run: |
+          cmake -S quadra -B build-mac -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DJUCE_ROOT="$HOME/JUCE" \
+            -DFANFARE_SOURCE_DIR="${{ github.workspace }}/fanfare/Source" \
+            -DCMAKE_OSX_ARCHITECTURES="${{ matrix.arch }}" \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+
+      - name: Build Quadra (AU, VST3, Standalone, Tests)
+        run: |
+          ccache --zero-stats
+          cmake --build build-mac --parallel 2
+          ccache --show-stats
+
+      - name: Run CTest (arm64)
+        if: matrix.arch == 'arm64'
+        run: |
+          ctest --test-dir build-mac --output-on-failure
+
+      - name: Archive macOS Bundles (${{ matrix.arch }})
+        run: |
+          mkdir -p dist-mac
+          cp -R build-mac/FanfareQuadra_artefacts/Release/AU/Quadra.component dist-mac/
+          cp -R build-mac/FanfareQuadra_artefacts/Release/VST3/Quadra.vst3 dist-mac/
+          cp -R build-mac/FanfareQuadra_artefacts/Release/Standalone/Quadra.app dist-mac/
+          tar -czf "Quadra-macOS-${{ matrix.arch }}.tar.gz" -C dist-mac .
+
+      - name: Upload macOS ${{ matrix.arch }} Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quadra-macOS-${{ matrix.arch }}
+          path: Quadra-macOS-${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
