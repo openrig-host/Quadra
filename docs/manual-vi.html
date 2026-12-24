@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.mtitle">Sổ tay Quadra - Cài đặt, Làm quen, Tự động hóa và Năm nhạc cụ</title>
+<meta name="description" content="Sổ tay chính thức của Quadra: cài đặt (VST3 / AU / Độc lập), làm quen lần chạy đầu và tour hướng dẫn, bộ chuyển nhạc cụ và toàn bộ 23 tham số tự động hóa DAW, Thư viện âm thanh dùng chung, và một chương cho từng nhạc cụ trong năm nhạc cụ." data-i18n-content="meta.mdesc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/manual-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/manual-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/manual-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/manual-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/manual-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/manual-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/manual-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/manual-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/manual-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/manual-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/manual-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/manual-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/manual-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/manual-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/manual-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/manual-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="index.html" data-i18n="m.nav.home">Trang chủ Quadra</a>
+      <a href="manual.html" data-i18n="nav.manual">Hướng dẫn</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="m.nav.language">Ngôn ngữ</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="manual.html">English</option>
+        <option data-lang="bn" data-href="manual-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="manual-de.html">Deutsch</option>
+        <option data-lang="el" data-href="manual-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="manual-es.html">Español</option>
+        <option data-lang="fr" data-href="manual-fr.html">Français</option>
+        <option data-lang="hi" data-href="manual-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="manual-hu.html">Magyar</option>
+        <option data-lang="id" data-href="manual-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="manual-it.html">Italiano</option>
+        <option data-lang="ja" data-href="manual-ja.html">日本語</option>
+        <option data-lang="ko" data-href="manual-ko.html">한국어</option>
+        <option data-lang="ms" data-href="manual-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="manual-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="manual-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="manual-pl.html">Polski</option>
+        <option data-lang="pt" data-href="manual-pt.html">Português</option>
+        <option data-lang="ru" data-href="manual-ru.html">Русский</option>
+        <option data-lang="th" data-href="manual-th.html">ไทย</option>
+        <option data-lang="tl" data-href="manual-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="manual-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="manual-uk.html">Українська</option>
+        <option selected data-lang="vi" data-href="manual-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="manual-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap manual-layout">
+
+<nav class="toc" aria-label="Mục lục" data-i18n-aria="m.toc.aria">
+  <h2 data-i18n="m.toc.title">Mục lục</h2>
+  <input class="filter" type="search" placeholder="Lọc chương..." data-i18n-placeholder="m.toc.filter" aria-label="Lọc chương" data-i18n-aria="m.toc.filterAria">
+  <ol>
+    <li><a href="#ch1" data-i18n="m.ch1.title">1. Cài đặt</a></li>
+    <li><a href="#ch2" data-i18n="m.ch2.title">2. Làm quen &amp; Tour hướng dẫn</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Bộ chuyển nhạc cụ &amp; Tự động hóa DAW</a></li>
+    <li><a href="#ch4" data-i18n="m.ch4.title">4. Thư viện âm thanh dùng chung &amp; Fanfare Live</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Workstation Quadra SF2/SFZ</a></li>
+    <li><a href="#ch6" data-i18n="m.ch6.title">6. Organ tonewheel B3</a></li>
+    <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
+    <li><a href="#ch8" data-i18n="m.ch8.title">8. Synth Poloshirt FM</a></li>
+    <li><a href="#ch9" data-i18n="m.ch9.title">9. Synth Hairspray VA</a></li>
+  </ol>
+</nav>
+
+<article class="manual-body">
+
+<section id="ch1">
+  <h2><span class="anch">01</span><span data-i18n="m.ch1.title">1. Cài đặt</span></h2>
+  <p data-i18n="ch1.intro">Quadra có ba định dạng. Bên trong DAW, dùng định dạng plugin mà host của bạn hỗ trợ; dùng riêng lẻ thì dùng app độc lập.</p>
+  <h3 data-i18n="ch1.win">Windows</h3>
+  <ul>
+    <li data-i18n="ch1.win.vst3">VST3: copy Quadra.vst3 vào thư mục VST3 của bạn (thường là C:\Program Files\Common Files\VST3) rồi quét lại plugin trong DAW.</li>
+    <li data-i18n="ch1.win.exe">Độc lập: chạy Quadra.exe. Lần chạy đầu, wizard làm quen giúp bạn chọn thiết bị audio ASIO hoặc WASAPI, buffer size và keyboard MIDI.</li>
+  </ul>
+  <h3 data-i18n="ch1.mac">macOS</h3>
+  <ul>
+    <li data-i18n="ch1.mac.au">AU: cài Quadra.component vào ~/Library/Audio/Plug-Ins/Components (hoặc /Library/Audio/Plug-Ins/Components cho mọi user), rồi quét lại trong DAW.</li>
+    <li data-i18n="ch1.mac.vst3">VST3: cài Quadra.vst3 vào ~/Library/Audio/Plug-Ins/VST3.</li>
+    <li data-i18n="ch1.mac.app">Độc lập: mở Quadra.app. Audio macOS chạy trên CoreAudio; hãy chấp nhận prompt Gatekeeper khi mở lần đầu nếu macOS hỏi.</li>
+  </ul>
+  <p class="dim" data-i18n="ch1.note">Mọi định dạng dùng chung một bản cài không cần license - không có activation, tài khoản hay dongle ở bất kỳ bước nào.</p>
+</section>
+
+<section id="ch2">
+  <h2><span class="anch">02</span><span data-i18n="m.ch2.title">2. Làm quen &amp; Tour hướng dẫn</span></h2>
+  <p data-i18n="ch2.intro">Lần đầu mở editor Quadra, wizard thiết lập 3 bước sẽ hiện ra. Bạn có thể mở lại bất cứ lúc nào từ nút Setup ở footer.</p>
+  <h3 data-i18n="ch2.step1.t">Bước 1 - Ngôn ngữ</h3>
+  <p data-i18n="ch2.step1.b">Chọn ngôn ngữ hiển thị từ 24 ngôn ngữ giao diện đi kèm. Bạn có thể đổi bất cứ lúc nào từ menu ngôn ngữ ở footer; lựa chọn được ghi nhớ.</p>
+  <h3 data-i18n="ch2.step2.t">Bước 2 - Audio &amp; MIDI</h3>
+  <p data-i18n="ch2.step2.b">Trong app độc lập, chọn thiết bị audio out, sample rate, buffer size và MIDI input. Bên trong DAW, bước này giải thích rằng track host quản lý routing, sample rate và MIDI thay bạn.</p>
+  <h3 data-i18n="ch2.step3.t">Bước 3 - Thư viện âm thanh miễn phí</h3>
+  <p data-i18n="ch2.step3.b">Chọn thư mục cho Thư viện âm thanh và xếp hàng hai gói khởi đầu miễn phí an toàn thương mại (tổng khoảng 2 GB). Tải chạy ngầm với tiến độ trực tiếp trong lúc bạn chơi; có sẵn xác minh SHA-256, tiếp tục và hủy.</p>
+  <figure>
+    <img src="assets/img/quadra_downloads_v2.jpg" alt="Trình quản lý tải Thư viện âm thanh với tiến độ trực tiếp" data-i18n-alt="ch2.dl.alt" loading="lazy">
+    <figcaption data-i18n="ch2.dl.cap">Tải Thư viện âm thanh chạy ngầm với tiến độ trực tiếp.</figcaption>
+  </figure>
+  <p data-i18n="ch2.packs">Các gói là Fanfare Core v1.0 (~922 MB) và Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0). B3 Organ, Electric Piano, Poloshirt FM và Hairspray VA chạy ngay mà không cần tải gì.</p>
+  <p class="dim" data-i18n="ch2.reopen">Xong thiết lập sớm? Mở lại wizard bất cứ lúc nào bằng nút Setup ở footer - lựa chọn của bạn được ghi nhớ.</p>
+  <h3 data-i18n="ch2.tour.t">Tour hướng dẫn 7 điểm dừng</h3>
+  <p data-i18n="ch2.tour.b">Cuối phần làm quen (hoặc bất cứ lúc nào qua nút Tour ở footer), tour spotlight tương tác sẽ giới thiệu plugin. Dùng phím mũi tên hoặc nút Back / Next; Esc để đóng.</p>
+  <ol>
+    <li data-i18n="ch2.tour.s1">Điểm dừng 1: thanh chuyển nhạc cụ 5-in-1</li>
+    <li data-i18n="ch2.tour.s2">Điểm dừng 2: mặt đàn workstation Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s3">Điểm dừng 3: organ tonewheel B3 và Leslie 122</li>
+    <li data-i18n="ch2.tour.s4">Điểm dừng 4: electric piano Rhodes &amp; Wurlitzer</li>
+    <li data-i18n="ch2.tour.s5">Điểm dừng 5: synth FM 6-op Poloshirt</li>
+    <li data-i18n="ch2.tour.s6">Điểm dừng 6: synth virtual analog Hairspray</li>
+    <li data-i18n="ch2.tour.s7">Điểm dừng 7: footer - Setup, Tour và 24 ngôn ngữ</li>
+  </ol>
+</section>
+
+<section id="ch3">
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Bộ chuyển nhạc cụ &amp; Tự động hóa DAW</span></h2>
+  <p data-i18n="ch3.intro">Thanh trên cùng của editor chuyển giữa năm nhạc cụ. Cùng công tắc đó lộ ra DAW dưới dạng tham số Instrument, nên bạn có thể tự động hóa đổi engine từ một track.</p>
+  <p data-i18n="ch3.switch">Chuyển nhạc cụ tắt tiếng sạch engine trước - nốt không bao giờ treo. Mỗi nhạc cụ giữ trạng thái riêng, và toàn bộ trạng thái plugin được lưu cùng project.</p>
+  <p data-i18n="ch3.params">Quadra lộ ra 23 tham số tự động hóa từ host. Tên tham số bên dưới là tên nguyên văn mà DAW của bạn hiển thị.</p>
+  <table class="params">
+    <thead>
+      <tr>
+        <th data-i18n="ch3.col.param">Tham số</th>
+        <th data-i18n="ch3.col.type">Loại</th>
+        <th data-i18n="ch3.col.range">Khoảng</th>
+        <th data-i18n="ch3.col.default">Mặc định</th>
+        <th data-i18n="ch3.col.desc">Tác dụng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="pname">instrument</td><td>Choice</td><td>0-4</td><td>0 (Quadra SF2)</td><td data-i18n="ch3.p.instrument">Chọn engine đang hoạt động: Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM hoặc Hairspray VA.</td></tr>
+      <tr><td class="pname">masterGain</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.masterGain">Mức output master của toàn plugin.</td></tr>
+      <tr><td class="pname">part1Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mức mix của một phần SF2/SFZ (Part 1-4).</td></tr>
+      <tr><td class="pname">part1Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo của một phần SF2/SFZ, -1 (trái) đến +1 (phải).</td></tr>
+      <tr><td class="pname">part1Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Tắt tiếng một phần SF2/SFZ khi bật.</td></tr>
+      <tr><td class="pname">part2Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mức mix của một phần SF2/SFZ (Part 1-4).</td></tr>
+      <tr><td class="pname">part2Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo của một phần SF2/SFZ, -1 (trái) đến +1 (phải).</td></tr>
+      <tr><td class="pname">part2Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Tắt tiếng một phần SF2/SFZ khi bật.</td></tr>
+      <tr><td class="pname">part3Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mức mix của một phần SF2/SFZ (Part 1-4).</td></tr>
+      <tr><td class="pname">part3Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo của một phần SF2/SFZ, -1 (trái) đến +1 (phải).</td></tr>
+      <tr><td class="pname">part3Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Tắt tiếng một phần SF2/SFZ khi bật.</td></tr>
+      <tr><td class="pname">part4Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mức mix của một phần SF2/SFZ (Part 1-4).</td></tr>
+      <tr><td class="pname">part4Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo của một phần SF2/SFZ, -1 (trái) đến +1 (phải).</td></tr>
+      <tr><td class="pname">part4Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Tắt tiếng một phần SF2/SFZ khi bật.</td></tr>
+      <tr><td class="pname">modFxDepth</td><td>Float</td><td>0..1</td><td>0.65</td><td data-i18n="ch3.p.modFxDepth">Depth của effect modulation dùng chung (tremolo / Leslie).</td></tr>
+      <tr><td class="pname">modFxRate</td><td>Float</td><td>0..1</td><td>0.45</td><td data-i18n="ch3.p.modFxRate">Rate của effect modulation dùng chung (map tới khoảng 0.8-10 Hz).</td></tr>
+      <tr><td class="pname">reverbMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.reverbMix">Mix wet của LushReverb dùng chung.</td></tr>
+      <tr><td class="pname">delayMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.delayMix">Mix wet của delay stereo dùng chung.</td></tr>
+      <tr><td class="pname">delayTimeMs</td><td>Float</td><td>40..800 ms</td><td>320</td><td data-i18n="ch3.p.delayTimeMs">Thời gian delay tính bằng mili giây khi tempo sync tắt.</td></tr>
+      <tr><td class="pname">delaySync</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.delaySync">Khi bật, thời gian delay chạy theo tempo host dưới dạng nốt đen.</td></tr>
+      <tr><td class="pname">eqLow</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqLow">Gain băng thấp của EQ 3 băng dùng chung.</td></tr>
+      <tr><td class="pname">eqMid</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqMid">Gain băng giữa của EQ 3 băng dùng chung.</td></tr>
+      <tr><td class="pname">eqHigh</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqHigh">Gain băng cao của EQ 3 băng dùng chung.</td></tr>
+    </tbody>
+  </table>
+  <h3 data-i18n="ch3.tempo.t">Đồng bộ tempo</h3>
+  <p data-i18n="ch3.tempo.b">Delay của engine là mili giây tuyệt đối (40-800 ms). Bật Delay Tempo Sync và Quadra đổi BPM playhead của host thành delay nốt đen (60000 / BPM, kẹp trong 40-800 ms) - nên delay vẫn musical khi tempo project đổi.</p>
+  <h3 data-i18n="ch3.state.t">Gọi lại trạng thái</h3>
+  <p data-i18n="ch3.state.b">Plugin lưu toàn bộ trạng thái engine (cả bốn phần, split, pan, FX và đường dẫn SF2/SFZ đã tải) cùng tất cả 23 tham số host trong một khối. Mở lại project khôi phục mọi thứ, kể cả nhạc cụ đang chọn.</p>
+  <p class="dim" data-i18n="ch3.cc">Controller MIDI phần cứng tới được các engine qua cầu MIDI CC; workstation SF2/SFZ còn có MIDI learn từng tham số ngay trong UI.</p>
+</section>
+
+<section id="ch4">
+  <h2><span class="anch">04</span><span data-i18n="m.ch4.title">4. Thư viện âm thanh dùng chung &amp; Fanfare Live</span></h2>
+  <p data-i18n="ch4.intro">Quadra dùng chung Thư viện âm thanh và cài đặt với Fanfare Live, stage host miễn phí từ cùng dự án.</p>
+  <p data-i18n="ch4.paths">Thư viện và cài đặt nằm trong %APPDATA%\Fanfare trên Windows và ~/Library/Application Support/Fanfare trên macOS - cùng thư mục Fanfare Live dùng.</p>
+  <figure>
+    <img src="assets/img/fanfare_sounds_v2.jpg" alt="Trình duyệt Thư viện âm thanh với các gói đã cài" data-i18n-alt="ch4.lib.alt" loading="lazy">
+    <figcaption data-i18n="ch4.lib.cap">Trình duyệt Thư viện âm thanh dùng chung.</figcaption>
+  </figure>
+  <p data-i18n="ch4.p1">Vì bộ nhớ dùng chung, cài Quadra cạnh Fanfare Live không bao giờ kích hoạt lần tải ~2 GB thứ hai: pack, trạng thái làm quen và lựa chọn thư mục soundLibraryRoot đều được ghi nhớ giữa hai app.</p>
+  <p data-i18n="ch4.p2">Trình duyệt thư viện bên trong engine Quadra SF2/SFZ đọc cùng catalog và pack đã cài như stage host, gồm cả patch người dùng và trình duyệt đĩa Roland S-Series vintage tùy chọn.</p>
+  <p data-i18n="ch4.p3">Ngôn ngữ giao diện, theme và cài đặt UI cũng dùng chung (ui_settings.json), và 23 catalog ngôn ngữ giao diện được gieo vào thư mục i18n dùng chung khi mở editor lần đầu.</p>
+  <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Mới với hệ sinh thái này? Fanfare Live là stage host miễn phí nơi các nhạc cụ này ra đời.</a></p>
+</section>
+
+<section id="ch5">
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Workstation Quadra SF2/SFZ</span></h2>
+  <p data-i18n="ch5.intro">Engine Quadra SF2/SFZ là workstation SoundFont đa âm sắc 4 phần lấy cảm hứng từ các rack diễn kinh điển: dựng stack 4 lớp, split bàn phím và tổ hợp chuyển theo velocity mà không cần plugin bên thứ ba nào.</p>
+  <figure>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Performance View của workstation Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Quadra SF2: bốn khoang phần với scope, meter và thanh preset.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch5.b1">Performance View: rack phần cứng 4 khoang (Part A-D) với scope trực tiếp, VU meter, thanh preset, volume, tune và power từng phần.</li>
+    <li data-i18n="ch5.b2">Edit View: cả bốn phần trong lưới 2x2 với đồ thị envelope ADSR kéo được, cutoff/resonance filter và tuning gõ bằng click.</li>
+    <li data-i18n="ch5.b3">Học dải phím không modal: click L: hoặc H: trên một phần rồi chơi một phím để đặt điểm split; đường cong velocity (LIN / SOFT / HARD / FIX) và độ nhạy từng phần.</li>
+    <li data-i18n="ch5.b4">FX studio dùng chung: Mod FX (tắt / tremolo suitcase / Leslie 122 dual-rotor), chorus Juno, delay stereo, LushReverb và EQ 3 băng quét được với node đường cong kéo được.</li>
+    <li data-i18n="ch5.b5">Trình duyệt Thư viện âm thanh tích hợp với các gói khởi đầu miễn phí an toàn thương mại, bộ chọn preset theo nhóm và ngăn kéo patch người dùng.</li>
+    <li data-i18n="ch5.b6">Kéo thả file .sf2 / .sfz của bạn thẳng lên mặt đàn.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Edit View Quadra SF2/SFZ với bốn phần trong lưới" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit View (lưới quad 2x2).</figcaption>
+  </figure>
+</section>
+
+<section id="ch6">
+  <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Organ tonewheel B3</span></h2>
+  <p data-i18n="ch6.intro">Engine B3 mô hình hóa trọn chuỗi tín hiệu organ tonewheel trong console gỗ óc chó và đồng chải xước - không cần plugin ngoài.</p>
+  <figure>
+    <img src="assets/img/fanfare_b3_organ.jpg" alt="Console organ tonewheel B3" data-i18n-alt="ch6.alt" loading="lazy">
+    <figcaption data-i18n="ch6.cap">B3 Organ: drawbar, scanner và điều khiển Leslie dual-rotor.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch6.b1">Bộ sinh 91-tonewheel với tỷ số bánh răng chuẩn, key click, crosstalk bộ sinh (LEAK) và harmonic percussion kinh điển.</li>
+    <li data-i18n="ch6.b2">Vibrato / chorus scanner LC (V1-V3, C1-C3) với điều khiển độ sâu warble.</li>
+    <li data-i18n="ch6.b3">Preamp đèn AO-28 với drive, tone và expression swell (CC 11).</li>
+    <li data-i18n="ch6.b4">Thùng Leslie 122 / 147 / 760 dual bất đồng bộ, mở hoặc đóng, với rocker slow / fast và brake.</li>
+    <li data-i18n="ch6.b5">Phím registration đảo tùy chọn (P-KEYS) biến quãng tám dưới cùng thành các registration drawbar lập trình được.</li>
+    <li data-i18n="ch6.b6">FX studio trên máy: đường cong voicing, reverb phòng gỗ, EQ 3 băng, compression và delay ping-pong.</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="anch">07</span><span data-i18n="m.ch7.title">7. Electric Piano</span></h2>
+  <p data-i18n="ch7.intro">Engine Electric Piano mang đến hai nhạc cụ vintage mô hình vật lý - Room 73 (tine kiểu Rhodes) và Room 200A (reed kiểu Wurlitzer) - với trọn bộ FX vintage.</p>
+  <figure>
+    <img src="assets/img/hotelbar_ep.jpg" alt="Console electric piano" data-i18n-alt="ch7.alt" loading="lazy">
+    <figcaption data-i18n="ch7.cap">Electric Piano: model Rhodes và Wurlitzer với amp và FX vintage.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch7.b1">Room 73: model tine và tonebar đồng pha với bark hài, ping bell, thump keybed và attack búa.</li>
+    <li data-i18n="ch7.b2">Room 200A: model reed tĩnh điện với bark mở theo velocity, độ ngọt quãng trên và voicing loa kép tích hợp.</li>
+    <li data-i18n="ch7.b3">Hàng Tone &amp; feel: volume, tone, bark, drive, decay, đường cong velocity và độ rộng stereo.</li>
+    <li data-i18n="ch7.b4">Hàng FX vintage: tremolo stereo quang, phaser 6 tầng, chorus BBD, Leslie 122, delay ping-pong dập tape và reverb phòng.</li>
+    <li data-i18n="ch7.b5">12 preset nhà máy (Mark II Ballad, Suitcase Trem, Bark City, Wurli Leslie và hơn nữa) cộng lưu preset người dùng tức thì.</li>
+  </ul>
+</section>
+
+<section id="ch8">
+  <h2><span class="anch">08</span><span data-i18n="m.ch8.title">8. Synth Poloshirt FM</span></h2>
+  <p data-i18n="ch8.intro">Poloshirt FM là synthesizer FM kinh điển với năm topo phần cứng, editor operator sâu và 558 preset nhà máy vintage.</p>
+  <figure>
+    <img src="assets/img/coplandx_fm_synth.jpg" alt="Editor operator Poloshirt FM" data-i18n-alt="ch8.alt" loading="lazy">
+    <figcaption data-i18n="ch8.cap">Poloshirt FM: thẻ operator và sơ đồ thuật toán trực tiếp.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch8.b1">Năm topo: DX7 (6-op, 32 thuật toán), DX21/DX100 (4-op), TX81Z (4-op với 8 waveform), mode layer dual 2x4-op và dual 2x6-op.</li>
+    <li data-i18n="ch8.b2">Thẻ operator đầy đủ: rate và level envelope, output level, coarse/fine/detune, mode tần số cố định và waveform TX81Z.</li>
+    <li data-i18n="ch8.b3">Sơ đồ thuật toán trực tiếp (thuật toán 1-32) với feedback toàn cục, LFO và pitch envelope.</li>
+    <li data-i18n="ch8.b4">558 preset đã phân loại từ bank ROM DX7, DX100 và TX81Z với badge xuất xứ phần cứng.</li>
+    <li data-i18n="ch8.b5">Nhập cartridge DX7 SysEx (.syx) và lưu patch JSON.</li>
+    <li data-i18n="ch8.b6">Chorus BBD, delay stereo và LushReverb tích hợp, chỉnh riêng theo từng loại preset.</li>
+  </ul>
+</section>
+
+<section id="ch9">
+  <h2><span class="anch">09</span><span data-i18n="m.ch9.title">9. Synth Hairspray VA</span></h2>
+  <p data-i18n="ch9.intro">Hairspray VA là polysynth virtual analog 16 voice với dual oscillator, wavetable và console kim loại chải xước PERFORM / EDIT gọn.</p>
+  <figure>
+    <img src="assets/img/bleep_216_synth.jpg" alt="Synthesizer Hairspray VA" data-i18n-alt="ch9.alt" loading="lazy">
+    <figcaption data-i18n="ch9.cap">Hairspray VA: dual oscillator, wavetable và FX stereo.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch9.b1">Dual DCO với các dạng sóng analog kinh điển cộng 20 bank wavetable, level, pan, PWM, sub-oscillator và noise từng oscillator.</li>
+    <li data-i18n="ch9.b2">Filter ladder 12/24 dB với dual envelope ADSR, keyboard tracking và độ nhạy velocity.</li>
+    <li data-i18n="ch9.b3">LFO pulsing (TRI, SQR, S&amp;H, SIN) với sync free hoặc key, route được tới pitch, filter và amp.</li>
+    <li data-i18n="ch9.b4">Mode voice poly / mono / legato, portamento, unison stereo tới 6 voice có detune, và drift analog.</li>
+    <li data-i18n="ch9.b5">FX stereo: chorus BBD, delay stereo, LushReverb (room / hall / plate) và EQ 3 băng.</li>
+    <li data-i18n="ch9.b6">97 preset nhà máy trên 10 loại, compare/A-B, lưu preset người dùng và MIDI learn trên mọi điều khiển.</li>
+  </ul>
+</section>
+
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#ch1" data-i18n="m.foot.top">Về đầu trang</a>
+    <a href="index.html" data-i18n="m.foot.home">Trang chủ Quadra</a>
+    <span data-i18n="m.foot.license">Quadra là phần mềm mã nguồn mở miễn phí theo GNU GPL v3. Các chương nhạc cụ được chuyển thể từ sổ tay Fanfare Live.</span>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.mtitle">Instrukcja Quadra - Instalacja, onboarding, automatyzacja i pięć instrumentów</title>
+<meta name="description" content="Oficjalna instrukcja Quadra: instalacja (VST3 / AU / Standalone), onboarding przy pierwszym uruchomieniu i przewodnik, przełącznik instrumentów oraz wszystkie 23 parametry automatyzacji DAW, wspólna biblioteka Sound Library i rozdział dla każdego z pięciu instrumentów." data-i18n-content="meta.mdesc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/manual-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/manual-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/manual-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/manual-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/manual-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/manual-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/manual-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/manual-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/manual-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/manual-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/manual-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/manual-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/manual-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/manual-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/manual-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/manual-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="index.html" data-i18n="m.nav.home">Strona główna Quadra</a>
+      <a href="manual.html" data-i18n="nav.manual">Instrukcja</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="m.nav.language">Język</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="manual.html">English</option>
+        <option data-lang="bn" data-href="manual-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="manual-de.html">Deutsch</option>
+        <option data-lang="el" data-href="manual-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="manual-es.html">Español</option>
+        <option data-lang="fr" data-href="manual-fr.html">Français</option>
+        <option data-lang="hi" data-href="manual-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="manual-hu.html">Magyar</option>
+        <option data-lang="id" data-href="manual-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="manual-it.html">Italiano</option>
+        <option data-lang="ja" data-href="manual-ja.html">日本語</option>
+        <option data-lang="ko" data-href="manual-ko.html">한국어</option>
+        <option data-lang="ms" data-href="manual-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="manual-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="manual-pa.html">ਪੰਜਾਬੀ</option>
+        <option selected data-lang="pl" data-href="manual-pl.html">Polski</option>
+        <option data-lang="pt" data-href="manual-pt.html">Português</option>
+        <option data-lang="ru" data-href="manual-ru.html">Русский</option>
+        <option data-lang="th" data-href="manual-th.html">ไทย</option>
+        <option data-lang="tl" data-href="manual-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="manual-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="manual-uk.html">Українська</option>
+        <option data-lang="vi" data-href="manual-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="manual-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap manual-layout">
+
+<nav class="toc" aria-label="Spis treści" data-i18n-aria="m.toc.aria">
+  <h2 data-i18n="m.toc.title">Spis treści</h2>
+  <input class="filter" type="search" placeholder="Filtruj rozdziały..." data-i18n-placeholder="m.toc.filter" aria-label="Filtruj rozdziały" data-i18n-aria="m.toc.filterAria">
+  <ol>
+    <li><a href="#ch1" data-i18n="m.ch1.title">1. Instalacja</a></li>
+    <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding i przewodnik</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Przełącznik instrumentów i automatyzacja DAW</a></li>
+    <li><a href="#ch4" data-i18n="m.ch4.title">4. Wspólna biblioteka Sound Library i Fanfare Live</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Stacja robocza Quadra SF2/SFZ</a></li>
+    <li><a href="#ch6" data-i18n="m.ch6.title">6. Organy tonewheel B3</a></li>
+    <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
+    <li><a href="#ch8" data-i18n="m.ch8.title">8. Syntezator Poloshirt FM</a></li>
+    <li><a href="#ch9" data-i18n="m.ch9.title">9. Syntezator Hairspray VA</a></li>
+  </ol>
+</nav>
+
+<article class="manual-body">
+
+<section id="ch1">
+  <h2><span class="anch">01</span><span data-i18n="m.ch1.title">1. Instalacja</span></h2>
+  <p data-i18n="ch1.intro">Quadra jest dostarczany w trzech formatach. Wewnątrz DAW użyj formatu wtyczki obsługiwanego przez hosta; samodzielnie użyj aplikacji standalone.</p>
+  <h3 data-i18n="ch1.win">Windows</h3>
+  <ul>
+    <li data-i18n="ch1.win.vst3">VST3: skopiuj Quadra.vst3 do folderu VST3 (zwykle C:\Program Files\Common Files\VST3) i przeskanuj wtyczki ponownie w swoim DAW.</li>
+    <li data-i18n="ch1.win.exe">Standalone: uruchom Quadra.exe. Przy pierwszym starcie kreator onboardingowy pomoże Ci wybrać urządzenia audio ASIO lub WASAPI, rozmiar bufora i klawiaturę MIDI.</li>
+  </ul>
+  <h3 data-i18n="ch1.mac">macOS</h3>
+  <ul>
+    <li data-i18n="ch1.mac.au">AU: zainstaluj Quadra.component w ~/Library/Audio/Plug-Ins/Components (lub /Library/Audio/Plug-Ins/Components dla wszystkich użytkowników), a następnie przeskanuj ponownie w DAW.</li>
+    <li data-i18n="ch1.mac.vst3">VST3: zainstaluj Quadra.vst3 w ~/Library/Audio/Plug-Ins/VST3.</li>
+    <li data-i18n="ch1.mac.app">Standalone: otwórz Quadra.app. Audio macOS działa na CoreAudio; jeśli macOS o to poprosi, zatwierdź monit Gatekeeper przy pierwszym otwarciu.</li>
+  </ul>
+  <p class="dim" data-i18n="ch1.note">Wszystkie formaty dzielą jedną instalację bez licencji - nie ma żadnej aktywacji, konta ani dongla.</p>
+</section>
+
+<section id="ch2">
+  <h2><span class="anch">02</span><span data-i18n="m.ch2.title">2. Onboarding i przewodnik</span></h2>
+  <p data-i18n="ch2.intro">Przy pierwszym otwarciu edytora Quadra pojawia się 3-etapowy kreator konfiguracji. Możesz go ponownie otworzyć w każdej chwili przyciskiem Setup w stopce.</p>
+  <h3 data-i18n="ch2.step1.t">Krok 1 - Język</h3>
+  <p data-i18n="ch2.step1.b">Wybierz język wyświetlania spośród 24 dołączonych języków interfejsu. Możesz przełączyć w każdej chwili z menu języka w stopce; wybór jest zapamiętywany.</p>
+  <h3 data-i18n="ch2.step2.t">Krok 2 - Audio i MIDI</h3>
+  <p data-i18n="ch2.step2.b">W aplikacji standalone wybierz urządzenie wyjściowe audio, częstotliwość próbkowania, rozmiar bufora i wejście MIDI. Wewnątrz DAW ten krok wyjaśnia, że routing, częstotliwość próbkowania i MIDI zarządza zamiast tego ścieżka hosta.</p>
+  <h3 data-i18n="ch2.step3.t">Krok 3 - Darmowa biblioteka Sound Library</h3>
+  <p data-i18n="ch2.step3.b">Wybierz folder dla biblioteki Sound Library i ustaw w kolejce dwa darmowe, komercyjnie bezpieczne pakiety startowe (łącznie około 2 GB). Pobieranie działa w tle z postępem na żywo, gdy grasz; wbudowane są weryfikacja SHA-256, wznawianie i anulowanie.</p>
+  <figure>
+    <img src="assets/img/quadra_downloads_v2.jpg" alt="Menedżer pobierania Sound Library z postępem na żywo" data-i18n-alt="ch2.dl.alt" loading="lazy">
+    <figcaption data-i18n="ch2.dl.cap">Pobieranie Sound Library działa w tle z postępem na żywo.</figcaption>
+  </figure>
+  <p data-i18n="ch2.packs">Pakiety to Fanfare Core v1.0 (~922 MB) i Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0). B3 Organ, Electric Piano, Poloshirt FM i Hairspray VA działają od razu bez żadnego pobierania.</p>
+  <p class="dim" data-i18n="ch2.reopen">Skończyłeś konfigurację wcześniej? Otwórz kreator ponownie w każdej chwili przyciskiem Setup w stopce - Twoje wybory są zapamiętane.</p>
+  <h3 data-i18n="ch2.tour.t">Przewodnik z 7 przystankami</h3>
+  <p data-i18n="ch2.tour.b">Na końcu onboardingu (lub w każdej chwili przez przycisk Tour w stopce) interaktywny przewodnik spotlight przedstawia wtyczkę. Użyj klawiszy strzałek lub przycisków Wstecz / Dalej; Esc zamyka przewodnik.</p>
+  <ol>
+    <li data-i18n="ch2.tour.s1">Przystanek 1: pasek przełączania instrumentów 5-in-1</li>
+    <li data-i18n="ch2.tour.s2">Przystanek 2: panel stacji roboczej Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s3">Przystanek 3: organy tonewheel B3 i Leslie 122</li>
+    <li data-i18n="ch2.tour.s4">Przystanek 4: pianino elektryczne Rhodes &amp; Wurlitzer</li>
+    <li data-i18n="ch2.tour.s5">Przystanek 5: syntezator FM 6-op Poloshirt</li>
+    <li data-i18n="ch2.tour.s6">Przystanek 6: syntezator virtual analog Hairspray</li>
+    <li data-i18n="ch2.tour.s7">Przystanek 7: stopka - Setup, Tour i 24 języki</li>
+  </ol>
+</section>
+
+<section id="ch3">
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Przełącznik instrumentów i automatyzacja DAW</span></h2>
+  <p data-i18n="ch3.intro">Górny pasek edytora przełącza między pięcioma instrumentami. Ten sam przełącznik jest wystawiony do Twojego DAW jako parametr Instrument, więc możesz automatyzować zmiany silnika ze ścieżki.</p>
+  <p data-i18n="ch3.switch">Przełączenie instrumentu czysto wycisza poprzedni silnik - nuty nigdy nie zawisają. Każdy instrument zachowuje własny stan, a cały stan wtyczki jest zapisywany z projektem.</p>
+  <p data-i18n="ch3.params">Quadra wystawia 23 parametry automatyzowalne przez hosta. Nazwy parametrów poniżej to dosłowne nazwy widoczne w Twoim DAW.</p>
+  <table class="params">
+    <thead>
+      <tr>
+        <th data-i18n="ch3.col.param">Parametr</th>
+        <th data-i18n="ch3.col.type">Typ</th>
+        <th data-i18n="ch3.col.range">Zakres</th>
+        <th data-i18n="ch3.col.default">Domyślny</th>
+        <th data-i18n="ch3.col.desc">Co robi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="pname">instrument</td><td>Choice</td><td>0-4</td><td>0 (Quadra SF2)</td><td data-i18n="ch3.p.instrument">Wybiera aktywny silnik: Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM lub Hairspray VA.</td></tr>
+      <tr><td class="pname">masterGain</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.masterGain">Poziom wyjściowy master całej wtyczki.</td></tr>
+      <tr><td class="pname">part1Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Poziom miksu jednej partii SF2/SFZ (partie 1-4).</td></tr>
+      <tr><td class="pname">part1Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Panoram stereo jednej partii SF2/SFZ, od -1 (lewo) do +1 (prawo).</td></tr>
+      <tr><td class="pname">part1Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Wycisza jedną partię SF2/SFZ, gdy włączony.</td></tr>
+      <tr><td class="pname">part2Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Poziom miksu jednej partii SF2/SFZ (partie 1-4).</td></tr>
+      <tr><td class="pname">part2Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Panoram stereo jednej partii SF2/SFZ, od -1 (lewo) do +1 (prawo).</td></tr>
+      <tr><td class="pname">part2Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Wycisza jedną partię SF2/SFZ, gdy włączony.</td></tr>
+      <tr><td class="pname">part3Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Poziom miksu jednej partii SF2/SFZ (partie 1-4).</td></tr>
+      <tr><td class="pname">part3Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Panoram stereo jednej partii SF2/SFZ, od -1 (lewo) do +1 (prawo).</td></tr>
+      <tr><td class="pname">part3Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Wycisza jedną partię SF2/SFZ, gdy włączony.</td></tr>
+      <tr><td class="pname">part4Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Poziom miksu jednej partii SF2/SFZ (partie 1-4).</td></tr>
+      <tr><td class="pname">part4Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Panoram stereo jednej partii SF2/SFZ, od -1 (lewo) do +1 (prawo).</td></tr>
+      <tr><td class="pname">part4Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Wycisza jedną partię SF2/SFZ, gdy włączony.</td></tr>
+      <tr><td class="pname">modFxDepth</td><td>Float</td><td>0..1</td><td>0.65</td><td data-i18n="ch3.p.modFxDepth">Głębokość wspólnego efektu modulacji (tremolo / Leslie).</td></tr>
+      <tr><td class="pname">modFxRate</td><td>Float</td><td>0..1</td><td>0.45</td><td data-i18n="ch3.p.modFxRate">Szybkość wspólnego efektu modulacji (odpowiada w przybliżeniu 0.8-10 Hz).</td></tr>
+      <tr><td class="pname">reverbMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.reverbMix">Miks wet wspólnego LushReverb.</td></tr>
+      <tr><td class="pname">delayMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.delayMix">Miks wet wspólnego stereo delay.</td></tr>
+      <tr><td class="pname">delayTimeMs</td><td>Float</td><td>40..800 ms</td><td>320</td><td data-i18n="ch3.p.delayTimeMs">Czas delayu w milisekundach, gdy synchronizacja tempa jest wyłączona.</td></tr>
+      <tr><td class="pname">delaySync</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.delaySync">Gdy włączony, czas delayu podąża za tempem hosta jako ćwierćnuta.</td></tr>
+      <tr><td class="pname">eqLow</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqLow">Wzmocnienie pasma niskiego wspólnego 3-pasmowego EQ.</td></tr>
+      <tr><td class="pname">eqMid</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqMid">Wzmocnienie pasma środkowego wspólnego 3-pasmowego EQ.</td></tr>
+      <tr><td class="pname">eqHigh</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqHigh">Wzmocnienie pasma wysokiego wspólnego 3-pasmowego EQ.</td></tr>
+    </tbody>
+  </table>
+  <h3 data-i18n="ch3.tempo.t">Synchronizacja tempa</h3>
+  <p data-i18n="ch3.tempo.b">Delay silnika działa w bezwzględnych milisekundach (40-800 ms). Włącz Delay Tempo Sync, a Quadra przeliczy BPM playhead hosta na delay ćwierćnutowy (60000 / BPM, ograniczony do 40-800 ms) - dzięki czemu delaye pozostają muzyczne, gdy zmienia się tempo projektu.</p>
+  <h3 data-i18n="ch3.state.t">Przywoływanie stanu</h3>
+  <p data-i18n="ch3.state.b">Wtyczka przechowuje pełny stan silnika (wszystkie cztery partie, podziały, pan, FX i załadowane ścieżki SF2/SFZ) wraz ze wszystkimi 23 parametrami hosta w jednym bloku. Ponowne otwarcie projektu przywraca wszystko, łącznie z wybranym instrumentem.</p>
+  <p class="dim" data-i18n="ch3.cc">Sprzętowe kontrolery MIDI docierają do silników przez mostek MIDI CC; stacja robocza SF2/SFZ oferuje też naukę MIDI per parametr wewnątrz swojego UI.</p>
+</section>
+
+<section id="ch4">
+  <h2><span class="anch">04</span><span data-i18n="m.ch4.title">4. Wspólna biblioteka Sound Library i Fanfare Live</span></h2>
+  <p data-i18n="ch4.intro">Quadra dzieli swoją bibliotekę Sound Library i ustawienia z Fanfare Live, darmowym hostem scenicznym z tego samego projektu.</p>
+  <p data-i18n="ch4.paths">Biblioteka i ustawienia znajdują się w %APPDATA%\Fanfare na Windows i ~/Library/Application Support/Fanfare na macOS - tych samych folderach, których używa Fanfare Live.</p>
+  <figure>
+    <img src="assets/img/fanfare_sounds_v2.jpg" alt="Przeglądarka Sound Library z zainstalowanymi pakietami" data-i18n-alt="ch4.lib.alt" loading="lazy">
+    <figcaption data-i18n="ch4.lib.cap">Wspólna przeglądarka Sound Library.</figcaption>
+  </figure>
+  <p data-i18n="ch4.p1">Ponieważ pamięć jest współdzielona, instalacja Quadra obok Fanfare Live nigdy nie wywoła drugiego pobierania ~2 GB: pakiety, stan onboardingu i wybór folderu soundLibraryRoot są zapamiętywane w obu aplikacjach.</p>
+  <p data-i18n="ch4.p2">Przeglądarka biblioteki wewnątrz silnika Quadra SF2/SFZ czyta ten sam katalog i zainstalowane pakiety co host sceniczny, włącznie z patchami użytkownika i opcjonalną vintage przeglądarką dysków Roland S-Series.</p>
+  <p data-i18n="ch4.p3">Język interfejsu, motyw i ustawienia UI są też współdzielone (ui_settings.json), a 23 katalogi języków interfejsu są wpisywane do wspólnego folderu i18n przy pierwszym otwarciu edytora.</p>
+  <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Nowy w tym ekosystemie? Fanfare Live to darmowy host sceniczny, z którego pochodzą te instrumenty.</a></p>
+</section>
+
+<section id="ch5">
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Stacja robocza Quadra SF2/SFZ</span></h2>
+  <p data-i18n="ch5.intro">Silnik Quadra SF2/SFZ to 4-częściowa multitimbralna stacja robocza SoundFont inspirowana klasycznymi rackami koncertowymi: buduj 4-warstwowe stosy, podziały klawiatury i kombinacje przełączane velocity bez żadnej zewnętrznej wtyczki.</p>
+  <figure>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Widok performance stacji roboczej Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Quadra SF2: cztery zatoki partii z zakresami, miernikami i paskami presetów.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch5.b1">Widok performance: 4-zatokowy rack sprzętowy (partie A-D) z zakresami na żywo, miernikami VU, paskami presetów oraz głośnością, strojeniem i zasilaniem na partię.</li>
+    <li data-i18n="ch5.b2">Widok edit: wszystkie cztery partie w siatce 2x2 z przeciągalnymi wykresami obwiedni ADSR, cutoff/resonansem filtra i strojeniem do wpisywania po kliknięciu.</li>
+    <li data-i18n="ch5.b3">Niemodalna nauka zakresu klawiszy: kliknij L: lub H: na partii i zagraj klawisz, aby ustawić punkty podziału; krzywa velocity (LIN / SOFT / HARD / FIX) i czułość na partię.</li>
+    <li data-i18n="ch5.b4">Wspólne studio FX: mod FX (OFF / suitcase tremolo / dual-rotor Leslie 122), Juno chorus, stereo delay, LushReverb i przestrajany 3-pasmowy EQ z przeciągalnymi węzłami krzywej.</li>
+    <li data-i18n="ch5.b5">Wbudowana przeglądarka Sound Library z darmowymi, komercyjnie bezpiecznymi pakietami startowymi, grupowanym wybierakiem presetów i szufladą patchy użytkownika.</li>
+    <li data-i18n="ch5.b6">Przeciągnij i upuść własne pliki .sf2 / .sfz bezpośrednio na panel.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Widok edit Quadra SF2/SFZ z czterema partiami w siatce" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - widok edit (siatka 2x2).</figcaption>
+  </figure>
+</section>
+
+<section id="ch6">
+  <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Organy tonewheel B3</span></h2>
+  <p data-i18n="ch6.intro">Silnik B3 modeluje kompletny łańcuch sygnałowy organów tonewheel w konsoli z orzechowego drewna i szczotkowanego brązu - bez zewnętrznych wtyczek.</p>
+  <figure>
+    <img src="assets/img/fanfare_b3_organ.jpg" alt="Konsola organów tonewheel B3" data-i18n-alt="ch6.alt" loading="lazy">
+    <figcaption data-i18n="ch6.cap">B3 Organ: drawbary, skaner i sterowanie podwójnym rotorowym Leslie.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch6.b1">Generator 91 tonewheel z autentycznymi przełożeniami zębatymi, key click, przesłuchem generatora (LEAK) i klasyczną perkusją harmoniczną.</li>
+    <li data-i18n="ch6.b2">Vibrato / chorus skanera LC (V1-V3, C1-C3) ze sterowaniem głębokości warble.</li>
+    <li data-i18n="ch6.b3">Przedwzmacniacz lampowy AO-28 z drive, tone i ekspresją swell (CC 11).</li>
+    <li data-i18n="ch6.b4">Podwójne asynchroniczne kabiny Leslie 122 / 147 / 760, otwarte lub zamknięte, z przełącznikiem kołyskowym slow / fast i hamulcem.</li>
+    <li data-i18n="ch6.b5">Opcjonalne odwrócone klawisze rejestracji (P-KEYS) zamieniające dolną oktawę w programowalne rejestracje drawbarów.</li>
+    <li data-i18n="ch6.b6">Pokładowe studio FX: krzywa voicingu, pogłos wood room, 3-pasmowy EQ, kompresja i ping-pong delay.</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="anch">07</span><span data-i18n="m.ch7.title">7. Electric Piano</span></h2>
+  <p data-i18n="ch7.intro">Silnik Electric Piano dostarcza dwa fizycznie modelowane vintage instrumenty - Room 73 (tine w stylu Rhodes) i Room 200A (reedy w stylu Wurlitzer) - z pełnym zestawem vintage FX.</p>
+  <figure>
+    <img src="assets/img/hotelbar_ep.jpg" alt="Konsola pianina elektrycznego" data-i18n-alt="ch7.alt" loading="lazy">
+    <figcaption data-i18n="ch7.cap">Electric Piano: modele Rhodes i Wurlitzer z vintage amp i FX.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch7.b1">Room 73: fazowo wyrównany model tine i tonebar z harmonicznym bark, ping bell, thump keybed i atakiem młoteczka.</li>
+    <li data-i18n="ch7.b2">Room 200A: elektrostatyczny model reed z bark bramkowanym velocity, słodyczą w górnym rejestrze i voicingiem podwójnych wbudowanych głośników.</li>
+    <li data-i18n="ch7.b3">Rząd ton i czucie: głośność, ton, bark, drive, decay, krzywa velocity i szerokość stereo.</li>
+    <li data-i18n="ch7.b4">Rząd vintage FX: optyczne tremolo stereo, 6-stopniowy phaser, chorus BBD, Leslie 122, tłumiony taśmą ping-pong delay i pogłos room.</li>
+    <li data-i18n="ch7.b5">12 presetów fabrycznych (Mark II Ballad, Suitcase Trem, Bark City, Wurli Leslie i więcej) plus natychmiastowe zapisywanie presetów użytkownika.</li>
+  </ul>
+</section>
+
+<section id="ch8">
+  <h2><span class="anch">08</span><span data-i18n="m.ch8.title">8. Syntezator Poloshirt FM</span></h2>
+  <p data-i18n="ch8.intro">Poloshirt FM to klasyczny syntezator FM z pięcioma topologiami sprzętowymi, głębokim edytorem operatorów i 558 vintage presetami fabrycznymi.</p>
+  <figure>
+    <img src="assets/img/coplandx_fm_synth.jpg" alt="Edytor operatorów Poloshirt FM" data-i18n-alt="ch8.alt" loading="lazy">
+    <figcaption data-i18n="ch8.cap">Poloshirt FM: karty operatorów i diagram algorytmu na żywo.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch8.b1">Pięć topologii: DX7 (6-op, 32 algorytmy), DX21/DX100 (4-op), TX81Z (4-op z 8 przebiegami), warstwowe tryby dual 2x4-op i dual 2x6-op.</li>
+    <li data-i18n="ch8.b2">Pełne karty operatorów: szybkości i poziomy obwiedni, poziom wyjściowy, coarse/fine/detune, tryb stałej częstotliwości i przebiegi TX81Z.</li>
+    <li data-i18n="ch8.b3">Diagram algorytmu na żywo (algorytmy 1-32) z globalnym feedback, LFO i obwiednią wysokości.</li>
+    <li data-i18n="ch8.b4">558 kategoryzowanych presetów z banków ROM DX7, DX100 i TX81Z z odznakami pochodzenia sprzętowego.</li>
+    <li data-i18n="ch8.b5">Import cartridge DX7 SysEx (.syx) i zapisywanie patchy JSON.</li>
+    <li data-i18n="ch8.b6">Wbudowany chorus BBD, stereo delay i LushReverb, dopasowane do kategorii presetu.</li>
+  </ul>
+</section>
+
+<section id="ch9">
+  <h2><span class="anch">09</span><span data-i18n="m.ch9.title">9. Syntezator Hairspray VA</span></h2>
+  <p data-i18n="ch9.intro">Hairspray VA to 16-głosowy polisyntezator virtual analog z podwójnymi oscylatorami, wavetable i kompaktową konsolą PERFORM / EDIT ze szczotkowanego metalu.</p>
+  <figure>
+    <img src="assets/img/bleep_216_synth.jpg" alt="Syntezator Hairspray VA" data-i18n-alt="ch9.alt" loading="lazy">
+    <figcaption data-i18n="ch9.cap">Hairspray VA: podwójne oscylatory, wavetable i stereo FX.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch9.b1">Podwójne DCO z klasycznymi kształtami analogowymi plus 20 banków wavetable, poziom, pan, PWM, suboscylator i szum na oscylator.</li>
+    <li data-i18n="ch9.b2">12/24 dB filtr drabinkowy z podwójnymi obwiedniami ADSR, śledzeniem klawiatury i czułością velocity.</li>
+    <li data-i18n="ch9.b3">Pulsujące LFO (TRI, SQR, S&amp;H, SIN) z wolną lub kluczową synchronizacją, routowalne na wysokość, filtr i amp.</li>
+    <li data-i18n="ch9.b4">Tryby głosów poly / mono / legato, portamento, do 6-głosowego stereofonicznego unison z detune i analogowy drift.</li>
+    <li data-i18n="ch9.b5">Stereo FX: chorus BBD, stereo delay, LushReverb (ROOM / HALL / PLATE) i 3-pasmowy EQ.</li>
+    <li data-i18n="ch9.b6">97 presetów fabrycznych w 10 kategoriach, porównanie/A-B, zapisywanie presetów użytkownika i nauka MIDI na każdej kontrolce.</li>
+  </ul>
+</section>
+
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#ch1" data-i18n="m.foot.top">Do góry</a>
+    <a href="index.html" data-i18n="m.foot.home">Strona główna Quadra</a>
+    <span data-i18n="m.foot.license">Quadra to darmowe oprogramowanie open-source na licencji GNU GPL v3. Rozdziały o instrumentach zaadaptowane z instrukcji Fanfare Live.</span>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

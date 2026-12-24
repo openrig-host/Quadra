@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.mtitle">Manwal ng Quadra - Pag-install, Onboarding, Automation at ang Limang Instrumento</title>
+<meta name="description" content="Ang opisyal na manwal ng Quadra: pag-install (VST3 / AU / Standalone), first-run onboarding at ang guided tour, ang instrument switcher at lahat ng 23 DAW automation parameter, ang shared Sound Library, at isang kabanata para sa bawat isa sa limang instrumento." data-i18n-content="meta.mdesc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/manual-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/manual-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/manual-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/manual-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/manual-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/manual-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/manual-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/manual-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/manual-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/manual-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/manual-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/manual-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/manual-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/manual-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/manual-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/manual-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="index.html" data-i18n="m.nav.home">Quadra home</a>
+      <a href="manual.html" data-i18n="nav.manual">Manwal</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="m.nav.language">Wika</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="manual.html">English</option>
+        <option data-lang="bn" data-href="manual-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="manual-de.html">Deutsch</option>
+        <option data-lang="el" data-href="manual-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="manual-es.html">Español</option>
+        <option data-lang="fr" data-href="manual-fr.html">Français</option>
+        <option data-lang="hi" data-href="manual-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="manual-hu.html">Magyar</option>
+        <option data-lang="id" data-href="manual-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="manual-it.html">Italiano</option>
+        <option data-lang="ja" data-href="manual-ja.html">日本語</option>
+        <option data-lang="ko" data-href="manual-ko.html">한국어</option>
+        <option data-lang="ms" data-href="manual-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="manual-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="manual-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="manual-pl.html">Polski</option>
+        <option data-lang="pt" data-href="manual-pt.html">Português</option>
+        <option data-lang="ru" data-href="manual-ru.html">Русский</option>
+        <option data-lang="th" data-href="manual-th.html">ไทย</option>
+        <option selected data-lang="tl" data-href="manual-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="manual-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="manual-uk.html">Українська</option>
+        <option data-lang="vi" data-href="manual-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="manual-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap manual-layout">
+
+<nav class="toc" aria-label="Mga Nilalaman" data-i18n-aria="m.toc.aria">
+  <h2 data-i18n="m.toc.title">Mga Nilalaman</h2>
+  <input class="filter" type="search" placeholder="I-filter ang mga kabanata..." data-i18n-placeholder="m.toc.filter" aria-label="I-filter ang mga kabanata" data-i18n-aria="m.toc.filterAria">
+  <ol>
+    <li><a href="#ch1" data-i18n="m.ch1.title">1. Pag-install</a></li>
+    <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding at Guided Tour</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Instrument Switcher at DAW Automation</a></li>
+    <li><a href="#ch4" data-i18n="m.ch4.title">4. Shared Sound Library at Fanfare Live</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</a></li>
+    <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 Tonewheel Organ</a></li>
+    <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
+    <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM Synth</a></li>
+    <li><a href="#ch9" data-i18n="m.ch9.title">9. Hairspray VA Synth</a></li>
+  </ol>
+</nav>
+
+<article class="manual-body">
+
+<section id="ch1">
+  <h2><span class="anch">01</span><span data-i18n="m.ch1.title">1. Pag-install</span></h2>
+  <p data-i18n="ch1.intro">May tatlong format ang Quadra. Sa loob ng DAW, gamitin ang plugin format na sinusuportahan ng host mo; mag-isa, gamitin ang standalone app.</p>
+  <h3 data-i18n="ch1.win">Windows</h3>
+  <ul>
+    <li data-i18n="ch1.win.vst3">VST3: kopyahin ang Quadra.vst3 sa iyong VST3 folder (karaniwan ay C:\Program Files\Common Files\VST3) at i-rescan ang mga plugin sa iyong DAW.</li>
+    <li data-i18n="ch1.win.exe">Standalone: patakbuhin ang Quadra.exe. Sa unang paglunsad, tinutulungan ka ng onboarding wizard na piliin ang ASIO o WASAPI audio device, buffer size at iyong MIDI keyboard.</li>
+  </ul>
+  <h3 data-i18n="ch1.mac">macOS</h3>
+  <ul>
+    <li data-i18n="ch1.mac.au">AU: i-install ang Quadra.component sa ~/Library/Audio/Plug-Ins/Components (o /Library/Audio/Plug-Ins/Components para sa lahat ng user), pagkatapos ay mag-rescan sa iyong DAW.</li>
+    <li data-i18n="ch1.mac.vst3">VST3: i-install ang Quadra.vst3 sa ~/Library/Audio/Plug-Ins/VST3.</li>
+    <li data-i18n="ch1.mac.app">Standalone: buksan ang Quadra.app. Tumatakbo ang macOS audio sa CoreAudio; aprubahan ang Gatekeeper prompt sa unang pagbukas kung hihingin ng macOS.</li>
+  </ul>
+  <p class="dim" data-i18n="ch1.note">Nagbabahagi ang lahat ng format ng isang license-free na install - walang activation, account o dongle sa kahit anong punto.</p>
+</section>
+
+<section id="ch2">
+  <h2><span class="anch">02</span><span data-i18n="m.ch2.title">2. Onboarding at Guided Tour</span></h2>
+  <p data-i18n="ch2.intro">Sa unang pagbukas mo ng Quadra editor, lalabas ang isang 3-step setup wizard. Mabubuksan mo ito muli kahit kailan mula sa Setup button sa footer.</p>
+  <h3 data-i18n="ch2.step1.t">Hakbang 1 - Wika</h3>
+  <p data-i18n="ch2.step1.b">Piliin ang iyong display language mula sa 24 bundled na wika ng interface. Mapapalitan mo ito kahit kailan mula sa language menu sa footer; matatandaan ang pinili mo.</p>
+  <h3 data-i18n="ch2.step2.t">Hakbang 2 - Audio at MIDI</h3>
+  <p data-i18n="ch2.step2.b">Sa standalone app, piliin ang iyong audio output device, sample rate, buffer size at MIDI input. Sa loob ng DAW, ipinapaliwanag sa hakbang na ito na ang host track mo ang namamahala sa routing, sample rate at MIDI.</p>
+  <h3 data-i18n="ch2.step3.t">Hakbang 3 - Libreng Sound Library</h3>
+  <p data-i18n="ch2.step3.b">Pumili ng folder para sa Sound Library at i-queue ang dalawang libre at commercial-safe na starter pack (mga 2 GB kabuuan). Tumatakbo ang mga download sa background na may live progress habang tumutugtog ka; built-in ang SHA-256 verification, resume at cancel.</p>
+  <figure>
+    <img src="assets/img/quadra_downloads_v2.jpg" alt="Sound Library download manager na may live progress" data-i18n-alt="ch2.dl.alt" loading="lazy">
+    <figcaption data-i18n="ch2.dl.cap">Tumatakbo ang mga Sound Library download sa background na may live progress.</figcaption>
+  </figure>
+  <p data-i18n="ch2.packs">Ang mga pack ay ang Fanfare Core v1.0 (~922 MB) at Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0). Agad gumagana ang B3 Organ, Electric Piano, Poloshirt FM at Hairspray VA nang walang kahit anong download.</p>
+  <p class="dim" data-i18n="ch2.reopen">Tapos na ang setup nang maaga? Buksan muli ang wizard kahit kailan gamit ang Setup button sa footer - matatandaan ang mga pinili mo.</p>
+  <h3 data-i18n="ch2.tour.t">7-stop guided tour</h3>
+  <p data-i18n="ch2.tour.b">Sa dulo ng onboarding (o kahit kailan sa pamamagitan ng Tour button sa footer), ipinakikilala ng isang interactive spotlight tour ang plugin. Gamitin ang arrow key o ang Back / Next button; isinasara ito ng Esc.</p>
+  <ol>
+    <li data-i18n="ch2.tour.s1">Stop 1: ang 5-in-1 instrument switcher bar</li>
+    <li data-i18n="ch2.tour.s2">Stop 2: ang Quadra SF2/SFZ workstation faceplate</li>
+    <li data-i18n="ch2.tour.s3">Stop 3: ang B3 tonewheel organ at Leslie 122</li>
+    <li data-i18n="ch2.tour.s4">Stop 4: ang Rhodes &amp; Wurlitzer electric piano</li>
+    <li data-i18n="ch2.tour.s5">Stop 5: ang Poloshirt 6-op FM synth</li>
+    <li data-i18n="ch2.tour.s6">Stop 6: ang Hairspray virtual analog synth</li>
+    <li data-i18n="ch2.tour.s7">Stop 7: ang footer - Setup, Tour at 24 na wika</li>
+  </ol>
+</section>
+
+<section id="ch3">
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Instrument Switcher at DAW Automation</span></h2>
+  <p data-i18n="ch3.intro">Ang top bar ng editor ang nagpa-switch sa pagitan ng limang instrumento. Ang parehong switch ay naka-expose sa iyong DAW bilang Instrument parameter, kaya maa-automate mo ang pagpapalit ng engine mula sa isang track.</p>
+  <p data-i18n="ch3.switch">Maayos na pinapatay ng pagpapalit ng instrumento ang dating engine - hindi nagha-hang ang mga nota. May sari-sariling state ang bawat instrumento, at ang buong plugin state ay sina-save kasama ng iyong project.</p>
+  <p data-i18n="ch3.params">Nag-e-expose ang Quadra ng 23 host-automatable na parameter. Ang mga pangalan ng parameter sa ibaba ay ang literal na pangalang ipinapakita ng iyong DAW.</p>
+  <table class="params">
+    <thead>
+      <tr>
+        <th data-i18n="ch3.col.param">Parameter</th>
+        <th data-i18n="ch3.col.type">Uri</th>
+        <th data-i18n="ch3.col.range">Saklaw</th>
+        <th data-i18n="ch3.col.default">Default</th>
+        <th data-i18n="ch3.col.desc">Ang ginagawa nito</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="pname">instrument</td><td>Choice</td><td>0-4</td><td>0 (Quadra SF2)</td><td data-i18n="ch3.p.instrument">Pinipili ang aktibong engine: Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM o Hairspray VA.</td></tr>
+      <tr><td class="pname">masterGain</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.masterGain">Master output level ng buong plugin.</td></tr>
+      <tr><td class="pname">part1Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mix level ng isang SF2/SFZ part (Part 1-4).</td></tr>
+      <tr><td class="pname">part1Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Stereo pan ng isang SF2/SFZ part, -1 (kaliwa) hanggang +1 (kanan).</td></tr>
+      <tr><td class="pname">part1Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Nagmu-mute ng isang SF2/SFZ part kapag naka-on.</td></tr>
+      <tr><td class="pname">part2Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mix level ng isang SF2/SFZ part (Part 1-4).</td></tr>
+      <tr><td class="pname">part2Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Stereo pan ng isang SF2/SFZ part, -1 (kaliwa) hanggang +1 (kanan).</td></tr>
+      <tr><td class="pname">part2Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Nagmu-mute ng isang SF2/SFZ part kapag naka-on.</td></tr>
+      <tr><td class="pname">part3Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mix level ng isang SF2/SFZ part (Part 1-4).</td></tr>
+      <tr><td class="pname">part3Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Stereo pan ng isang SF2/SFZ part, -1 (kaliwa) hanggang +1 (kanan).</td></tr>
+      <tr><td class="pname">part3Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Nagmu-mute ng isang SF2/SFZ part kapag naka-on.</td></tr>
+      <tr><td class="pname">part4Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Mix level ng isang SF2/SFZ part (Part 1-4).</td></tr>
+      <tr><td class="pname">part4Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Stereo pan ng isang SF2/SFZ part, -1 (kaliwa) hanggang +1 (kanan).</td></tr>
+      <tr><td class="pname">part4Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Nagmu-mute ng isang SF2/SFZ part kapag naka-on.</td></tr>
+      <tr><td class="pname">modFxDepth</td><td>Float</td><td>0..1</td><td>0.65</td><td data-i18n="ch3.p.modFxDepth">Lalim ng shared modulation effect (tremolo / Leslie).</td></tr>
+      <tr><td class="pname">modFxRate</td><td>Float</td><td>0..1</td><td>0.45</td><td data-i18n="ch3.p.modFxRate">Bilis ng shared modulation effect (mga 0.8-10 Hz).</td></tr>
+      <tr><td class="pname">reverbMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.reverbMix">Wet mix ng shared LushReverb.</td></tr>
+      <tr><td class="pname">delayMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.delayMix">Wet mix ng shared stereo delay.</td></tr>
+      <tr><td class="pname">delayTimeMs</td><td>Float</td><td>40..800 ms</td><td>320</td><td data-i18n="ch3.p.delayTimeMs">Delay time sa milliseconds kapag naka-off ang tempo sync.</td></tr>
+      <tr><td class="pname">delaySync</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.delaySync">Kapag naka-on, sumusunod ang delay time sa host tempo bilang quarter note.</td></tr>
+      <tr><td class="pname">eqLow</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqLow">Low band gain ng shared 3-band EQ.</td></tr>
+      <tr><td class="pname">eqMid</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqMid">Mid band gain ng shared 3-band EQ.</td></tr>
+      <tr><td class="pname">eqHigh</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqHigh">High band gain ng shared 3-band EQ.</td></tr>
+    </tbody>
+  </table>
+  <h3 data-i18n="ch3.tempo.t">Tempo sync</h3>
+  <p data-i18n="ch3.tempo.b">Ang delay ng engine ay absolute milliseconds (40-800 ms). I-on ang Delay Tempo Sync at kino-convert ng Quadra ang host playhead BPM sa quarter-note delay (60000 / BPM, naka-clamp sa 40-800 ms) - kaya nananatiling musikal ang mga delay kapag nagbago ang tempo ng project.</p>
+  <h3 data-i18n="ch3.state.t">State recall</h3>
+  <p data-i18n="ch3.state.b">Iniimbak ng plugin ang buong engine state (lahat ng apat na part, split, pan, FX at naka-load na SF2/SFZ path) kasama ang lahat ng 23 host parameter sa isang block. Kapag binuksan muli ang project, naibabalik ang lahat, kabilang ang napiling instrumento.</p>
+  <p class="dim" data-i18n="ch3.cc">Naaabot ng mga hardware MIDI controller ang mga engine sa pamamagitan ng MIDI CC bridge; may per-parameter MIDI learn din sa loob ng UI ang SF2/SFZ workstation.</p>
+</section>
+
+<section id="ch4">
+  <h2><span class="anch">04</span><span data-i18n="m.ch4.title">4. Shared Sound Library at Fanfare Live</span></h2>
+  <p data-i18n="ch4.intro">Nagbabahagi ang Quadra ng Sound Library at mga setting nito sa Fanfare Live, ang libreng stage host mula sa parehong project.</p>
+  <p data-i18n="ch4.paths">Nasa %APPDATA%\Fanfare sa Windows at ~/Library/Application Support/Fanfare sa macOS ang library at mga setting - ang parehong folder na ginagamit ng Fanfare Live.</p>
+  <figure>
+    <img src="assets/img/fanfare_sounds_v2.jpg" alt="Sound Library browser na may mga naka-install na pack" data-i18n-alt="ch4.lib.alt" loading="lazy">
+    <figcaption data-i18n="ch4.lib.cap">Ang shared na Sound Library browser.</figcaption>
+  </figure>
+  <p data-i18n="ch4.p1">Dahil shared ang storage, hindi kailanman nagti-trigger ang pag-install ng Quadra katabi ng Fanfare Live ng pangalawang ~2 GB download: natatandaan ang mga pack, onboarding state at ang soundLibraryRoot folder choice sa parehong app.</p>
+  <p data-i18n="ch4.p2">Binabasa ng library browser sa loob ng Quadra SF2/SFZ engine ang parehong catalog at naka-install na pack tulad ng stage host, kabilang ang mga user patch at ang optional na vintage Roland S-Series disk browser.</p>
+  <p data-i18n="ch4.p3">Shared din ang interface language, theme at UI settings (ui_settings.json), at ang 23 interface language catalog ay inilalagay sa shared i18n folder sa unang pagbukas ng editor.</p>
+  <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Bago sa ecosystem na ito? Ang Fanfare Live ang libreng stage host kung saan nagmula ang mga instrumentong ito.</a></p>
+</section>
+
+<section id="ch5">
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</span></h2>
+  <p data-i18n="ch5.intro">Ang Quadra SF2/SFZ engine ay isang 4-part multi-timbral SoundFont workstation na hinango sa mga klasikong gigging rack: bumuo ng 4-layer stack, keyboard split at velocity-switched na kombinasyon nang walang third-party plugin.</p>
+  <figure>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ workstation performance view" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Quadra SF2: apat na part bay na may mga scope, meter at preset bar.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch5.b1">Performance view: isang 4-bay hardware rack (Part A-D) na may live scope, VU meter, preset bar, per-part volume, tune at power.</li>
+    <li data-i18n="ch5.b2">Edit view: lahat ng apat na part sa isang 2x2 grid na may draggable na ADSR envelope graph, filter cutoff/resonance at click-to-type na tuning.</li>
+    <li data-i18n="ch5.b3">Non-modal key-range learn: i-click ang L: o H: sa isang part at tugtugin ang isang key para itakda ang split point; per-part velocity curve (LIN / SOFT / HARD / FIX) at sensitivity.</li>
+    <li data-i18n="ch5.b4">Shared studio FX: mod FX (off / suitcase tremolo / dual-rotor Leslie 122), Juno chorus, stereo delay, LushReverb at sweepable 3-band EQ na may draggable na curve node.</li>
+    <li data-i18n="ch5.b5">Built-in Sound Library browser na may libre at commercial-safe na starter pack, grouped preset picker at user patch drawer.</li>
+    <li data-i18n="ch5.b6">I-drag and drop ang sarili mong .sf2 / .sfz file direkta sa faceplate.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Quadra SF2/SFZ edit view na may apat na part sa isang grid" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit view (2x2 quad grid).</figcaption>
+  </figure>
+</section>
+
+<section id="ch6">
+  <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 Tonewheel Organ</span></h2>
+  <p data-i18n="ch6.intro">Imini-model ng B3 engine ang kumpletong tonewheel organ signal chain sa isang walnut at brushed-bronze na console - walang kailangang external plugin.</p>
+  <figure>
+    <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 tonewheel organ console" data-i18n-alt="ch6.alt" loading="lazy">
+    <figcaption data-i18n="ch6.cap">B3 Organ: mga drawbar, scanner at dual-rotor Leslie control.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch6.b1">91-tonewheel generator na may authentic gear ratio, key click, generator crosstalk (LEAK) at klasikong harmonic percussion.</li>
+    <li data-i18n="ch6.b2">LC scanner vibrato / chorus (V1-V3, C1-C3) na may warble depth control.</li>
+    <li data-i18n="ch6.b3">AO-28 tube preamp na may drive, tone at swell expression (CC 11).</li>
+    <li data-i18n="ch6.b4">Dual asynchronous Leslie 122 / 147 / 760 cabinet, bukas o sarado, na may slow / fast rocker at brake.</li>
+    <li data-i18n="ch6.b5">Optional na baligtad na registration key (P-KEYS) na ginagawang programmable drawbar registration ang pinakamababang octave.</li>
+    <li data-i18n="ch6.b6">Onboard studio FX: voicing curve, wood room reverb, 3-band EQ, compression at ping-pong delay.</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="anch">07</span><span data-i18n="m.ch7.title">7. Electric Piano</span></h2>
+  <p data-i18n="ch7.intro">Hatid ng Electric Piano engine ang dalawang physically modelled na vintage instrument - Room 73 (Rhodes-style tines) at Room 200A (Wurlitzer-style reeds) - na may buong vintage FX suite.</p>
+  <figure>
+    <img src="assets/img/hotelbar_ep.jpg" alt="Electric piano console" data-i18n-alt="ch7.alt" loading="lazy">
+    <figcaption data-i18n="ch7.cap">Electric Piano: mga model ng Rhodes at Wurlitzer na may vintage amp at FX.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch7.b1">Room 73: phase-aligned tine at tonebar model na may harmonic bark, bell ping, keybed thump at hammer attack.</li>
+    <li data-i18n="ch7.b2">Room 200A: electrostatic reed model na may velocity-gated bark, tamis sa upper register at dual built-in speaker voicing.</li>
+    <li data-i18n="ch7.b3">Tone at feel row: volume, tone, bark, drive, decay, velocity curve at stereo width.</li>
+    <li data-i18n="ch7.b4">Vintage FX row: optical stereo tremolo, 6-stage phaser, BBD chorus, Leslie 122, tape-damped ping-pong delay at room reverb.</li>
+    <li data-i18n="ch7.b5">12 factory preset (Mark II Ballad, Suitcase Trem, Bark City, Wurli Leslie at iba pa) plus instant na pag-save ng user preset.</li>
+  </ul>
+</section>
+
+<section id="ch8">
+  <h2><span class="anch">08</span><span data-i18n="m.ch8.title">8. Poloshirt FM Synth</span></h2>
+  <p data-i18n="ch8.intro">Ang Poloshirt FM ay isang klasikong FM synthesizer na may limang hardware topology, malalim na operator editor at 558 vintage factory preset.</p>
+  <figure>
+    <img src="assets/img/coplandx_fm_synth.jpg" alt="Poloshirt FM operator editor" data-i18n-alt="ch8.alt" loading="lazy">
+    <figcaption data-i18n="ch8.cap">Poloshirt FM: mga operator card at ang live algorithm diagram.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch8.b1">Limang topology: DX7 (6-op, 32 algorithm), DX21/DX100 (4-op), TX81Z (4-op na may 8 waveform), dual 2x4-op at dual 2x6-op layered mode.</li>
+    <li data-i18n="ch8.b2">Buong operator card: envelope rate at level, output level, coarse/fine/detune, fixed-frequency mode at TX81Z waveform.</li>
+    <li data-i18n="ch8.b3">Live algorithm diagram (algorithm 1-32) na may global feedback, LFO at pitch envelope.</li>
+    <li data-i18n="ch8.b4">558 categorised na preset mula sa DX7, DX100 at TX81Z ROM bank na may hardware provenance badge.</li>
+    <li data-i18n="ch8.b5">DX7 SysEx (.syx) cartridge import at JSON patch saving.</li>
+    <li data-i18n="ch8.b6">Built-in BBD chorus, stereo delay at LushReverb, na angkop sa bawat preset category.</li>
+  </ul>
+</section>
+
+<section id="ch9">
+  <h2><span class="anch">09</span><span data-i18n="m.ch9.title">9. Hairspray VA Synth</span></h2>
+  <p data-i18n="ch9.intro">Ang Hairspray VA ay isang 16-voice virtual analog polysynth na may dual oscillator, wavetable at compact na PERFORM / EDIT brushed-metal console.</p>
+  <figure>
+    <img src="assets/img/bleep_216_synth.jpg" alt="Hairspray VA synthesizer" data-i18n-alt="ch9.alt" loading="lazy">
+    <figcaption data-i18n="ch9.cap">Hairspray VA: dual oscillator, wavetable at stereo FX.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch9.b1">Dual DCO na may klasikong analog shape plus 20 wavetable bank, per-oscillator level, pan, PWM, sub-oscillator at noise.</li>
+    <li data-i18n="ch9.b2">12/24 dB ladder filter na may dual ADSR envelope, keyboard tracking at velocity sensitivity.</li>
+    <li data-i18n="ch9.b3">Pulsing LFO (TRI, SQR, S&amp;H, SIN) na may free o key sync, nairuruta sa pitch, filter at amp.</li>
+    <li data-i18n="ch9.b4">Poly / mono / legato voice mode, portamento, hanggang 6-voice stereo unison na may detune, at analog drift.</li>
+    <li data-i18n="ch9.b5">Stereo FX: BBD chorus, stereo delay, LushReverb (room / hall / plate) at 3-band EQ.</li>
+    <li data-i18n="ch9.b6">97 factory preset sa 10 category, compare/A-B, pag-save ng user preset at MIDI learn sa kahit anong control.</li>
+  </ul>
+</section>
+
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#ch1" data-i18n="m.foot.top">Bumalik sa itaas</a>
+    <a href="index.html" data-i18n="m.foot.home">Quadra home page</a>
+    <span data-i18n="m.foot.license">Ang Quadra ay libre at open-source na software sa ilalim ng GNU GPL v3. Ang mga kabanata ng instrumento ay inangkop mula sa manwal ng Fanfare Live.</span>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

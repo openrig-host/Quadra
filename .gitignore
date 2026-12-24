@@ -29,3 +29,7 @@ _deps/
 *.exe
 *.dll
 *.app
+
+# Python
+__pycache__/
+*.pyc

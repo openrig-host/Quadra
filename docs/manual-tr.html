@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.mtitle">Quadra Kılavuzu - Kurulum, İlk Kurulum, Otomasyon ve Beş Enstrüman</title>
+<meta name="description" content="Resmi Quadra kılavuzu: kurulum (VST3 / AU / Standalone), ilk çalıştırma kurulumu ve rehberli tur, enstrüman geçişi ve tüm 23 DAW otomasyon parametresi, ortak Ses Kütüphanesi ve beş enstrümanın her biri için bir bölüm." data-i18n-content="meta.mdesc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/manual-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/manual-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/manual-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/manual-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/manual-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/manual-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/manual-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/manual-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/manual-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/manual-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/manual-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/manual-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/manual-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/manual-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/manual-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/manual-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="index.html" data-i18n="m.nav.home">Quadra ana sayfası</a>
+      <a href="manual.html" data-i18n="nav.manual">Kılavuz</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="m.nav.language">Dil</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="manual.html">English</option>
+        <option data-lang="bn" data-href="manual-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="manual-de.html">Deutsch</option>
+        <option data-lang="el" data-href="manual-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="manual-es.html">Español</option>
+        <option data-lang="fr" data-href="manual-fr.html">Français</option>
+        <option data-lang="hi" data-href="manual-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="manual-hu.html">Magyar</option>
+        <option data-lang="id" data-href="manual-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="manual-it.html">Italiano</option>
+        <option data-lang="ja" data-href="manual-ja.html">日本語</option>
+        <option data-lang="ko" data-href="manual-ko.html">한국어</option>
+        <option data-lang="ms" data-href="manual-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="manual-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="manual-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="manual-pl.html">Polski</option>
+        <option data-lang="pt" data-href="manual-pt.html">Português</option>
+        <option data-lang="ru" data-href="manual-ru.html">Русский</option>
+        <option data-lang="th" data-href="manual-th.html">ไทย</option>
+        <option data-lang="tl" data-href="manual-tl.html">Filipino</option>
+        <option selected data-lang="tr" data-href="manual-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="manual-uk.html">Українська</option>
+        <option data-lang="vi" data-href="manual-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="manual-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap manual-layout">
+
+<nav class="toc" aria-label="İçindekiler" data-i18n-aria="m.toc.aria">
+  <h2 data-i18n="m.toc.title">İçindekiler</h2>
+  <input class="filter" type="search" placeholder="Bölümleri filtrele..." data-i18n-placeholder="m.toc.filter" aria-label="Bölümleri filtrele" data-i18n-aria="m.toc.filterAria">
+  <ol>
+    <li><a href="#ch1" data-i18n="m.ch1.title">1. Kurulum</a></li>
+    <li><a href="#ch2" data-i18n="m.ch2.title">2. İlk Kurulum ve Rehberli Tur</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Enstrüman Geçişi ve DAW Otomasyonu</a></li>
+    <li><a href="#ch4" data-i18n="m.ch4.title">4. Ortak Ses Kütüphanesi ve Fanfare Live</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</a></li>
+    <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 Ton Tekerlekli Organ</a></li>
+    <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
+    <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM Sentezleyici</a></li>
+    <li><a href="#ch9" data-i18n="m.ch9.title">9. Hairspray VA Sentezleyici</a></li>
+  </ol>
+</nav>
+
+<article class="manual-body">
+
+<section id="ch1">
+  <h2><span class="anch">01</span><span data-i18n="m.ch1.title">1. Kurulum</span></h2>
+  <p data-i18n="ch1.intro">Quadra üç biçimde gelir. Bir DAW içinde, hostunuzun desteklediği eklenti biçimini kullanın; tek başına kullanmak için standalone uygulamayı kullanın.</p>
+  <h3 data-i18n="ch1.win">Windows</h3>
+  <ul>
+    <li data-i18n="ch1.win.vst3">VST3: Quadra.vst3 dosyasını VST3 klasörünüze kopyalayın (genellikle C:\Program Files\Common Files\VST3) ve DAW'nızda eklentileri yeniden taratın.</li>
+    <li data-i18n="ch1.win.exe">Standalone: Quadra.exe dosyasını çalıştırın. İlk çalıştırmada kurulum sihirbazı ASIO veya WASAPI ses aygıtlarını, arabellek boyutunu ve MIDI klavyenizi seçmenize yardımcı olur.</li>
+  </ul>
+  <h3 data-i18n="ch1.mac">macOS</h3>
+  <ul>
+    <li data-i18n="ch1.mac.au">AU: Quadra.component dosyasını ~/Library/Audio/Plug-Ins/Components konumuna kurun (veya tüm kullanıcılar için /Library/Audio/Plug-Ins/Components), ardından DAW'nızda yeniden taratın.</li>
+    <li data-i18n="ch1.mac.vst3">VST3: Quadra.vst3 dosyasını ~/Library/Audio/Plug-Ins/VST3 konumuna kurun.</li>
+    <li data-i18n="ch1.mac.app">Standalone: Quadra.app dosyasını açın. macOS sesi CoreAudio üzerinde çalışır; macOS sorarsa ilk açılışta Gatekeeper istemini onaylayın.</li>
+  </ul>
+  <p class="dim" data-i18n="ch1.note">Tüm biçimler tek bir lisanssız kurulum paylaşır - hiçbir noktada aktivasyon, hesap veya dongle yoktur.</p>
+</section>
+
+<section id="ch2">
+  <h2><span class="anch">02</span><span data-i18n="m.ch2.title">2. İlk Kurulum ve Rehberli Tur</span></h2>
+  <p data-i18n="ch2.intro">Quadra editörünü ilk açtığınızda 3 adımlı bir kurulum sihirbazı görünür. Alt çubuktaki Kurulum düğmesinden istediğiniz zaman yeniden açabilirsiniz.</p>
+  <h3 data-i18n="ch2.step1.t">Adım 1 - Dil</h3>
+  <p data-i18n="ch2.step1.b">Görüntüleme dilinizi 24 yerleşik arayüz dilinden seçin. Alt çubuktaki dil menüsünden istediğiniz zaman geçiş yapabilirsiniz; seçim hatırlanır.</p>
+  <h3 data-i18n="ch2.step2.t">Adım 2 - Ses ve MIDI</h3>
+  <p data-i18n="ch2.step2.b">Standalone uygulamada ses çıkış aygıtınızı, örnekleme hızını, arabellek boyutunu ve MIDI girişini seçin. Bir DAW içinde bu adım, yönlendirmeyi, örnekleme hızını ve MIDI'yi bunun yerine host parçanızın yönettiğini açıklar.</p>
+  <h3 data-i18n="ch2.step3.t">Adım 3 - Ücretsiz Ses Kütüphanesi</h3>
+  <p data-i18n="ch2.step3.b">Ses Kütüphanesi için bir klasör seçin ve iki ücretsiz, ticari açıdan güvenli başlangıç paketini sıraya ekleyin (toplam yaklaşık 2 GB). İndirmeler siz çalarken arka planda canlı ilerlemeyle çalışır; SHA-256 doğrulaması, devam ettirme ve iptal yerleşiktir.</p>
+  <figure>
+    <img src="assets/img/quadra_downloads_v2.jpg" alt="Canlı ilerlemeli Ses Kütüphanesi indirme yöneticisi" data-i18n-alt="ch2.dl.alt" loading="lazy">
+    <figcaption data-i18n="ch2.dl.cap">Ses Kütüphanesi indirmeleri arka planda canlı ilerlemeyle çalışır.</figcaption>
+  </figure>
+  <p data-i18n="ch2.packs">Paketler Fanfare Core v1.0 (~922 MB) ve Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0) şeklindedir. B3 Organ, Electric Piano, Poloshirt FM ve Hairspray VA herhangi bir indirme olmadan anında çalışır.</p>
+  <p class="dim" data-i18n="ch2.reopen">Kurulumu erken mi bitirdiniz? Sihirbazı alt çubuktaki Kurulum düğmesiyle istediğiniz zaman yeniden açın - seçimleriniz hatırlanır.</p>
+  <h3 data-i18n="ch2.tour.t">7 duraklı rehberli tur</h3>
+  <p data-i18n="ch2.tour.b">İlk kurulumun sonunda (veya alt çubuktaki Tur düğmesiyle herhangi bir zamanda) etkileşimli bir spot ışıklı tur eklentiyi tanıtır. Ok tuşlarını veya Geri / İleri düğmelerini kullanın; Esc kapatır.</p>
+  <ol>
+    <li data-i18n="ch2.tour.s1">Durak 1: 5'i 1 arada enstrüman geçiş çubuğu</li>
+    <li data-i18n="ch2.tour.s2">Durak 2: Quadra SF2/SFZ workstation ön paneli</li>
+    <li data-i18n="ch2.tour.s3">Durak 3: B3 ton tekerlekli organ ve Leslie 122</li>
+    <li data-i18n="ch2.tour.s4">Durak 4: Rhodes &amp; Wurlitzer elektrik piyano</li>
+    <li data-i18n="ch2.tour.s5">Durak 5: Poloshirt 6-op FM synth</li>
+    <li data-i18n="ch2.tour.s6">Durak 6: Hairspray sanal analog synth</li>
+    <li data-i18n="ch2.tour.s7">Durak 7: alt çubuk - Kurulum, Tur ve 24 dil</li>
+  </ol>
+</section>
+
+<section id="ch3">
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Enstrüman Geçişi ve DAW Otomasyonu</span></h2>
+  <p data-i18n="ch3.intro">Editörün üst çubuğu beş enstrüman arasında geçiş yapar. Aynı anahtar, DAW'nıza Instrument parametresi olarak sunulur; böylece motor değişimlerini bir parçadan otomatize edebilirsiniz.</p>
+  <p data-i18n="ch3.switch">Enstrümanlar arasında geçiş önceki motoru temizce sessize alır - notalar asla askıda kalmaz. Her enstrüman kendi durumunu korur ve eklentinin tüm durumu projenizle birlikte kaydedilir.</p>
+  <p data-i18n="ch3.params">Quadra, host tarafından otomatize edilebilen 23 parametre sunar. Aşağıdaki parametre adları, DAW'nızın gösterdiği birebir adlardır.</p>
+  <table class="params">
+    <thead>
+      <tr>
+        <th data-i18n="ch3.col.param">Parametre</th>
+        <th data-i18n="ch3.col.type">Tür</th>
+        <th data-i18n="ch3.col.range">Aralık</th>
+        <th data-i18n="ch3.col.default">Varsayılan</th>
+        <th data-i18n="ch3.col.desc">Ne işe yarar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="pname">instrument</td><td>Choice</td><td>0-4</td><td>0 (Quadra SF2)</td><td data-i18n="ch3.p.instrument">Etkin motoru seçer: Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM veya Hairspray VA.</td></tr>
+      <tr><td class="pname">masterGain</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.masterGain">Tüm eklentinin master çıkış seviyesi.</td></tr>
+      <tr><td class="pname">part1Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Bir SF2/SFZ bölümünün miks seviyesi (Bölümler 1-4).</td></tr>
+      <tr><td class="pname">part1Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Bir SF2/SFZ bölümünün stereo panı, -1 (sol) ile +1 (sağ) arası.</td></tr>
+      <tr><td class="pname">part1Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Açıkken bir SF2/SFZ bölümünü sessize alır.</td></tr>
+      <tr><td class="pname">part2Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Bir SF2/SFZ bölümünün miks seviyesi (Bölümler 1-4).</td></tr>
+      <tr><td class="pname">part2Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Bir SF2/SFZ bölümünün stereo panı, -1 (sol) ile +1 (sağ) arası.</td></tr>
+      <tr><td class="pname">part2Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Açıkken bir SF2/SFZ bölümünü sessize alır.</td></tr>
+      <tr><td class="pname">part3Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Bir SF2/SFZ bölümünün miks seviyesi (Bölümler 1-4).</td></tr>
+      <tr><td class="pname">part3Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Bir SF2/SFZ bölümünün stereo panı, -1 (sol) ile +1 (sağ) arası.</td></tr>
+      <tr><td class="pname">part3Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Açıkken bir SF2/SFZ bölümünü sessize alır.</td></tr>
+      <tr><td class="pname">part4Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Bir SF2/SFZ bölümünün miks seviyesi (Bölümler 1-4).</td></tr>
+      <tr><td class="pname">part4Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Bir SF2/SFZ bölümünün stereo panı, -1 (sol) ile +1 (sağ) arası.</td></tr>
+      <tr><td class="pname">part4Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Açıkken bir SF2/SFZ bölümünü sessize alır.</td></tr>
+      <tr><td class="pname">modFxDepth</td><td>Float</td><td>0..1</td><td>0.65</td><td data-i18n="ch3.p.modFxDepth">Ortak modülasyon efektinin derinliği (tremolo / Leslie).</td></tr>
+      <tr><td class="pname">modFxRate</td><td>Float</td><td>0..1</td><td>0.45</td><td data-i18n="ch3.p.modFxRate">Ortak modülasyon efektinin hızı (yaklaşık 0.8-10 Hz'ye eşlenir).</td></tr>
+      <tr><td class="pname">reverbMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.reverbMix">Ortak LushReverb'in wet miki.</td></tr>
+      <tr><td class="pname">delayMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.delayMix">Ortak stereo delay'in wet miki.</td></tr>
+      <tr><td class="pname">delayTimeMs</td><td>Float</td><td>40..800 ms</td><td>320</td><td data-i18n="ch3.p.delayTimeMs">Tempo senkronizasyonu kapalıyken delay süresinin milisaniye cinsinden değeri.</td></tr>
+      <tr><td class="pname">delaySync</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.delaySync">Açıkken delay süresi, host temposunu dörtlük nota olarak izler.</td></tr>
+      <tr><td class="pname">eqLow</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqLow">Ortak 3 bantlı EQ'nun alçak bant kazancı.</td></tr>
+      <tr><td class="pname">eqMid</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqMid">Ortak 3 bantlı EQ'nun orta bant kazancı.</td></tr>
+      <tr><td class="pname">eqHigh</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqHigh">Ortak 3 bantlı EQ'nun yüksek bant kazancı.</td></tr>
+    </tbody>
+  </table>
+  <h3 data-i18n="ch3.tempo.t">Tempo senkronizasyonu</h3>
+  <p data-i18n="ch3.tempo.b">Motorun delay'i mutlak milisaniyedir (40-800 ms). Delay Tempo Senkronizasyonunu açın; Quadra, host oynatma konumunun BPM'ini dörtlük nota delay'ine dönüştürür (60000 / BPM, 40-800 ms ile sınırlı) - böylece proje temposu değiştiğinde delay'ler müzikal kalır.</p>
+  <h3 data-i18n="ch3.state.t">Durum geri çağırma</h3>
+  <p data-i18n="ch3.state.b">Eklenti, motorun tam durumunu (dört bölümün tümü, split'ler, pan, FX ve yüklenen SF2/SFZ yolları) tüm 23 host parametresiyle birlikte tek bir blokta saklar. Bir projeyi yeniden açmak, seçili enstrüman dahil her şeyi geri yükler.</p>
+  <p class="dim" data-i18n="ch3.cc">Donanım MIDI kontrolcüleri motorlara MIDI CC köprüsü üzerinden ulaşır; SF2/SFZ workstation ayrıca kendi arayüzü içinde parametre başına MIDI learn sunar.</p>
+</section>
+
+<section id="ch4">
+  <h2><span class="anch">04</span><span data-i18n="m.ch4.title">4. Ortak Ses Kütüphanesi ve Fanfare Live</span></h2>
+  <p data-i18n="ch4.intro">Quadra, Ses Kütüphanesini ve ayarlarını aynı projenin ücretsiz sahne hostu Fanfare Live ile paylaşır.</p>
+  <p data-i18n="ch4.paths">Kütüphane ve ayarlar Windows'ta %APPDATA%\Fanfare, macOS'ta ~/Library/Application Support/Fanfare konumunda bulunur - Fanfare Live'ın kullandığı aynı klasörler.</p>
+  <figure>
+    <img src="assets/img/fanfare_sounds_v2.jpg" alt="Kurulu paketleri içeren Ses Kütüphanesi tarayıcısı" data-i18n-alt="ch4.lib.alt" loading="lazy">
+    <figcaption data-i18n="ch4.lib.cap">Ortak Ses Kütüphanesi tarayıcısı.</figcaption>
+  </figure>
+  <p data-i18n="ch4.p1">Depolama ortak olduğu için Quadra'yı Fanfare Live'ın yanına kurmak asla ikinci bir ~2 GB indirmeyi tetiklemez: paketler, ilk kurulum durumu ve soundLibraryRoot klasör seçimi her iki uygulamada da hatırlanır.</p>
+  <p data-i18n="ch4.p2">Quadra SF2/SFZ motorunun içindeki kütüphane tarayıcısı, sahne hostuyla aynı kataloğu ve kurulu paketleri okur; kullanıcı patch'leri ve isteğe bağlı vintage Roland S-Series disk tarayıcısı dahil.</p>
+  <p data-i18n="ch4.p3">Arayüz dili, tema ve UI ayarları da ortaktır (ui_settings.json) ve 23 arayüz dili kataloğu, editör ilk açıldığında ortak i18n klasörüne yerleştirilir.</p>
+  <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Ekosisteme yeni misiniz? Fanfare Live, bu enstrümanların geldiği ücretsiz sahne hostudur.</a></p>
+</section>
+
+<section id="ch5">
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</span></h2>
+  <p data-i18n="ch5.intro">Quadra SF2/SFZ motoru, klasik konser raflarından esinlenen 4 bölümlü multi-timbral bir SoundFont workstation'ıdır: herhangi bir üçüncü taraf eklenti olmadan 4 katmanlı yığınlar, klavye split'leri ve velocity ile değişen kombinasyonlar kurun.</p>
+  <figure>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ workstation performance görünümü" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Quadra SF2: scope'lu, metreli ve preset çubuklu dört bölüm yuvası.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch5.b1">Performance görünümü: canlı scope'lar, VU metreler, preset çubukları ile bölüm başına ses seviyesi, akort ve güç içeren 4 yuvalı bir donanım rafı (Parts A-D).</li>
+    <li data-i18n="ch5.b2">Edit görünümü: dört bölümün tümü 2x2 ızgarada; sürüklenebilir ADSR zarf grafikleri, filtre cutoff/rezonans ve tıklayarak yazılan akort.</li>
+    <li data-i18n="ch5.b3">Modal olmayan tuş aralığı öğrenme: bir bölümde L: veya H:'ye tıklayın ve split noktalarını ayarlamak için bir tuşa basın; bölüm başına velocity eğrisi (LIN / SOFT / HARD / FIX) ve hassasiyet.</li>
+    <li data-i18n="ch5.b4">Ortak stüdyo FX: mod FX (kapalı / suitcase tremolo / çift rotorlu Leslie 122), Juno chorus, stereo delay, LushReverb ve sürüklenebilir eğri düğümlü taranabilir 3 bantlı EQ.</li>
+    <li data-i18n="ch5.b5">Ücretsiz, ticari açıdan güvenli başlangıç paketleri, gruplandırılmış preset seçici ve kullanıcı patch çekmecesi içeren yerleşik Ses Kütüphanesi tarayıcısı.</li>
+    <li data-i18n="ch5.b6">Kendi .sf2 / .sfz dosyalarınızı doğrudan ön panele sürükleyip bırakın.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Dört bölümün ızgarada yer aldığı Quadra SF2/SFZ edit görünümü" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit görünümü (2x2 dörtlü ızgara).</figcaption>
+  </figure>
+</section>
+
+<section id="ch6">
+  <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 Ton Tekerlekli Organ</span></h2>
+  <p data-i18n="ch6.intro">B3 motoru, ceviz ve fırçalanmış bronz bir konsol içinde eksiksiz bir ton tekerlekli organ sinyal zincirini modeller - harici eklenti gerekmez.</p>
+  <figure>
+    <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 ton tekerlekli organ konsolu" data-i18n-alt="ch6.alt" loading="lazy">
+    <figcaption data-i18n="ch6.cap">B3 Organ: drawbar'lar, tarayıcı ve çift rotorlu Leslie kontrolleri.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch6.b1">Otantik dişli oranları, key click, üreteç diyafonisi (LEAK) ve klasik harmonik perküsyonlu 91 ton tekerlekli üreteç.</li>
+    <li data-i18n="ch6.b2">Warble derinlik kontrollü LC tarayıcı vibrato / chorus (V1-V3, C1-C3).</li>
+    <li data-i18n="ch6.b3">Drive, ton ve swell ekspresyonlu (CC 11) AO-28 tüp preamp.</li>
+    <li data-i18n="ch6.b4">Yavaş / hızlı anahtarı ve frenli, açık veya kapalı çift asenkron Leslie 122 / 147 / 760 kabinleri.</li>
+    <li data-i18n="ch6.b5">Alt oktavı programlanabilir drawbar kayıtlarına dönüştüren isteğe bağlı ters kayıt tuşları (P-KEYS).</li>
+    <li data-i18n="ch6.b6">Yerleşik stüdyo FX: voicing eğrisi, ahşap oda reverb'i, 3 bantlı EQ, kompresyon ve ping-pong delay.</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="anch">07</span><span data-i18n="m.ch7.title">7. Electric Piano</span></h2>
+  <p data-i18n="ch7.intro">Electric Piano motoru, iki fiziksel modellenmiş vintage enstrüman sunar - Room 73 (Rhodes tarzı tine'lar) ve Room 200A (Wurlitzer tarzı reed'ler) - tam bir vintage FX paketiyle.</p>
+  <figure>
+    <img src="assets/img/hotelbar_ep.jpg" alt="Elektrik piyano konsolu" data-i18n-alt="ch7.alt" loading="lazy">
+    <figcaption data-i18n="ch7.cap">Electric Piano: vintage amp ve FX'li Rhodes ve Wurlitzer modelleri.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch7.b1">Room 73: harmonik hırıltı, çan ping'i, tuş yatağı kütlemesi ve çekiç atağı içeren faz hizalı tine ve tonebar modeli.</li>
+    <li data-i18n="ch7.b2">Room 200A: velocity kapılı hırıltı, üst register tatlılığı ve çift yerleşik hoparlör voicing'i içeren elektrostatik reed modeli.</li>
+    <li data-i18n="ch7.b3">Ton ve hissiyat sırası: ses seviyesi, ton, hırıltı, drive, sönüm, velocity eğrisi ve stereo genişlik.</li>
+    <li data-i18n="ch7.b4">Vintage FX sırası: optik stereo tremolo, 6 kademeli phaser, BBD chorus, Leslie 122, bant sönümlü ping-pong delay ve oda reverb'i.</li>
+    <li data-i18n="ch7.b5">12 fabrika preset'i (Mark II Ballad, Suitcase Trem, Bark City, Wurli Leslie ve daha fazlası) artı anında kullanıcı preset kaydetme.</li>
+  </ul>
+</section>
+
+<section id="ch8">
+  <h2><span class="anch">08</span><span data-i18n="m.ch8.title">8. Poloshirt FM Sentezleyici</span></h2>
+  <p data-i18n="ch8.intro">Poloshirt FM; beş donanım topolojisi, derin bir operatör editörü ve 558 vintage fabrika preset'i olan klasik bir FM sentezleyicidir.</p>
+  <figure>
+    <img src="assets/img/coplandx_fm_synth.jpg" alt="Poloshirt FM operatör editörü" data-i18n-alt="ch8.alt" loading="lazy">
+    <figcaption data-i18n="ch8.cap">Poloshirt FM: operatör kartları ve canlı algoritma diyagramı.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch8.b1">Beş topoloji: DX7 (6-op, 32 algoritma), DX21/DX100 (4-op), TX81Z (8 dalga formlu 4-op), çift 2x4-op ve çift 2x6-op katmanlı modlar.</li>
+    <li data-i18n="ch8.b2">Tam operatör kartları: zarf hızları ve seviyeleri, çıkış seviyesi, kaba/ince/detune, sabit frekans modu ve TX81Z dalga formları.</li>
+    <li data-i18n="ch8.b3">Genel geri besleme, LFO ve perde zarfı içeren canlı algoritma diyagramı (algoritmalar 1-32).</li>
+    <li data-i18n="ch8.b4">Donanım kökeni rozetli, DX7, DX100 ve TX81Z ROM bankalarından 558 kategorize preset.</li>
+    <li data-i18n="ch8.b5">DX7 SysEx (.syx) kartuş içe aktarma ve JSON patch kaydetme.</li>
+    <li data-i18n="ch8.b6">Preset kategorisine göre uyarlanmış yerleşik BBD chorus, stereo delay ve LushReverb.</li>
+  </ul>
+</section>
+
+<section id="ch9">
+  <h2><span class="anch">09</span><span data-i18n="m.ch9.title">9. Hairspray VA Sentezleyici</span></h2>
+  <p data-i18n="ch9.intro">Hairspray VA; çift osilatörler, wavetable'lar ve kompakt PERFORM / EDIT fırçalanmış metal konsolu olan 16 sesli bir sanal analog polisynth'tir.</p>
+  <figure>
+    <img src="assets/img/bleep_216_synth.jpg" alt="Hairspray VA sentezleyici" data-i18n-alt="ch9.alt" loading="lazy">
+    <figcaption data-i18n="ch9.cap">Hairspray VA: çift osilatörler, wavetable'lar ve stereo FX.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch9.b1">Klasik analog şekillerin yanı sıra 20 wavetable bankası, osilatör başına seviye, pan, PWM, sub-osilatör ve gürültü içeren çift DCO.</li>
+    <li data-i18n="ch9.b2">Çift ADSR zarfı, klavye takibi ve velocity hassasiyeti olan 12/24 dB ladder filtre.</li>
+    <li data-i18n="ch9.b3">Serbest veya tuş senkronlu, perde, filtre ve amfiye yönlendirilebilen vuran LFO (TRI, SQR, S&amp;H, SIN).</li>
+    <li data-i18n="ch9.b4">Poly / mono / legato ses modları, portamento, detune'lu 6 sesli stereo unison ve analog drift.</li>
+    <li data-i18n="ch9.b5">Stereo FX: BBD chorus, stereo delay, LushReverb (room / hall / plate) ve 3 bantlı EQ.</li>
+    <li data-i18n="ch9.b6">10 kategoride 97 fabrika preset'i, karşılaştır/A-B, kullanıcı preset kaydetme ve herhangi bir kontrolde MIDI learn.</li>
+  </ul>
+</section>
+
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#ch1" data-i18n="m.foot.top">Yukarı dön</a>
+    <a href="index.html" data-i18n="m.foot.home">Quadra ana sayfası</a>
+    <span data-i18n="m.foot.license">Quadra, GNU GPL v3 altında ücretsiz açık kaynaklı bir yazılımdır. Enstrüman bölümleri Fanfare Live kılavuzundan uyarlanmıştır.</span>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

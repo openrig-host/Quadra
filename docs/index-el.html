@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Quadra - Δωρεάν plugin οργάνου 5-σε-1 (VST3 / AU / Standalone)</title>
+<meta name="description" content="Το Quadra της Fanfare είναι ένα δωρεάν, zero-DRM, GPL v3 plugin οργάνου για Windows και macOS: πέντε πραγματικά boutique όργανα (σταθμός εργασίας SF2/SFZ, όργανο B3, ηλεκτρικό πιάνο, FM 6 τελεστών, εικονικό αναλογικό) σε ένα plugin VST3 / AU / Standalone με 23 παραμέτρους αυτοματισμού host, 24 γλώσσες διεπαφής και μια δωρεάν, εμπορικά ασφαλή Βιβλιοθήκη Ήχου ~2 GB." data-i18n-content="meta.desc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/index-el.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/index-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/index-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/index-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/index-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/index-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/index-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/index-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/index-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/index-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/index-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/index-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/index-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/index-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/index-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/index-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/index-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/index-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/index-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/index-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/index-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/index-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/index-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="#instruments" data-i18n="nav.instruments">Όργανα</a>
+      <a href="#features" data-i18n="nav.features">Χαρακτηριστικά</a>
+      <a href="#listen" data-i18n="nav.listen">Ντέμο</a>
+      <a href="#library" data-i18n="nav.library">Βιβλιοθήκη Ήχου</a>
+      <a href="#downloads" data-i18n="nav.downloads">Λήψεις</a>
+      <a href="manual.html" data-i18n="nav.manual">Εγχειρίδιο</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="nav.language">Γλώσσα</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="index.html">English</option>
+        <option data-lang="bn" data-href="index-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="index-de.html">Deutsch</option>
+        <option selected data-lang="el" data-href="index-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="index-es.html">Español</option>
+        <option data-lang="fr" data-href="index-fr.html">Français</option>
+        <option data-lang="hi" data-href="index-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="index-hu.html">Magyar</option>
+        <option data-lang="id" data-href="index-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="index-it.html">Italiano</option>
+        <option data-lang="ja" data-href="index-ja.html">日本語</option>
+        <option data-lang="ko" data-href="index-ko.html">한국어</option>
+        <option data-lang="ms" data-href="index-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="index-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="index-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="index-pl.html">Polski</option>
+        <option data-lang="pt" data-href="index-pt.html">Português</option>
+        <option data-lang="ru" data-href="index-ru.html">Русский</option>
+        <option data-lang="th" data-href="index-th.html">ไทย</option>
+        <option data-lang="tl" data-href="index-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="index-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="index-uk.html">Українська</option>
+        <option data-lang="vi" data-href="index-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="index-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero">
+  <span class="badge" data-i18n="hero.badge">Δωρεάν · Zero-DRM · GPL v3 · Windows &amp; macOS</span>
+  <h1><span class="q">Quadra</span></h1>
+  <p class="subtitle" data-i18n="hero.title">Πέντε όργανα. Ένα plugin.</p>
+  <p class="body" data-i18n="hero.subtitle">Το Quadra βάζει πέντε πραγματικά boutique όργανα της Fanfare μέσα σε ένα μόνο plugin έτοιμο για DAW - με τις αυθεντικές πρόσοψεις στυλ hardware, όχι ένα γενικό πλέγμα κουμπιών.</p>
+  <p class="body" data-i18n="hero.body">Ένας σταθμός εργασίας SF2/SFZ 4 μερών, ένα όργανο B3 με tonewheel και Leslie 122 διπλού ρότορα, φυσικά μοντελοποιημένα ηλεκτρικά πιάνα Rhodes και Wurlitzer, ένα synth FM 6 τελεστών με συμβατότητα DX7 SysEx και ένα πολυφωνικό synth εικονικού αναλογικού με διπλούς ταλαντωτές. Δωρεάν, zero-DRM, GPL v3 και φτιαγμένο για αυτοματισμό από το DAW σας.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="hero.ctaDownload">Λήψη του Quadra</a>
+    <a class="btn" href="manual.html" data-i18n="hero.ctaManual">Διαβάστε το Εγχειρίδιο</a>
+  </div>
+  <p class="formats" data-i18n="hero.formats">VST3 · AU (macOS) · Standalone με ASIO / WASAPI / CoreAudio</p>
+  <p class="paramnote" data-i18n="hero.paramNote">23 παράμετροι αυτοματισμού host · γέφυρα MIDI CC · πλήρης ανάκληση κατάστασης DAW</p>
+</section>
+
+<section id="instruments">
+  <h2><span class="anch">01</span><span data-i18n="inst.title">Πέντε μηχανές, μία μπάρα εναλλαγής</span></h2>
+  <p class="lede" data-i18n="inst.intro">Η επάνω μπάρα εναλλάσσει και τα πέντε όργανα - ή αυτοματοποιήστε την παράμετρο Instrument από το DAW σας. Η εναλλαγή σιγά καθαρά την προηγούμενη μηχανή, ώστε οι νότες να μην κρέμονται ποτέ. Κάθε μηχανή αποδίδει μέσω του πραγματικού boutique UI της Fanfare.</p>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="sf2" aria-selected="true">Quadra SF2</button>
+    <button data-tab="b3" aria-selected="false">B3 Organ</button>
+    <button data-tab="ep" aria-selected="false">Electric Piano</button>
+    <button data-tab="fm" aria-selected="false">Poloshirt FM</button>
+    <button data-tab="va" aria-selected="false">Hairspray VA</button>
+  </div>
+
+  <div class="panel active" data-panel="sf2">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/quadra_perform_v2.jpg" alt="Προβολή performance του σταθμού εργασίας Quadra SF2/SFZ με τέσσερις θέσεις μερών" data-i18n-alt="inst.sf2.alt">
+        <figcaption data-i18n="cap.sf2">Quadra SF2/SFZ - Προβολή Performance</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.sf2.tagline">Σταθμός εργασίας SF2/SFZ 4 μερών</p>
+        <p class="desc" data-i18n="inst.sf2.desc">Στρώστε ή χωρίστε έως τέσσερα μέρη SoundFont με envelope, φίλτρα και κούρδισμα ανά μέρος, συν κοινά mod FX, chorus, delay, πλούσιο reverb και EQ 3 ζωνών. Σύρετε και αφήστε τα δικά σας αρχεία .sf2 / .sfz ή περιηγηθείτε στο ενσωματωμένο συρτάρι της Βιβλιοθήκης Ήχου.</p>
+        <ul class="feats">
+          <li data-i18n="inst.sf2.f1">4 μέρη με splits πληκτρολογίου, καμπύλες velocity και στάθμη / pan / σίγαση ανά μέρος</li>
+          <li data-i18n="inst.sf2.f2">Προβολές Performance και Edit με συρόμενα γραφήματα envelope</li>
+          <li data-i18n="inst.sf2.f3">Κοινό tremolo / Leslie 122, chorus Juno, stereo delay, LushReverb και EQ 3 ζωνών</li>
+          <li data-i18n="inst.sf2.f4">Ενσωματωμένος περιηγητής βιβλιοθήκης, πατς χρήστη και φόρτωση με drag-and-drop</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">Ακούστε το:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Fanfare Grand</span>
+          <span class="eng">Quadra SF2</span>
+          <audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="b3">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/fanfare_b3_organ.jpg" alt="Κονσόλα οργάνου B3 tonewheel με drawbars και χειριστήρια Leslie" data-i18n-alt="inst.b3.alt" loading="lazy">
+        <figcaption data-i18n="cap.b3">B3 Organ - κονσόλα tonewheel</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.b3.tagline">Όργανο tonewheel + Leslie 122 διπλού ρότορα</p>
+        <p class="desc" data-i18n="inst.b3.desc">Ένα όργανο με 91 tonewheel και drawbars σε κονσόλα από καρυδιά και βουρτσισμένο μπρούντζο: key click, αρμονικά κρουστά, βιμπράτο/chorus σαρωτή, overdrive λυχνίας και τρία μοντέλα περιστροφικής καμπίνας (122 / 147 / 760) με έλεγχο slow/fast και φρένου.</p>
+        <ul class="feats">
+          <li data-i18n="inst.b3.f1">9 drawbars με αρμονικά κρουστά και key click</li>
+          <li data-i18n="inst.b3.f2">Βιμπράτο / chorus σαρωτή (V1-V3, C1-C3) με βάθος warble</li>
+          <li data-i18n="inst.b3.f3">Drive προενισχυτή λυχνίας AO-28 και έκφραση swell</li>
+          <li data-i18n="inst.b3.f4">Διπλές ασύγχρονες Leslie 122 / 147 / 760, ανοιχτή ή κλειστή καμπίνα</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">Ακούστε το:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Doo-B B3</span>
+          <span class="eng">B3 Organ</span>
+          <audio src="assets/audio/doo-b-b3.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="ep">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/hotelbar_ep.jpg" alt="Κονσόλα ηλεκτρικού πιάνου με μοντέλα Rhodes και Wurlitzer" data-i18n-alt="inst.ep.alt" loading="lazy">
+        <figcaption data-i18n="cap.ep">Electric Piano - Room 73 / Room 200A</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.ep.tagline">Φυσικά μοντέλα Rhodes &amp; Wurlitzer</p>
+        <p class="desc" data-i18n="inst.ep.desc">Δύο φυσικά μοντελοποιημένα βίνταζ ηλεκτρικά πιάνα - tines του Room 73 και reeds του Room 200A - με bark, bell, stereo tremolo, phaser, chorus, Leslie, tape delay και drive βίνταζ ενισχυτή. Έτοιμα για παίξιμο με μηδενική λήψη δειγμάτων.</p>
+        <ul class="feats">
+          <li data-i18n="inst.ep.f1">Room 73 Rhodes: bark tine, ping καμπάνας και προσβολή σφύρας</li>
+          <li data-i18n="inst.ep.f2">Room 200A Wurlitzer: bark γλώσσας και φωνοποίηση διπλού ηχείου</li>
+          <li data-i18n="inst.ep.f3">Stereo tremolo, phaser 6 σταδίων, chorus BBD και Leslie 122</li>
+          <li data-i18n="inst.ep.f4">12 εργοστασιακές προεπιλογές συν άμεση αποθήκευση προεπιλογών χρήστη</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">Ακούστε το:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button>
+          <span class="name">HotelBar Rhodes</span>
+          <span class="eng">Electric Piano</span>
+          <audio src="assets/audio/hotelbar-rhodes.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="fm">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/coplandx_fm_synth.jpg" alt="Επεξεργαστής τελεστών του συνθέτη Poloshirt FM με διάγραμμα αλγορίθμου" data-i18n-alt="inst.fm.alt" loading="lazy">
+        <figcaption data-i18n="cap.fm">Poloshirt FM - επεξεργαστής τελεστών</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.fm.tagline">FM 6 τελεστών με DX7 SysEx</p>
+        <p class="desc" data-i18n="inst.fm.desc">Κλασική σύνθεση FM με 32 αλγορίθμους, πέντε τοπολογίες hardware (DX7, DX21/DX100, TX81Z, διπλό 4-op, διπλό 6-op), 558 κατηγοριοποιημένες βίνταζ εργοστασιακές προεπιλογές, ζωντανό διάγραμμα αλγορίθμου και εισαγωγή κασέτας .syx - συν chorus, delay και reverb.</p>
+        <ul class="feats">
+          <li data-i18n="inst.fm.f1">Κάρτες τελεστών 6-op / 4-op με συρόμενα envelopes</li>
+          <li data-i18n="inst.fm.f2">32 αλγόριθμοι με ζωντανό διάγραμμα δρομολόγησης φέροντος/διαμορφωτή</li>
+          <li data-i18n="inst.fm.f3">558 βίνταζ προεπιλογές από τις τράπεζες ROM των DX7, DX100 και TX81Z</li>
+          <li data-i18n="inst.fm.f4">Εισαγωγή DX7 SysEx (.syx) και αποθήκευση patch JSON</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">Ακούστε το:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Poloshirt DX7 Piano</span>
+          <span class="eng">Poloshirt FM</span>
+          <audio src="assets/audio/poloshirt-fm-dx7-piano.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="va">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/bleep_216_synth.jpg" alt="Προβολή perform του εικονικού αναλογικού συνθέτη Hairspray" data-i18n-alt="inst.va.alt" loading="lazy">
+        <figcaption data-i18n="cap.va">Hairspray VA - προβολή PERFORM</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.va.tagline">Εικονικό αναλογικό με διπλούς ταλαντωτές</p>
+        <p class="desc" data-i18n="inst.va.desc">Ένα πολυφωνικό synth 16 φωνών με μοντελοποίηση αναλογικού: διπλοί ταλαντωτές με 20 τράπεζες wavetable, φίλτρο ladder 12/24 dB, στοίβα unison, analog drift και stereo chorus BBD, delay και LushReverb.</p>
+        <ul class="feats">
+          <li data-i18n="inst.va.f1">Διπλοί DCO με PWM, υποταλαντωτή, θόρυβο και 20 τράπεζες wavetable</li>
+          <li data-i18n="inst.va.f2">Φίλτρο ladder 12/24 dB με διπλά envelopes ADSR και παρακολούθηση πλήκτρων</li>
+          <li data-i18n="inst.va.f3">Poly / mono / legato, portamento, unison 6 φωνών και analog drift</li>
+          <li data-i18n="inst.va.f4">97 εργοστασιακές προεπιλογές, chorus BBD, stereo delay και LushReverb</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">Ακούστε το:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Hairspray Analog Pad</span>
+          <span class="eng">Hairspray VA</span>
+          <audio src="assets/audio/hairspray-analog-pad.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2><span class="anch">02</span><span data-i18n="feat.title">Φτιαγμένο για το DAW, όχι μόνο για τη σκηνή</span></h2>
+  <p class="lede" data-i18n="feat.intro">Κάθε πτυχή του Quadra είναι σχεδιασμένη για να ελέγχεται από το host σας: παράμετροι με αυτοματισμό, καθαρή εναλλαγή μηχανών και πλήρης ανάκληση κατάστασης.</p>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="feat.p1.t">23 παράμετροι με αυτοματισμό host</h3><p data-i18n="feat.p1.b">Επιλογέας οργάνου, master ένταση, στάθμη / pan / σίγαση Μέρους 1-4, βάθος και ρυθμός mod FX, μίξεις reverb και delay, χρόνος delay και συγχρονισμός tempo και EQ 3 ζωνών - όλα εκτεθειμένα στις γραμμές αυτοματισμού του DAW σας.</p></div>
+    <div class="card"><h3 data-i18n="feat.p2.t">Γέφυρα MIDI CC</h3><p data-i18n="feat.p2.b">Οι hardware ελεγκτές αντιστοιχίζονται απευθείας στις μηχανές, ώστε τα υπάρχοντα rig πληκτρολογίου και fader σας να συνεχίζουν να λειτουργούν μέσα στο plugin.</p></div>
+    <div class="card"><h3 data-i18n="feat.p3.t">Εναλλαγή οργάνων χωρίς κλικ</h3><p data-i18n="feat.p3.b">Η εναλλαγή μηχανών σιγά καθαρά την προηγούμενη, ώστε οι νότες να μην κρέμονται ποτέ όταν αλλάζετε όργανο εν μέσω εκτέλεσης ή μέσω αυτοματισμού.</p></div>
+    <div class="card"><h3 data-i18n="feat.p4.t">ASIO, WASAPI and CoreAudio</h3><p data-i18n="feat.p4.b">Η standalone εφαρμογή προσφέρει ASIO και WASAPI χαμηλής καθυστέρησης στα Windows και CoreAudio στο macOS· μέσα σε DAW το host σας διαχειρίζεται τη συσκευή ήχου.</p></div>
+    <div class="card"><h3 data-i18n="feat.p5.t">Αρχική ρύθμιση πρώτης εκκίνησης 3 βημάτων</h3><p data-i18n="feat.p5.b">Γλώσσα, Ήχος &amp; MIDI και η δωρεάν Βιβλιοθήκη Ήχου - σε 24 γλώσσες διεπαφής· ανοίγει ξανά οποτεδήποτε από το κουμπί Ρύθμιση του υποσέλιδου.</p></div>
+    <div class="card"><h3 data-i18n="feat.p6.t">Ξενάγηση 7 στάσεων</h3><p data-i18n="feat.p6.b">Μια διαδραστική ξενάγηση με spotlight περνά από τη μπάρα εναλλαγής, και τις πέντε πρόσοψεις και τα χειριστήρια του υποσέλιδου. Επαναλάβετε την οποτεδήποτε από το κουμπί Ξενάγηση του υποσέλιδου.</p></div>
+    <div class="card"><h3 data-i18n="feat.p7.t">Πλήρης ανάκληση κατάστασης DAW</h3><p data-i18n="feat.p7.b">Τα projects ανακαλούν κάθε μέρος, split, pan, ρύθμιση FX και φορτωμένη διαδρομή SF2/SFZ - συν όλες τις 23 παραμέτρους host - ακριβώς όπως τα αφήσατε.</p></div>
+    <div class="card"><h3 data-i18n="feat.p8.t">Δωρεάν, zero-DRM, GPL v3</h3><p data-i18n="feat.p8.b">Χωρίς διακομιστές αδειών, χωρίς dongles, χωρίς δοκιμαστικές περιόδους. Το Quadra είναι δωρεάν λογισμικό ανοιχτού κώδικα υπό την GNU GPL v3.</p></div>
+  </div>
+</section>
+
+<section id="listen">
+  <h2><span class="anch">03</span><span data-i18n="listen.title">Ακούστε τις μηχανές</span></h2>
+  <p class="lede" data-i18n="listen.intro">Αυτά τα ντέμο αποδόθηκαν από τις πραγματικές μηχανές του Quadra - χωρίς mockups. Πατήστε play σε οποιοδήποτε κομμάτι· παίζει μόνο ένα κάθε φορά.</p>
+
+  <h3>Quadra SF2/SFZ</h3>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Fanfare Grand</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Amped Rhodes</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-amped-rhodes.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Big Band Horns</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-big-band-horns.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Oktoberfest</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-oktoberfest.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Blade Runner Pad</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-bladerunner.mp3" preload="none"></audio></div>
+
+  <h3>B3 Organ</h3>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Doo-B B3</span><span class="eng">B3 Organ</span><audio src="assets/audio/doo-b-b3.mp3" preload="none"></audio></div>
+
+  <h3>Electric Piano</h3>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Room 73 Rhodes</span><span class="eng">Electric Piano</span><audio src="assets/audio/hotelbar-rhodes.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Room 200A Wurli</span><span class="eng">Electric Piano</span><audio src="assets/audio/hotelbar-wurli.mp3" preload="none"></audio></div>
+
+  <h3>Poloshirt FM</h3>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">DX7 Piano</span><span class="eng">Poloshirt FM</span><audio src="assets/audio/poloshirt-fm-dx7-piano.mp3" preload="none"></audio></div>
+
+  <h3>Hairspray VA</h3>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Analog Pad</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-analog-pad.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Jump 1984</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-jump.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="Αναπαραγωγή ηχητικού ντέμο" data-i18n-aria="ui.playAria"></button><span class="name">Polysynth</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-polysynth.mp3" preload="none"></audio></div>
+
+  <p class="dim" data-i18n="listen.note">Όλα τα ντέμο αποδίδονται από τις ζωντανές μηχανές - τον ίδιο κώδικα που περιλαμβάνεται στο plugin.</p>
+</section>
+
+<section id="library">
+  <h2><span class="anch">04</span><span data-i18n="lib.title">Δωρεάν Βιβλιοθήκη Ήχου ~2 GB - κατεβάστε την μία φορά</span></h2>
+  <div class="callout">
+    <p data-i18n="lib.p1">Η μηχανή Quadra SF2/SFZ περιλαμβάνει ενσωματωμένο περιηγητή για μια δωρεάν, εμπορικά ασφαλή βιβλιοθήκη δειγμάτων. Η αρχική ρύθμιση πρώτης εκκίνησης προσφέρει δύο πακέτα εκκίνησης, με λήψη στο παρασκήνιο, ζωντανή πρόοδο, επαλήθευση SHA-256, συνέχιση και ακύρωση:</p>
+    <div class="pack">
+      <div class="pname">Fanfare Core v1.0</div>
+      <div class="pdesc" data-i18n="lib.pack1desc">Fanfare Core v1.0 (~922 MB) - πιάνο Chateau Grand, Salamander C5 6 στρωμάτων, πλήκτρα σκηνής, όργανα, τράπεζες GM και ντραμς.</div>
+    </div>
+    <div class="pack">
+      <div class="pname">Fanfare Orchestra &amp; Guitars v1.0</div>
+      <div class="pdesc" data-i18n="lib.pack2desc">Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0) - ορχηστρικά τμήματα VSCO 2 CE, ensemble και κιθάρες Amped Strat.</div>
+    </div>
+    <p data-i18n="lib.shared">Ο αποθηκευτικός χώρος είναι κοινόχρηστος με το Fanfare Live (%APPDATA%\Fanfare στα Windows, ~/Library/Application Support/Fanfare στο macOS), οπότε αν χρησιμοποιείτε ήδη το host σκηνής δεν κατεβάζετε ποτέ τη βιβλιοθήκη δύο φορές.</p>
+    <p data-i18n="lib.note">Τα B3 Organ, Electric Piano, Poloshirt FM και Hairspray VA παράγουν ήχο αμέσως - χωρίς λήψη. Φέρτε τα δικά σας αρχεία .sf2 / .sfz οποτεδήποτε με drag and drop.</p>
+  </div>
+</section>
+
+<section id="downloads">
+  <h2><span class="anch">05</span><span data-i18n="dl.title">Λήψη του Quadra</span></h2>
+  <p class="lede" data-i18n="dl.body">Το Quadra είναι δωρεάν λογισμικό ανοιχτού κώδικα (GNU GPL v3). Πάρτε την τελευταία έκδοση από το GitHub Releases ή κλωνοποιήστε το repo για να το χτίσετε μόνοι σας - το plugin μεταγλωττίζει απευθείας τις ζωντανές πηγές μηχανής της Fanfare.</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="dl.releases">Εκδόσεις &amp; εγκαταστάτες</a>
+    <a class="btn" href="https://github.com/openrig-host/Quadra" data-i18n="dl.repo">Αποθετήριο GitHub</a>
+    <a class="btn" href="https://www.gnu.org/licenses/gpl-3.0.html" data-i18n="dl.license">Άδεια GPL v3</a>
+  </div>
+  <p class="formats" data-i18n="dl.platforms">Windows: Quadra.vst3 + Quadra.exe (ASIO) · macOS: Quadra.component (AU) + Quadra.vst3 + Quadra.app</p>
+</section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="live"><a href="https://openrig-host.github.io/fanfare/" data-i18n="foot.live">Μέρος του Fanfare Live - του δωρεάν host σκηνής</a></span>
+    <span data-i18n="foot.copy">Το Quadra είναι ένα project της Fanfare. Δωρεάν λογισμικό ανοιχτού κώδικα υπό την GNU GPL v3.</span>
+    <a href="manual.html" data-i18n="foot.manual">Διαβάστε το εγχειρίδιο</a>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

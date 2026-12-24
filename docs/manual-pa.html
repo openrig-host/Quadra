@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.mtitle">Quadra ਮੈਨੂਅਲ - ਇੰਸਟਾਲੇਸ਼ਨ, ਆਨਬੋਰਡਿੰਗ, ਆਟੋਮੇਸ਼ਨ ਅਤੇ ਪੰਜੇ ਸਾਜ਼</title>
+<meta name="description" content="ਅਧਿਕਾਰਤ Quadra ਮੈਨੂਅਲ: ਇੰਸਟਾਲੇਸ਼ਨ (VST3 / AU / ਸਟੈਂਡਅਲੋਨ), ਪਹਿਲੀ ਵਾਰ ਚਲਾਉਣ ਉੱਤੇ ਆਨਬੋਰਡਿੰਗ ਅਤੇ ਗਾਈਡਡ ਟੂਰ, ਸਾਜ਼ ਸਵਿੱਚਰ ਅਤੇ ਸਾਰੇ 23 DAW ਆਟੋਮੇਸ਼ਨ ਪੈਰਾਮੀਟਰ, ਸਾਂਝੀ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ, ਅਤੇ ਪੰਜਾਂ ਸਾਜ਼ਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਲਈ ਇੱਕ ਅਧਿਆਇ।" data-i18n-content="meta.mdesc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/manual-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/manual-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/manual-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/manual-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/manual-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/manual-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/manual-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/manual-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/manual-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/manual-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/manual-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/manual-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/manual-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/manual-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/manual-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/manual-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="index.html" data-i18n="m.nav.home">Quadra ਹੋਮ</a>
+      <a href="manual.html" data-i18n="nav.manual">ਮੈਨੂਅਲ</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="m.nav.language">ਭਾਸ਼ਾ</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="manual.html">English</option>
+        <option data-lang="bn" data-href="manual-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="manual-de.html">Deutsch</option>
+        <option data-lang="el" data-href="manual-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="manual-es.html">Español</option>
+        <option data-lang="fr" data-href="manual-fr.html">Français</option>
+        <option data-lang="hi" data-href="manual-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="manual-hu.html">Magyar</option>
+        <option data-lang="id" data-href="manual-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="manual-it.html">Italiano</option>
+        <option data-lang="ja" data-href="manual-ja.html">日本語</option>
+        <option data-lang="ko" data-href="manual-ko.html">한국어</option>
+        <option data-lang="ms" data-href="manual-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="manual-nl.html">Nederlands</option>
+        <option selected data-lang="pa" data-href="manual-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="manual-pl.html">Polski</option>
+        <option data-lang="pt" data-href="manual-pt.html">Português</option>
+        <option data-lang="ru" data-href="manual-ru.html">Русский</option>
+        <option data-lang="th" data-href="manual-th.html">ไทย</option>
+        <option data-lang="tl" data-href="manual-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="manual-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="manual-uk.html">Українська</option>
+        <option data-lang="vi" data-href="manual-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="manual-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap manual-layout">
+
+<nav class="toc" aria-label="ਵਿਸ਼ਾ-ਸੂਚੀ" data-i18n-aria="m.toc.aria">
+  <h2 data-i18n="m.toc.title">ਵਿਸ਼ਾ-ਸੂਚੀ</h2>
+  <input class="filter" type="search" placeholder="ਅਧਿਆਇ ਫਿਲਟਰ ਕਰੋ..." data-i18n-placeholder="m.toc.filter" aria-label="ਅਧਿਆਇ ਫਿਲਟਰ ਕਰੋ" data-i18n-aria="m.toc.filterAria">
+  <ol>
+    <li><a href="#ch1" data-i18n="m.ch1.title">1. ਇੰਸਟਾਲੇਸ਼ਨ</a></li>
+    <li><a href="#ch2" data-i18n="m.ch2.title">2. ਆਨਬੋਰਡਿੰਗ ਅਤੇ ਗਾਈਡਡ ਟੂਰ</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. ਸਾਜ਼ ਸਵਿੱਚਰ ਅਤੇ DAW ਆਟੋਮੇਸ਼ਨ</a></li>
+    <li><a href="#ch4" data-i18n="m.ch4.title">4. ਸਾਂਝੀ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ Fanfare Live</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ ਵਰਕਸਟੇਸ਼ਨ</a></li>
+    <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 ਟੋਨਵ੍ਹੀਲ ਆਰਗਨ</a></li>
+    <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
+    <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM ਸਿੰਥ</a></li>
+    <li><a href="#ch9" data-i18n="m.ch9.title">9. Hairspray VA ਸਿੰਥ</a></li>
+  </ol>
+</nav>
+
+<article class="manual-body">
+
+<section id="ch1">
+  <h2><span class="anch">01</span><span data-i18n="m.ch1.title">1. ਇੰਸਟਾਲੇਸ਼ਨ</span></h2>
+  <p data-i18n="ch1.intro">Quadra ਤਿੰਨ ਫਾਰਮੈਟਾਂ ਵਿੱਚ ਆਉਂਦਾ ਹੈ। DAW ਦੇ ਅੰਦਰ, ਤੁਹਾਡਾ ਹੋਸਟ ਜੋ ਪਲਗਇਨ ਫਾਰਮੈਟ ਸਪੋਰਟ ਕਰਦਾ ਹੈ ਉਹ ਵਰਤੋ; ਅਲੱਗ ਵਰਤਣ ਲਈ ਸਟੈਂਡਅਲੋਨ ਐਪ ਵਰਤੋ।</p>
+  <h3 data-i18n="ch1.win">Windows</h3>
+  <ul>
+    <li data-i18n="ch1.win.vst3">VST3: Quadra.vst3 ਨੂੰ ਆਪਣੇ VST3 ਫੋਲਡਰ ਵਿੱਚ ਕਾਪੀ ਕਰੋ (ਆਮ ਤੌਰ ਤੇ C:\Program Files\Common Files\VST3) ਅਤੇ ਆਪਣੇ DAW ਵਿੱਚ ਪਲਗਇਨ ਰੀਸਕੈਨ ਕਰੋ।</li>
+    <li data-i18n="ch1.win.exe">ਸਟੈਂਡਅਲੋਨ: Quadra.exe ਚਲਾਓ। ਪਹਿਲੀ ਵਾਰ ਲਾਂਚ ਤੇ ਆਨਬੋਰਡਿੰਗ ਵਿਜ਼ਾਰਡ ਤੁਹਾਨੂੰ ASIO ਜਾਂ WASAPI ਆਡੀਓ ਡਿਵਾਈਸ, ਬਫਰ ਸਾਈਜ਼ ਅਤੇ ਤੁਹਾਡਾ MIDI ਕੀਬੋਰਡ ਚੁਣਨ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹੈ।</li>
+  </ul>
+  <h3 data-i18n="ch1.mac">macOS</h3>
+  <ul>
+    <li data-i18n="ch1.mac.au">AU: Quadra.component ਨੂੰ ~/Library/Audio/Plug-Ins/Components ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ (ਜਾਂ ਸਾਰੇ ਯੂਜ਼ਰਾਂ ਲਈ /Library/Audio/Plug-Ins/Components), ਫਿਰ ਆਪਣੇ DAW ਵਿੱਚ ਰੀਸਕੈਨ ਕਰੋ।</li>
+    <li data-i18n="ch1.mac.vst3">VST3: Quadra.vst3 ਨੂੰ ~/Library/Audio/Plug-Ins/VST3 ਵਿੱਚ ਇੰਸਟਾਲ ਕਰੋ।</li>
+    <li data-i18n="ch1.mac.app">ਸਟੈਂਡਅਲੋਨ: Quadra.app ਖੋਲ੍ਹੋ। macOS ਆਡੀਓ CoreAudio ਉੱਤੇ ਚੱਲਦਾ ਹੈ; macOS ਪੁੱਛੇ ਤਾਂ ਪਹਿਲੀ ਵਾਰ ਖੋਲ੍ਹਣ ਤੇ Gatekeeper ਪ੍ਰੌੰਪਟ ਮੰਨਜ਼ੂਰ ਕਰੋ।</li>
+  </ul>
+  <p class="dim" data-i18n="ch1.note">ਸਾਰੇ ਫਾਰਮੈਟ ਇੱਕੋ ਲਾਇਸੰਸ-ਮੁਕਤ ਇੰਸਟਾਲ ਸਾਂਝਾ ਕਰਦੇ ਹਨ - ਕਿਸੇ ਵੀ ਪੜਾਅ ਉੱਤੇ ਕੋਈ ਐਕਟੀਵੇਸ਼ਨ, ਖਾਤਾ ਜਾਂ ਡੰਗਲ ਨਹੀਂ।</p>
+</section>
+
+<section id="ch2">
+  <h2><span class="anch">02</span><span data-i18n="m.ch2.title">2. ਆਨਬੋਰਡਿੰਗ ਅਤੇ ਗਾਈਡਡ ਟੂਰ</span></h2>
+  <p data-i18n="ch2.intro">Quadra ਐਡੀਟਰ ਪਹਿਲੀ ਵਾਰ ਖੋਲ੍ਹਣ ਤੇ 3-ਕਦਮਾਂ ਦਾ ਸੈਟਅੱਪ ਵਿਜ਼ਾਰਡ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ। ਇਸਨੂੰ ਫੁਟਰ ਦੇ Setup ਬਟਨ ਤੋਂ ਕਦੇ ਵੀ ਦੁਬਾਰਾ ਖੋਲ੍ਹਿਆ ਜਾ ਸਕਦਾ ਹੈ।</p>
+  <h3 data-i18n="ch2.step1.t">ਕਦਮ 1 - ਭਾਸ਼ਾ</h3>
+  <p data-i18n="ch2.step1.b">24 ਬੰਡਲ ਇੰਟਰਫੇਸ ਭਾਸ਼ਾਵਾਂ ਵਿੱਚੋਂ ਆਪਣੀ ਡਿਸਪਲੇ ਭਾਸ਼ਾ ਚੁਣੋ। ਫੁਟਰ ਦੇ ਭਾਸ਼ਾ ਮੀਨੂ ਤੋਂ ਕਦੇ ਵੀ ਬਦਲ ਸਕਦੇ ਹੋ; ਚੋਣ ਯਾਦ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।</p>
+  <h3 data-i18n="ch2.step2.t">ਕਦਮ 2 - Audio &amp; MIDI</h3>
+  <p data-i18n="ch2.step2.b">ਸਟੈਂਡਅਲੋਨ ਐਪ ਵਿੱਚ, ਆਪਣਾ ਆਡੀਓ ਆਉਟਪੁੱਟ ਡਿਵਾਈਸ, ਸੈਂਪਲ ਰੇਟ, ਬਫਰ ਸਾਈਜ਼ ਅਤੇ MIDI ਇਨਪੁੱਟ ਚੁਣੋ। DAW ਦੇ ਅੰਦਰ ਇਹ ਕਦਮ ਦੱਸਦਾ ਹੈ ਕਿ ਤੁਹਾਡਾ ਹੋਸਟ ਟ੍ਰੈਕ ਹੀ ਰੂਟਿੰਗ, ਸੈਂਪਲ ਰੇਟ ਅਤੇ MIDI ਸੰਭਾਲਦਾ ਹੈ।</p>
+  <h3 data-i18n="ch2.step3.t">ਕਦਮ 3 - ਮੁਫ਼ਤ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ</h3>
+  <p data-i18n="ch2.step3.b">ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਲਈ ਫੋਲਡਰ ਚੁਣੋ ਅਤੇ ਦੋ ਮੁਫ਼ਤ ਕਮਰਸ਼ੀਅਲ-ਸੇਫ ਸਟਾਰਟਰ ਪੈਕ (ਕੁੱਲ ਲਗਭਗ 2 GB) ਕਤਾਰ ਵਿੱਚ ਲਗਾਓ। ਤੁਸੀਂ ਵਜਾਉਂਦੇ ਰਹਿੰਦੇ ਹੋ ਅਤੇ ਡਾਊਨਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਲਾਈਵ ਪ੍ਰਗਤੀ ਨਾਲ ਚੱਲਦੇ ਹਨ; SHA-256 ਤਸਦੀਕ, ਰਿਜ਼ਿਊਮ ਅਤੇ ਰੱਦ ਬਿਲਟ-ਇਨ ਹਨ।</p>
+  <figure>
+    <img src="assets/img/quadra_downloads_v2.jpg" alt="ਲਾਈਵ ਪ੍ਰਗਤੀ ਵਾਲਾ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਡਾਊਨਲੋਡ ਮੈਨੇਜਰ" data-i18n-alt="ch2.dl.alt" loading="lazy">
+    <figcaption data-i18n="ch2.dl.cap">ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਡਾਊਨਲੋਡ ਬੈਕਗ੍ਰਾਊਂਡ ਵਿੱਚ ਲਾਈਵ ਪ੍ਰਗਤੀ ਨਾਲ ਚੱਲਦੇ ਹਨ।</figcaption>
+  </figure>
+  <p data-i18n="ch2.packs">ਪੈਕ ਹਨ Fanfare Core v1.0 (~922 MB) ਅਤੇ Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0)। B3 Organ, Electric Piano, Poloshirt FM ਅਤੇ Hairspray VA ਬਿਨਾਂ ਕਿਸੇ ਡਾਊਨਲੋਡ ਦੇ ਤੁਰੰਤ ਕੰਮ ਕਰਦੇ ਹਨ।</p>
+  <p class="dim" data-i18n="ch2.reopen">ਸੈਟਅੱਪ ਜਲਦੀ ਖ਼ਤਮ ਕਰ ਲਿਆ? ਫੁਟਰ ਦੇ Setup ਬਟਨ ਨਾਲ ਵਿਜ਼ਾਰਡ ਕਦੇ ਵੀ ਦੁਬਾਰਾ ਖੋਲ੍ਹੋ - ਤੁਹਾਡੀਆਂ ਚੋਣਾਂ ਯਾਦ ਰੱਖੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।</p>
+  <h3 data-i18n="ch2.tour.t">7-ਸਟਾਪ ਗਾਈਡਡ ਟੂਰ</h3>
+  <p data-i18n="ch2.tour.b">ਆਨਬੋਰਡਿੰਗ ਦੇ ਅੰਤ ਤੇ (ਜਾਂ ਫੁਟਰ ਦੇ Tour ਬਟਨ ਰਾਹੀਂ ਕਦੇ ਵੀ) ਇੱਕ ਇੰਟਰਐਕਟਿਵ ਸਪਾਟਲਾਈਟ ਟੂਰ ਪਲਗਇਨ ਨਾਲ ਜਾਣ-ਪਛਾਣ ਕਰਾਉਂਦਾ ਹੈ। ਐਰੋ ਕੀਜ਼ ਜਾਂ Back / Next ਬਟਨ ਵਰਤੋ; Esc ਇਸਨੂੰ ਬੰਦ ਕਰਦਾ ਹੈ।</p>
+  <ol>
+    <li data-i18n="ch2.tour.s1">ਸਟਾਪ 1: 5-in-1 ਸਾਜ਼ ਸਵਿੱਚਰ ਬਾਰ</li>
+    <li data-i18n="ch2.tour.s2">ਸਟਾਪ 2: Quadra SF2/SFZ ਵਰਕਸਟੇਸ਼ਨ ਫੇਸਪਲੇਟ</li>
+    <li data-i18n="ch2.tour.s3">ਸਟਾਪ 3: B3 ਟੋਨਵ੍ਹੀਲ ਆਰਗਨ ਅਤੇ Leslie 122</li>
+    <li data-i18n="ch2.tour.s4">ਸਟਾਪ 4: Rhodes ਅਤੇ Wurlitzer ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ</li>
+    <li data-i18n="ch2.tour.s5">ਸਟਾਪ 5: Poloshirt 6-op FM ਸਿੰਥ</li>
+    <li data-i18n="ch2.tour.s6">ਸਟਾਪ 6: Hairspray ਵਰਚੁਅਲ ਐਨਾਲਾਗ ਸਿੰਥ</li>
+    <li data-i18n="ch2.tour.s7">ਸਟਾਪ 7: ਫੁਟਰ - Setup, Tour ਅਤੇ 24 ਭਾਸ਼ਾਵਾਂ</li>
+  </ol>
+</section>
+
+<section id="ch3">
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. ਸਾਜ਼ ਸਵਿੱਚਰ ਅਤੇ DAW ਆਟੋਮੇਸ਼ਨ</span></h2>
+  <p data-i18n="ch3.intro">ਐਡੀਟਰ ਦੀ ਉਪਰਲੀ ਬਾਰ ਪੰਜਾਂ ਸਾਜ਼ਾਂ ਵਿਚਕਾਰ ਬਦਲਦੀ ਹੈ। ਇਹੋ ਸਵਿੱਚ ਤੁਹਾਡੇ DAW ਵਿੱਚ Instrument ਪੈਰਾਮੀਟਰ ਵਜੋਂ ਦਿਖਾਇਆ ਜਾਂਦਾ ਹੈ, ਇਸ ਲਈ ਤੁਸੀਂ ਟ੍ਰੈਕ ਤੋਂ ਇੰਜਣ ਬਦਲਣਾ ਆਟੋਮੇਟ ਕਰ ਸਕਦੇ ਹੋ।</p>
+  <p data-i18n="ch3.switch">ਸਾਜ਼ ਬਦਲਣ ਤੇ ਪਿਛਲਾ ਇੰਜਣ ਸਾਫ਼ ਤੌਰ ਤੇ ਚੁੱਪ ਹੋ ਜਾਂਦਾ ਹੈ - ਨੋਟ ਕਦੇ ਨਹੀਂ ਅਟਕਦੇ। ਹਰ ਸਾਜ਼ ਆਪਣਾ ਸਟੇਟ ਰੱਖਦਾ ਹੈ, ਅਤੇ ਪੂਰਾ ਪਲਗਇਨ ਸਟੇਟ ਤੁਹਾਡੇ ਪ੍ਰੋਜੈਕਟ ਨਾਲ ਸੰਭਾਲਿਆ ਜਾਂਦਾ ਹੈ।</p>
+  <p data-i18n="ch3.params">Quadra 23 ਹੋਸਟ-ਆਟੋਮੇਟੇਬਲ ਪੈਰਾਮੀਟਰ ਦਿਖਾਉਂਦਾ ਹੈ। ਹੇਠਾਂ ਦਿੱਤੇ ਪੈਰਾਮੀਟਰ ਨਾਮ ਉਹੋ ਸ਼ਬਦਿਕ ਨਾਮ ਹਨ ਜੋ ਤੁਹਾਡਾ DAW ਦਿਖਾਉਂਦਾ ਹੈ।</p>
+  <table class="params">
+    <thead>
+      <tr>
+        <th data-i18n="ch3.col.param">ਪੈਰਾਮੀਟਰ</th>
+        <th data-i18n="ch3.col.type">ਕਿਸਮ</th>
+        <th data-i18n="ch3.col.range">ਰੇਂਜ</th>
+        <th data-i18n="ch3.col.default">ਡਿਫਾਲਟ</th>
+        <th data-i18n="ch3.col.desc">ਇਹ ਕੀ ਕਰਦਾ ਹੈ</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="pname">instrument</td><td>Choice</td><td>0-4</td><td>0 (Quadra SF2)</td><td data-i18n="ch3.p.instrument">ਸਰਗਰਮ ਇੰਜਣ ਚੁਣਦਾ ਹੈ: Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM ਜਾਂ Hairspray VA।</td></tr>
+      <tr><td class="pname">masterGain</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.masterGain">ਪੂਰੇ ਪਲਗਇਨ ਦਾ ਮਾਸਟਰ ਆਉਟਪੁੱਟ ਲੈਵਲ।</td></tr>
+      <tr><td class="pname">part1Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਮਿਕਸ ਲੈਵਲ (Parts 1-4)।</td></tr>
+      <tr><td class="pname">part1Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਸਟੀਰੀਓ ਪੈਨ, -1 (ਖੱਬੇ) ਤੋਂ +1 (ਸੱਜੇ)।</td></tr>
+      <tr><td class="pname">part1Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">ਚਾਲੂ ਹੋਣ ਤੇ ਇੱਕ SF2/SFZ ਭਾਗ ਨੂੰ ਮਿਊਟ ਕਰਦਾ ਹੈ।</td></tr>
+      <tr><td class="pname">part2Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਮਿਕਸ ਲੈਵਲ (Parts 1-4)।</td></tr>
+      <tr><td class="pname">part2Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਸਟੀਰੀਓ ਪੈਨ, -1 (ਖੱਬੇ) ਤੋਂ +1 (ਸੱਜੇ)।</td></tr>
+      <tr><td class="pname">part2Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">ਚਾਲੂ ਹੋਣ ਤੇ ਇੱਕ SF2/SFZ ਭਾਗ ਨੂੰ ਮਿਊਟ ਕਰਦਾ ਹੈ।</td></tr>
+      <tr><td class="pname">part3Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਮਿਕਸ ਲੈਵਲ (Parts 1-4)।</td></tr>
+      <tr><td class="pname">part3Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਸਟੀਰੀਓ ਪੈਨ, -1 (ਖੱਬੇ) ਤੋਂ +1 (ਸੱਜੇ)।</td></tr>
+      <tr><td class="pname">part3Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">ਚਾਲੂ ਹੋਣ ਤੇ ਇੱਕ SF2/SFZ ਭਾਗ ਨੂੰ ਮਿਊਟ ਕਰਦਾ ਹੈ।</td></tr>
+      <tr><td class="pname">part4Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਮਿਕਸ ਲੈਵਲ (Parts 1-4)।</td></tr>
+      <tr><td class="pname">part4Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">ਇੱਕ SF2/SFZ ਭਾਗ ਦਾ ਸਟੀਰੀਓ ਪੈਨ, -1 (ਖੱਬੇ) ਤੋਂ +1 (ਸੱਜੇ)।</td></tr>
+      <tr><td class="pname">part4Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">ਚਾਲੂ ਹੋਣ ਤੇ ਇੱਕ SF2/SFZ ਭਾਗ ਨੂੰ ਮਿਊਟ ਕਰਦਾ ਹੈ।</td></tr>
+      <tr><td class="pname">modFxDepth</td><td>Float</td><td>0..1</td><td>0.65</td><td data-i18n="ch3.p.modFxDepth">ਸਾਂਝੇ ਮਾਡਿਊਲੇਸ਼ਨ ਇਫੈਕਟ ਦੀ ਡੂੰਘਾਈ (ਟ੍ਰੇਮੋਲੋ / Leslie)।</td></tr>
+      <tr><td class="pname">modFxRate</td><td>Float</td><td>0..1</td><td>0.45</td><td data-i18n="ch3.p.modFxRate">ਸਾਂਝੇ ਮਾਡਿਊਲੇਸ਼ਨ ਇਫੈਕਟ ਦੀ ਰੇਟ (ਲਗਭਗ 0.8-10 Hz ਉੱਤੇ ਮੈਪ ਹੁੰਦੀ ਹੈ)।</td></tr>
+      <tr><td class="pname">reverbMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.reverbMix">ਸਾਂਝੇ LushReverb ਦਾ ਵੈੱਟ ਮਿਕਸ।</td></tr>
+      <tr><td class="pname">delayMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.delayMix">ਸਾਂਝੇ ਸਟੀਰੀਓ ਡਿਲੇ ਦਾ ਵੈੱਟ ਮਿਕਸ।</td></tr>
+      <tr><td class="pname">delayTimeMs</td><td>Float</td><td>40..800 ms</td><td>320</td><td data-i18n="ch3.p.delayTimeMs">ਟੈਂਪੋ ਸਿੰਕ ਬੰਦ ਹੋਣ ਤੇ ਮਿਲੀਸਕਿੰਟਾਂ ਵਿੱਚ ਡਿਲੇ ਟਾਈਮ।</td></tr>
+      <tr><td class="pname">delaySync</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.delaySync">ਚਾਲੂ ਹੋਣ ਤੇ, ਡਿਲੇ ਟਾਈਮ ਹੋਸਟ ਟੈਂਪੋ ਦਾ ਚੌਥਾਈ ਨੋਟ ਵਜੋਂ ਅਨੁਸਰਣ ਕਰਦਾ ਹੈ।</td></tr>
+      <tr><td class="pname">eqLow</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqLow">ਸਾਂਝੇ 3-ਬੈਂਡ EQ ਦਾ ਲੋ ਬੈਂਡ ਗੇਨ।</td></tr>
+      <tr><td class="pname">eqMid</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqMid">ਸਾਂਝੇ 3-ਬੈਂਡ EQ ਦਾ ਮਿਡ ਬੈਂਡ ਗੇਨ।</td></tr>
+      <tr><td class="pname">eqHigh</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqHigh">ਸਾਂਝੇ 3-ਬੈਂਡ EQ ਦਾ ਹਾਈ ਬੈਂਡ ਗੇਨ।</td></tr>
+    </tbody>
+  </table>
+  <h3 data-i18n="ch3.tempo.t">ਟੈਂਪੋ ਸਿੰਕ</h3>
+  <p data-i18n="ch3.tempo.b">ਇੰਜਣ ਦਾ ਡਿਲੇ ਐਬਸੋਲਿਊਟ ਮਿਲੀਸਕਿੰਟ ਹੈ (40-800 ms)। Delay Tempo Sync ਚਾਲੂ ਕਰੋ ਅਤੇ Quadra ਹੋਸਟ ਪਲੇਹੈੱਡ BPM ਨੂੰ ਚੌਥਾਈ-ਨੋਟ ਡਿਲੇ ਵਿੱਚ ਬਦਲ ਦਿੰਦਾ ਹੈ (60000 / BPM, 40-800 ms ਉੱਤੇ ਕਲੈੰਪ ਕੀਤਾ) - ਇਸ ਲਈ ਪ੍ਰੋਜੈਕਟ ਟੈਂਪੋ ਬਦਲਣ ਉੱਤੇ ਵੀ ਡਿਲੇ ਸੰਗੀਤਮਈ ਰਹਿੰਦੇ ਹਨ।</p>
+  <h3 data-i18n="ch3.state.t">ਸਟੇਟ ਰੀਕਾਲ</h3>
+  <p data-i18n="ch3.state.b">ਪਲਗਇਨ ਪੂਰਾ ਇੰਜਣ ਸਟੇਟ (ਚਾਰੇ ਭਾਗ, ਸਪਲਿਟ, ਪੈਨ, FX ਅਤੇ ਲੋਡ ਕੀਤੇ SF2/SFZ ਪਾਥ) ਸਾਰੇ 23 ਹੋਸਟ ਪੈਰਾਮੀਟਰਾਂ ਨਾਲ ਇੱਕੋ ਬਲਾਕ ਵਿੱਚ ਸਟੋਰ ਕਰਦਾ ਹੈ। ਪ੍ਰੋਜੈਕਟ ਦੁਬਾਰਾ ਖੋਲ੍ਹਣ ਤੇ ਸਭ ਕੁਝ ਬਹਾਲ ਹੋ ਜਾਂਦਾ ਹੈ, ਚੁਣੇ ਹੋਏ ਸਾਜ਼ ਸਮੇਤ।</p>
+  <p class="dim" data-i18n="ch3.cc">ਹਾਰਡਵੇਅਰ MIDI ਕੰਟਰੋਲਰ MIDI CC ਬ੍ਰਿਜ ਰਾਹੀਂ ਇੰਜਣਾਂ ਤੱਕ ਪਹੁੰਚਦੇ ਹਨ; SF2/SFZ ਵਰਕਸਟੇਸ਼ਨ ਆਪਣੇ UI ਦੇ ਅੰਦਰ ਪ੍ਰਤੀ-ਪੈਰਾਮੀਟਰ MIDI learn ਵੀ ਦਿੰਦਾ ਹੈ।</p>
+</section>
+
+<section id="ch4">
+  <h2><span class="anch">04</span><span data-i18n="m.ch4.title">4. ਸਾਂਝੀ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ Fanfare Live</span></h2>
+  <p data-i18n="ch4.intro">Quadra ਆਪਣੀ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ ਸੈਟਿੰਗਾਂ ਉਸੇ ਪ੍ਰੋਜੈਕਟ ਦੇ ਮੁਫ਼ਤ ਸਟੇਜ ਹੋਸਟ Fanfare Live ਨਾਲ ਸਾਂਝੀਆਂ ਕਰਦਾ ਹੈ।</p>
+  <p data-i18n="ch4.paths">ਲਾਇਬ੍ਰੇਰੀ ਅਤੇ ਸੈਟਿੰਗਾਂ Windows ਉੱਤੇ %APPDATA%\Fanfare ਅਤੇ macOS ਉੱਤੇ ~/Library/Application Support/Fanfare ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ - ਉਹੋ ਫੋਲਡਰ ਜੋ Fanfare Live ਵਰਤਦਾ ਹੈ।</p>
+  <figure>
+    <img src="assets/img/fanfare_sounds_v2.jpg" alt="ਇੰਸਟਾਲ ਕੀਤੇ ਪੈਕਾਂ ਵਾਲਾ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਬ੍ਰਾਊਜ਼ਰ" data-i18n-alt="ch4.lib.alt" loading="lazy">
+    <figcaption data-i18n="ch4.lib.cap">ਸਾਂਝਾ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਬ੍ਰਾਊਜ਼ਰ।</figcaption>
+  </figure>
+  <p data-i18n="ch4.p1">ਸਟੋਰੇਜ ਸਾਂਝੀ ਹੋਣ ਕਰਕੇ, Fanfare Live ਦੇ ਨਾਲ Quadra ਇੰਸਟਾਲ ਕਰਨ ਤੇ ਕਦੇ ਦੂਜੀ ~2 GB ਡਾਊਨਲੋਡ ਸ਼ੁਰੂ ਨਹੀਂ ਹੁੰਦੀ: ਪੈਕ, ਆਨਬੋਰਡਿੰਗ ਸਟੇਟ ਅਤੇ soundLibraryRoot ਫੋਲਡਰ ਦੀ ਚੋਣ ਦੋਹਾਂ ਐਪਾਂ ਵਿੱਚ ਯਾਦ ਰੱਖੀ ਜਾਂਦੀ ਹੈ।</p>
+  <p data-i18n="ch4.p2">Quadra SF2/SFZ ਇੰਜਣ ਦੇ ਅੰਦਰ ਲਾਇਬ੍ਰੇਰੀ ਬ੍ਰਾਊਜ਼ਰ ਸਟੇਜ ਹੋਸਟ ਵਾਲਾ ਹੀ ਕੈਟਾਲੌਗ ਅਤੇ ਇੰਸਟਾਲ ਕੀਤੇ ਪੈਕ ਪੜ੍ਹਦਾ ਹੈ, ਜਿਸ ਵਿੱਚ ਯੂਜ਼ਰ ਪੈਚ ਅਤੇ ਵਿਕਲਪਿਕ ਪੁਰਾਤਨ Roland S-Series ਡਿਸਕ ਬ੍ਰਾਊਜ਼ਰ ਸ਼ਾਮਲ ਹਨ।</p>
+  <p data-i18n="ch4.p3">ਇੰਟਰਫੇਸ ਭਾਸ਼ਾ, ਥੀਮ ਅਤੇ UI ਸੈਟਿੰਗਾਂ ਵੀ ਸਾਂਝੀਆਂ ਹਨ (ui_settings.json), ਅਤੇ ਪਹਿਲੀ ਵਾਰ ਐਡੀਟਰ ਖੋਲ੍ਹਣ ਤੇ 23 ਇੰਟਰਫੇਸ ਭਾਸ਼ਾ ਕੈਟਾਲੌਗ ਸਾਂਝੇ i18n ਫੋਲਡਰ ਵਿੱਚ ਸੀਡ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।</p>
+  <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">ਇਸ ਈਕੋਸਿਸਟਮ ਵਿੱਚ ਨਵੇਂ ਹੋ? Fanfare Live ਉਹ ਮੁਫ਼ਤ ਸਟੇਜ ਹੋਸਟ ਹੈ ਜਿੱਥੋਂ ਇਹ ਸਾਜ਼ ਆਏ ਹਨ।</a></p>
+</section>
+
+<section id="ch5">
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ ਵਰਕਸਟੇਸ਼ਨ</span></h2>
+  <p data-i18n="ch5.intro">Quadra SF2/SFZ ਇੰਜਣ ਕਲਾਸਿਕ ਗਿਗਿੰਗ ਰੈਕਾਂ ਤੋਂ ਪ੍ਰੇਰਿਤ 4-ਭਾਗ ਮਲਟੀ-ਟਿੰਬਰਲ SoundFont ਵਰਕਸਟੇਸ਼ਨ ਹੈ: ਬਿਨਾਂ ਕਿਸੇ ਥਰਡ-ਪਾਰਟੀ ਪਲਗਇਨ ਦੇ 4-ਲੇਅਰ ਸਟੈਕ, ਕੀਬੋਰਡ ਸਪਲਿਟ ਅਤੇ ਵੈਲੋਸਿਟੀ-ਸਵਿੱਚਡ ਸੰਜੋਗ ਬਣਾਓ।</p>
+  <figure>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ ਵਰਕਸਟੇਸ਼ਨ ਪਰਫਾਰਮੈਂਸ ਵਿਊ" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Quadra SF2: ਸਕੋਪ, ਮੀਟਰ ਅਤੇ ਪ੍ਰੀਸੈੱਟ ਬਾਰ ਵਾਲੇ ਚਾਰ ਭਾਗ ਬੇਅ।</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch5.b1">ਪਰਫਾਰਮੈਂਸ ਵਿਊ: ਲਾਈਵ ਸਕੋਪ, VU ਮੀਟਰ, ਪ੍ਰੀਸੈੱਟ ਬਾਰ, ਪ੍ਰਤੀ-ਭਾਗ ਵੌਲਿਊਮ, ਟਿਊਨ ਅਤੇ ਪਾਵਰ ਵਾਲਾ 4-ਬੇਅ ਹਾਰਡਵੇਅਰ ਰੈਕ (Parts A-D)।</li>
+    <li data-i18n="ch5.b2">ਏਡਿਟ ਵਿਊ: ਡਰੈਗ ਕਰਨ ਯੋਗ ADSR ਐਨਵੈਲਪ ਗ੍ਰਾਫਾਂ, ਫਿਲਟਰ ਕੱਟਆਫ/ਰੈਜ਼ੋਨੈਂਸ ਅਤੇ ਕਲਿੱਕ-ਟੂ-ਟਾਈਪ ਟਿਊਨਿੰਗ ਨਾਲ 2x2 ਗਰਿੱਡ ਵਿੱਚ ਚਾਰੇ ਭਾਗ।</li>
+    <li data-i18n="ch5.b3">ਨਾਨ-ਮੋਡਲ ਕੀ-ਰੇਂਜ ਲਰਨ: ਕਿਸੇ ਭਾਗ ਉੱਤੇ L: ਜਾਂ H: ਕਲਿੱਕ ਕਰੋ ਅਤੇ ਸਪਲਿਟ ਬਿੰਦੂ ਸੈੱਟ ਕਰਨ ਲਈ ਇੱਕ ਕੁੰਜੀ ਵਜਾਓ; ਪ੍ਰਤੀ-ਭਾਗ ਵੈਲੋਸਿਟੀ ਕਰਵ (LIN / SOFT / HARD / FIX) ਅਤੇ ਸੰਵੇਦਨਸ਼ੀਲਤਾ।</li>
+    <li data-i18n="ch5.b4">ਸਾਂਝੇ ਸਟੂਡੀਓ FX: mod FX (off / ਸੂਟਕੇਸ ਟ੍ਰੇਮੋਲੋ / ਡੁਅਲ-ਰੋਟਰ Leslie 122), Juno ਕੋਰਸ, ਸਟੀਰੀਓ ਡਿਲੇ, LushReverb ਅਤੇ ਡਰੈਗ ਕਰਨ ਯੋਗ ਕਰਵ ਨੋਡਾਂ ਵਾਲਾ ਸਵੀਪੇਬਲ 3-ਬੈਂਡ EQ।</li>
+    <li data-i18n="ch5.b5">ਮੁਫ਼ਤ ਕਮਰਸ਼ੀਅਲ-ਸੇਫ ਸਟਾਰਟਰ ਪੈਕ, ਸਮੂਹਿਤ ਪ੍ਰੀਸੈੱਟ ਪਿਕਰ ਅਤੇ ਯੂਜ਼ਰ ਪੈਚ ਦਰਾਜ਼ ਵਾਲਾ ਬਿਲਟ-ਇਨ ਸਾਊਂਡ ਲਾਇਬ੍ਰੇਰੀ ਬ੍ਰਾਊਜ਼ਰ।</li>
+    <li data-i18n="ch5.b6">ਆਪਣੀਆਂ .sf2 / .sfz ਫਾਈਲਾਂ ਸਿੱਧੀਆਂ ਫੇਸਪਲੇਟ ਉੱਤੇ ਡਰੈਗ ਅਤੇ ਡ੍ਰੌਪ ਕਰੋ।</li>
+  </ul>
+  <figure>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="ਗਰਿੱਡ ਵਿੱਚ ਚਾਰ ਭਾਗਾਂ ਵਾਲਾ Quadra SF2/SFZ ਏਡਿਟ ਵਿਊ" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - ਏਡਿਟ ਵਿਊ (2x2 ਕਵਾਡ ਗਰਿੱਡ)।</figcaption>
+  </figure>
+</section>
+
+<section id="ch6">
+  <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 ਟੋਨਵ੍ਹੀਲ ਆਰਗਨ</span></h2>
+  <p data-i18n="ch6.intro">B3 ਇੰਜਣ ਅਖਰੋਟ ਲੱਕੜ ਅਤੇ ਬ੍ਰਸ਼ਡ-ਕਾਂਸੀ ਕੰਸੋਲ ਵਿੱਚ ਪੂਰਾ ਟੋਨਵ੍ਹੀਲ ਆਰਗਨ ਸਿਗਨਲ ਚੇਨ ਮਾਡਲ ਕਰਦਾ ਹੈ - ਕੋਈ ਬਾਹਰੀ ਪਲਗਇਨ ਜ਼ਰੂਰੀ ਨਹੀਂ।</p>
+  <figure>
+    <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 ਟੋਨਵ੍ਹੀਲ ਆਰਗਨ ਕੰਸੋਲ" data-i18n-alt="ch6.alt" loading="lazy">
+    <figcaption data-i18n="ch6.cap">B3 Organ: ਡਰਾਬਾਰ, ਸਕੈਨਰ ਅਤੇ ਡੁਅਲ-ਰੋਟਰ Leslie ਕੰਟਰੋਲ।</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch6.b1">ਅਸਲੀ ਗੀਅਰ ਅਨੁਪਾਤ, ਕੀ ਕਲਿੱਕ, ਜਨਰੇਟਰ ਕਰਾਸਟਾਕ (LEAK) ਅਤੇ ਕਲਾਸਿਕ ਹਾਰਮੋਨਿਕ ਪਰਕਸ਼ਨ ਵਾਲਾ 91-ਟੋਨਵ੍ਹੀਲ ਜਨਰੇਟਰ।</li>
+    <li data-i18n="ch6.b2">ਵੌਰਬਲ ਡੂੰਘਾਈ ਕੰਟਰੋਲ ਨਾਲ LC ਸਕੈਨਰ ਵਾਈਬ੍ਰਾਟੋ / ਕੋਰਸ (V1-V3, C1-C3)।</li>
+    <li data-i18n="ch6.b3">ਡਰਾਈਵ, ਟੋਨ ਅਤੇ ਸਵੈੱਲ ਐਕਸਪ੍ਰੈਸ਼ਨ (CC 11) ਵਾਲਾ AO-28 ਟਿਊਬ ਪ੍ਰੀਐਂਪ।</li>
+    <li data-i18n="ch6.b4">ਸਲੋ / ਫਾਸਟ ਰੌਕਰ ਅਤੇ ਬ੍ਰੇਕ ਨਾਲ ਡੁਅਲ ਅਸਿੰਕ੍ਰੋਨਸ Leslie 122 / 147 / 760 ਕੈਬਿਨੇਟ, ਖੁੱਲ੍ਹੇ ਜਾਂ ਬੰਦ।</li>
+    <li data-i18n="ch6.b5">ਵਿਕਲਪਿਕ ਇਨਵਰਟਡ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਕੁੰਜੀਆਂ (P-KEYS) ਜੋ ਹੇਠਲੇ ਔਕਟੇਵ ਨੂੰ ਪ੍ਰੋਗਰਾਮੇਬਲ ਡਰਾਬਾਰ ਰਜਿਸਟ੍ਰੇਸ਼ਨਾਂ ਵਿੱਚ ਬਦਲ ਦਿੰਦੀਆਂ ਹਨ।</li>
+    <li data-i18n="ch6.b6">ਆਨਬੋਰਡ ਸਟੂਡੀਓ FX: ਵੋਇਸਿੰਗ ਕਰਵ, ਵੁੱਡ ਰੂਮ ਰਿਵਰਬ, 3-ਬੈਂਡ EQ, ਕੰਪ੍ਰੈਸ਼ਨ ਅਤੇ ਪਿੰਗ-ਪੌਂਗ ਡਿਲੇ।</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="anch">07</span><span data-i18n="m.ch7.title">7. Electric Piano</span></h2>
+  <p data-i18n="ch7.intro">Electric Piano ਇੰਜਣ ਦੋ ਭੌਤਿਕ ਤੌਰ ਤੇ ਮਾਡਲ ਕੀਤੇ ਪੁਰਾਤਨ ਸਾਜ਼ ਦਿੰਦਾ ਹੈ - Room 73 (Rhodes-ਸ਼ੈਲੀ ਟਾਈਨ) ਅਤੇ Room 200A (Wurlitzer-ਸ਼ੈਲੀ ਰੀਡ) - ਪੂਰੇ ਪੁਰਾਤਨ FX ਸੂਟ ਨਾਲ।</p>
+  <figure>
+    <img src="assets/img/hotelbar_ep.jpg" alt="ਇਲੈਕਟ੍ਰਿਕ ਪਿਆਨੋ ਕੰਸੋਲ" data-i18n-alt="ch7.alt" loading="lazy">
+    <figcaption data-i18n="ch7.cap">Electric Piano: ਪੁਰਾਤਨ ਐਂਪ ਅਤੇ FX ਨਾਲ Rhodes ਅਤੇ Wurlitzer ਮਾਡਲ।</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch7.b1">Room 73: ਹਾਰਮੋਨਿਕ ਬਾਰਕ, ਬੈੱਲ ਪਿੰਗ, ਕੀ-ਬੈੱਡ ਥੰਪ ਅਤੇ ਹਥੌੜਾ ਅਟੈਕ ਵਾਲਾ ਫੇਜ਼-ਅਲਾਈਨਡ ਟਾਈਨ ਅਤੇ ਟੋਨਬਾਰ ਮਾਡਲ।</li>
+    <li data-i18n="ch7.b2">Room 200A: ਵੈਲੋਸਿਟੀ-ਗੇਟਡ ਬਾਰਕ, ਉਪਰਲੇ ਰਜਿਸਟਰ ਦੀ ਮਿਠਾਸ ਅਤੇ ਡੁਅਲ ਬਿਲਟ-ਇਨ ਸਪੀਕਰ ਵੋਇਸਿੰਗ ਵਾਲਾ ਇਲੈਕਟ੍ਰੋਸਟੈਟਿਕ ਰੀਡ ਮਾਡਲ।</li>
+    <li data-i18n="ch7.b3">Tone &amp; feel ਲਾਈਨ: ਵੌਲਿਊਮ, ਟੋਨ, ਬਾਰਕ, ਡਰਾਈਵ, ਡਿਕੇ, ਵੈਲੋਸਿਟੀ ਕਰਵ ਅਤੇ ਸਟੀਰੀਓ ਚੌੜਾਈ।</li>
+    <li data-i18n="ch7.b4">ਪੁਰਾਤਨ FX ਲਾਈਨ: ਆਪਟੀਕਲ ਸਟੀਰੀਓ ਟ੍ਰੇਮੋਲੋ, 6-ਸਟੇਜ ਫੇਜ਼ਰ, BBD ਕੋਰਸ, Leslie 122, ਟੇਪ-ਡੈਂਪਡ ਪਿੰਗ-ਪੌਂਗ ਡਿਲੇ ਅਤੇ ਰੂਮ ਰਿਵਰਬ।</li>
+    <li data-i18n="ch7.b5">12 ਫੈਕਟਰੀ ਪ੍ਰੀਸੈੱਟ (Mark II Ballad, Suitcase Trem, Bark City, Wurli Leslie ਅਤੇ ਹੋਰ) ਪਲੱਸ ਤੁਰੰਤ ਯੂਜ਼ਰ ਪ੍ਰੀਸੈੱਟ ਸੰਭਾਲ।</li>
+  </ul>
+</section>
+
+<section id="ch8">
+  <h2><span class="anch">08</span><span data-i18n="m.ch8.title">8. Poloshirt FM ਸਿੰਥ</span></h2>
+  <p data-i18n="ch8.intro">Poloshirt FM ਪੰਜ ਹਾਰਡਵੇਅਰ ਟੌਪੋਲੋਜੀਆਂ, ਡੂੰਘੇ ਓਪਰੇਟਰ ਐਡੀਟਰ ਅਤੇ 558 ਪੁਰਾਤਨ ਫੈਕਟਰੀ ਪ੍ਰੀਸੈੱਟਾਂ ਵਾਲਾ ਕਲਾਸਿਕ FM ਸਿੰਥੇਸਾਈਜ਼ਰ ਹੈ।</p>
+  <figure>
+    <img src="assets/img/coplandx_fm_synth.jpg" alt="Poloshirt FM ਓਪਰੇਟਰ ਐਡੀਟਰ" data-i18n-alt="ch8.alt" loading="lazy">
+    <figcaption data-i18n="ch8.cap">Poloshirt FM: ਓਪਰੇਟਰ ਕਾਰਡ ਅਤੇ ਲਾਈਵ ਐਲਗੋਰਿਦਮ ਡਾਇਗ੍ਰਾਮ।</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch8.b1">ਪੰਜ ਟੌਪੋਲੋਜੀਆਂ: DX7 (6-op, 32 ਐਲਗੋਰਿਦਮ), DX21/DX100 (4-op), TX81Z (8 ਵੇਵਫਾਰਮਾਂ ਨਾਲ 4-op), ਡੁਅਲ 2x4-op ਅਤੇ ਡੁਅਲ 2x6-op ਲੇਅਰਡ ਮੋਡ।</li>
+    <li data-i18n="ch8.b2">ਪੂਰੇ ਓਪਰੇਟਰ ਕਾਰਡ: ਐਨਵੈਲਪ ਰੇਟ ਅਤੇ ਪੱਧਰ, ਆਉਟਪੁੱਟ ਲੈਵਲ, ਕੋਰਸ/ਫਾਈਨ/ਡਿਟਿਊਨ, ਫਿਕਸਡ-ਫਰੀਕੁਐਂਸੀ ਮੋਡ ਅਤੇ TX81Z ਵੇਵਫਾਰਮ।</li>
+    <li data-i18n="ch8.b3">ਗਲੋਬਲ ਫੀਡਬੈਕ, LFO ਅਤੇ ਪਿੱਚ ਐਨਵੈਲਪ ਨਾਲ ਲਾਈਵ ਐਲਗੋਰਿਦਮ ਡਾਇਗ੍ਰਾਮ (ਐਲਗੋਰਿਦਮ 1-32)।</li>
+    <li data-i18n="ch8.b4">ਹਾਰਡਵੇਅਰ ਪ੍ਰੋਵੇਨੈਂਸ ਬੈਜ ਨਾਲ DX7, DX100 ਅਤੇ TX81Z ROM ਬੈਂਕਾਂ ਤੋਂ 558 ਸ਼੍ਰੇਣੀਬੱਧ ਪ੍ਰੀਸੈੱਟ।</li>
+    <li data-i18n="ch8.b5">DX7 SysEx (.syx) ਕਾਰਟ੍ਰਿਜ ਇੰਪੋਰਟ ਅਤੇ JSON ਪੈਚ ਸੰਭਾਲ।</li>
+    <li data-i18n="ch8.b6">ਬਿਲਟ-ਇਨ BBD ਕੋਰਸ, ਸਟੀਰੀਓ ਡਿਲੇ ਅਤੇ LushReverb, ਹਰ ਪ੍ਰੀਸੈੱਟ ਸ਼੍ਰੇਣੀ ਮੁਤਾਬਕ ਢਾਲੇ ਗਏ।</li>
+  </ul>
+</section>
+
+<section id="ch9">
+  <h2><span class="anch">09</span><span data-i18n="m.ch9.title">9. Hairspray VA ਸਿੰਥ</span></h2>
+  <p data-i18n="ch9.intro">Hairspray VA ਡੁਅਲ ਔਸਿਲੇਟਰ, ਵੇਵਟੇਬਲ ਅਤੇ ਸੰਖੇਪ PERFORM / EDIT ਬ੍ਰਸ਼ਡ-ਮੈਟਲ ਕੰਸੋਲ ਵਾਲਾ 16-ਆਵਾਜ਼ ਵਰਚੁਅਲ ਐਨਾਲਾਗ ਪੌਲੀਸਿੰਥ ਹੈ।</p>
+  <figure>
+    <img src="assets/img/bleep_216_synth.jpg" alt="Hairspray VA ਸਿੰਥੇਸਾਈਜ਼ਰ" data-i18n-alt="ch9.alt" loading="lazy">
+    <figcaption data-i18n="ch9.cap">Hairspray VA: ਡੁਅਲ ਔਸਿਲੇਟਰ, ਵੇਵਟੇਬਲ ਅਤੇ ਸਟੀਰੀਓ FX।</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch9.b1">ਕਲਾਸਿਕ ਐਨਾਲਾਗ ਆਕਾਰ ਪਲੱਸ 20 ਵੇਵਟੇਬਲ ਬੈਂਕ, ਪ੍ਰਤੀ-ਔਸਿਲੇਟਰ ਲੈਵਲ, ਪੈਨ, PWM, ਸਬ-ਔਸਿਲੇਟਰ ਅਤੇ ਨੋਇਜ਼ ਵਾਲੇ ਡੁਅਲ DCO।</li>
+    <li data-i18n="ch9.b2">ਡੁਅਲ ADSR ਐਨਵੈਲਪ, ਕੀਬੋਰਡ ਟਰੈਕਿੰਗ ਅਤੇ ਵੈਲੋਸਿਟੀ ਸੰਵੇਦਨਸ਼ੀਲਤਾ ਵਾਲਾ 12/24 dB ਲੈਡਰ ਫਿਲਟਰ।</li>
+    <li data-i18n="ch9.b3">ਫ੍ਰੀ ਜਾਂ ਕੀ ਸਿੰਕ ਵਾਲਾ ਪਲਸਿੰਗ LFO (TRI, SQR, S&amp;H, SIN), ਪਿੱਚ, ਫਿਲਟਰ ਅਤੇ ਐਂਪ ਉੱਤੇ ਰੂਟ ਕਰਨ ਯੋਗ।</li>
+    <li data-i18n="ch9.b4">ਆਵਾਜ਼ ਮੋਡ poly / mono / legato, ਪੋਰਟਾਮੈਂਟੋ, ਡਿਟਿਊਨ ਨਾਲ 6-ਆਵਾਜ਼ ਸਟੀਰੀਓ ਯੂਨੀਸਨ ਤੱਕ, ਅਤੇ ਐਨਾਲਾਗ ਡਰਿਫਟ।</li>
+    <li data-i18n="ch9.b5">ਸਟੀਰੀਓ FX: BBD ਕੋਰਸ, ਸਟੀਰੀਓ ਡਿਲੇ, LushReverb (room / hall / plate) ਅਤੇ 3-ਬੈਂਡ EQ।</li>
+    <li data-i18n="ch9.b6">10 ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ 97 ਫੈਕਟਰੀ ਪ੍ਰੀਸੈੱਟ, compare/A-B, ਯੂਜ਼ਰ ਪ੍ਰੀਸੈੱਟ ਸੰਭਾਲ ਅਤੇ ਕਿਸੇ ਵੀ ਕੰਟਰੋਲ ਉੱਤੇ MIDI learn।</li>
+  </ul>
+</section>
+
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#ch1" data-i18n="m.foot.top">ਉੱਪਰ ਵਾਪਸ ਜਾਓ</a>
+    <a href="index.html" data-i18n="m.foot.home">Quadra ਹੋਮ ਪੇਜ</a>
+    <span data-i18n="m.foot.license">Quadra GNU GPL v3 ਹੇਠ ਮੁਫ਼ਤ ਓਪਨ-ਸੋਰਸ ਸਾਫਟਵੇਅਰ ਹੈ। ਸਾਜ਼ ਅਧਿਆਇ Fanfare Live ਮੈਨੂਅਲ ਤੋਂ ਅਨੁਕੂਲਿਤ ਕੀਤੇ ਗਏ ਹਨ।</span>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

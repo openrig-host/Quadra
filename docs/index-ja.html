@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.title">Quadra - 無料 5-in-1 楽器プラグイン (VST3 / AU / スタンドアロン)</title>
+<meta name="description" content="Fanfare の Quadra は、Windows と macOS 向けの無料・DRM フリー・GPL v3 の楽器プラグインです。5 つの本格ブティック楽器 (SF2/SFZ ワークステーション、B3 オルガン、エレクトリックピアノ、6-op FM、バーチャルアナログ) を、ホストからオートメーション可能な 23 パラメーター、24 のインターフェース言語、無料で商用利用可能な ~2 GB のサウンドライブラリとともに、1 つの VST3 / AU / スタンドアロンプラグインに収めています。" data-i18n-content="meta.desc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/index-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/index-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/index-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/index-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/index-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/index-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/index-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/index-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/index-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/index-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/index-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/index-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/index-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/index-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/index-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/index-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/index-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/index-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/index-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/index-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/index-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/index-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/index-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/index-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="#instruments" data-i18n="nav.instruments">楽器</a>
+      <a href="#features" data-i18n="nav.features">機能</a>
+      <a href="#listen" data-i18n="nav.listen">試聴</a>
+      <a href="#library" data-i18n="nav.library">サウンドライブラリ</a>
+      <a href="#downloads" data-i18n="nav.downloads">ダウンロード</a>
+      <a href="manual.html" data-i18n="nav.manual">マニュアル</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="nav.language">言語</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="index.html">English</option>
+        <option data-lang="bn" data-href="index-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="index-de.html">Deutsch</option>
+        <option data-lang="el" data-href="index-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="index-es.html">Español</option>
+        <option data-lang="fr" data-href="index-fr.html">Français</option>
+        <option data-lang="hi" data-href="index-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="index-hu.html">Magyar</option>
+        <option data-lang="id" data-href="index-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="index-it.html">Italiano</option>
+        <option selected data-lang="ja" data-href="index-ja.html">日本語</option>
+        <option data-lang="ko" data-href="index-ko.html">한국어</option>
+        <option data-lang="ms" data-href="index-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="index-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="index-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="index-pl.html">Polski</option>
+        <option data-lang="pt" data-href="index-pt.html">Português</option>
+        <option data-lang="ru" data-href="index-ru.html">Русский</option>
+        <option data-lang="th" data-href="index-th.html">ไทย</option>
+        <option data-lang="tl" data-href="index-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="index-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="index-uk.html">Українська</option>
+        <option data-lang="vi" data-href="index-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="index-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+<section class="hero">
+  <span class="badge" data-i18n="hero.badge">無料 · DRM フリー · GPL v3 · Windows &amp; macOS</span>
+  <h1><span class="q">Quadra</span></h1>
+  <p class="subtitle" data-i18n="hero.title">5つの楽器を、ひとつのプラグインに。</p>
+  <p class="body" data-i18n="hero.subtitle">Quadra は、5 つの本格的な Fanfare ブティック楽器を 1 つの DAW 対応プラグインに収めました。汎用的なノブのグリッドではなく、本物のハードウェア風フェイスプレート付きです。</p>
+  <p class="body" data-i18n="hero.body">4 パートの SF2/SFZ ワークステーション、デュアルローター Leslie 122 を備えたトーンホイール B3 オルガン、物理モデリングの Rhodes &amp; Wurlitzer エレクトリックピアノ、DX7 SysEx 互換の 6 オペレーター FM シンセ、そしてデュアルオシレーターのバーチャルアナログ・ポリシンセ。無料、DRM フリー、GPL v3。DAW からのオートメーション操作を前提に作られています。</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="hero.ctaDownload">Quadra をダウンロード</a>
+    <a class="btn" href="manual.html" data-i18n="hero.ctaManual">マニュアルを読む</a>
+  </div>
+  <p class="formats" data-i18n="hero.formats">VST3 · AU (macOS) · スタンドアロン (ASIO / WASAPI / CoreAudio)</p>
+  <p class="paramnote" data-i18n="hero.paramNote">ホストからオートメーション可能な 23 パラメーター · MIDI CC ブリッジ · DAW の状態を完全リコール</p>
+</section>
+
+<section id="instruments">
+  <h2><span class="anch">01</span><span data-i18n="inst.title">5 つのエンジン、ひとつのスイッチャーバー</span></h2>
+  <p class="lede" data-i18n="inst.intro">上部のバーで 5 つの楽器を切り替えます。DAW から Instrument パラメーターをオートメーションすることも可能です。切り替え時は前のエンジンをクリーンに消音するので、音が残り続けることはありません。各エンジンは本物の Fanfare ブティック UI で描画されます。</p>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="sf2" aria-selected="true">Quadra SF2</button>
+    <button data-tab="b3" aria-selected="false">B3 Organ</button>
+    <button data-tab="ep" aria-selected="false">Electric Piano</button>
+    <button data-tab="fm" aria-selected="false">Poloshirt FM</button>
+    <button data-tab="va" aria-selected="false">Hairspray VA</button>
+  </div>
+
+  <div class="panel active" data-panel="sf2">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/quadra_perform_v2.jpg" alt="4 つのパートベイを備えた Quadra SF2/SFZ ワークステーションの Performance View" data-i18n-alt="inst.sf2.alt">
+        <figcaption data-i18n="cap.sf2">Quadra SF2/SFZ - Performance View</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.sf2.tagline">4 パート SF2/SFZ ワークステーション</p>
+        <p class="desc" data-i18n="inst.sf2.desc">最大 4 つの SoundFont パートをレイヤーまたはスプリットでき、パートごとのエンベロープ、フィルター、チューニングに加え、共有の Mod FX、コーラス、ディレイ、リッチなリバーブ、3 バンド EQ を搭載。自分の .sf2 / .sfz ファイルをドラッグ＆ドロップするか、内蔵サウンドライブラリのドロワーからブラウズできます。</p>
+        <ul class="feats">
+          <li data-i18n="inst.sf2.f1">キーボードスプリット、ベロシティカーブ、パート別のレベル / パン / ミュートを備えた 4 パート</li>
+          <li data-i18n="inst.sf2.f2">ドラッグ可能なエンベロープグラフを備えた Performance View と Edit View</li>
+          <li data-i18n="inst.sf2.f3">共有のトレモロ / Leslie 122、Juno コーラス、ステレオディレイ、LushReverb、3 バンド EQ</li>
+          <li data-i18n="inst.sf2.f4">内蔵ライブラリブラウザー、ユーザーパッチ、ドラッグ＆ドロップ読み込み</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">試聴:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Fanfare Grand</span>
+          <span class="eng">Quadra SF2</span>
+          <audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="b3">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/fanfare_b3_organ.jpg" alt="ドローバーと Leslie コントロールを備えた B3 トーンホイールオルガンのコンソール" data-i18n-alt="inst.b3.alt" loading="lazy">
+        <figcaption data-i18n="cap.b3">B3 Organ - トーンホイールコンソール</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.b3.tagline">トーンホイールオルガン + デュアルローター Leslie 122</p>
+        <p class="desc" data-i18n="inst.b3.desc">ウォールナットとブラッシュドブロンズのコンソールに収めた 91 トーンホイールのドローバーオルガン。キークリック、ハーモニックパーカッション、スキャナービブラート/コーラス、真空管オーバードライブ、そしてスロー/ファストとブレーキ制御付きの 3 つのロータリーキャビネットモデル (122 / 147 / 760) を搭載。</p>
+        <ul class="feats">
+          <li data-i18n="inst.b3.f1">ハーモニックパーカッションとキークリックを備えた 9 本のドローバー</li>
+          <li data-i18n="inst.b3.f2">ウォブル深さ制御付きスキャナービブラート / コーラス (V1-V3, C1-C3)</li>
+          <li data-i18n="inst.b3.f3">AO-28 真空管プリアンプのドライブとスウェルエクスプレッション</li>
+          <li data-i18n="inst.b3.f4">デュアル非同期 Leslie 122 / 147 / 760、開閉式キャビネット</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">試聴:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Doo-B B3</span>
+          <span class="eng">B3 Organ</span>
+          <audio src="assets/audio/doo-b-b3.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="ep">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/hotelbar_ep.jpg" alt="Rhodes と Wurlitzer のモデルを備えたエレクトリックピアノのコンソール" data-i18n-alt="inst.ep.alt" loading="lazy">
+        <figcaption data-i18n="cap.ep">Electric Piano - Room 73 / Room 200A</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.ep.tagline">Rhodes &amp; Wurlitzer の物理モデル</p>
+        <p class="desc" data-i18n="inst.ep.desc">2 台の物理モデリング・ヴィンテージエレクトリックピアノ、Room 73 のタインと Room 200A のリード。バーク、ベル、ステレオトレモロ、フェイザー、コーラス、Leslie、テープディレイ、ヴィンテージアンプドライブを搭載。サンプルのダウンロードなしですぐに演奏できます。</p>
+        <ul class="feats">
+          <li data-i18n="inst.ep.f1">Room 73 Rhodes: タインのバーク、ベルのピング、ハンマーアタック</li>
+          <li data-i18n="inst.ep.f2">Room 200A Wurlitzer: リードのバークとデュアルスピーカーのボイシング</li>
+          <li data-i18n="inst.ep.f3">ステレオトレモロ、6 段フェイザー、BBD コーラス、Leslie 122</li>
+          <li data-i18n="inst.ep.f4">12 種のファクトリープリセットと即時ユーザープリセット保存</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">試聴:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button>
+          <span class="name">HotelBar Rhodes</span>
+          <span class="eng">Electric Piano</span>
+          <audio src="assets/audio/hotelbar-rhodes.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="fm">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/coplandx_fm_synth.jpg" alt="アルゴリズムダイアグラム付き Poloshirt FM シンセサイザーのオペレーターエディター" data-i18n-alt="inst.fm.alt" loading="lazy">
+        <figcaption data-i18n="cap.fm">Poloshirt FM - オペレーターエディター</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.fm.tagline">DX7 SysEx 対応 6 オペレーター FM</p>
+        <p class="desc" data-i18n="inst.fm.desc">32 アルゴリズム、5 つのハードウェアトポロジー (DX7、DX21/DX100、TX81Z、デュアル 4-op、デュアル 6-op)、558 種の分類されたヴィンテージ・ファクトリープリセット、ライブのアルゴリズムダイアグラム、.syx カートリッジインポートを備えたクラシック FM シンセシス。コーラス、ディレイ、リバーブも搭載。</p>
+        <ul class="feats">
+          <li data-i18n="inst.fm.f1">ドラッグ可能なエンベロープ付き 6-op / 4-op オペレーターカード</li>
+          <li data-i18n="inst.fm.f2">ライブのキャリア/モジュレータールーティング図付き 32 アルゴリズム</li>
+          <li data-i18n="inst.fm.f3">DX7、DX100、TX81Z の ROM バンクから収録した 558 種のヴィンテージプリセット</li>
+          <li data-i18n="inst.fm.f4">DX7 SysEx (.syx) インポートと JSON パッチ保存</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">試聴:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Poloshirt DX7 Piano</span>
+          <span class="eng">Poloshirt FM</span>
+          <audio src="assets/audio/poloshirt-fm-dx7-piano.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" data-panel="va">
+    <div class="inst-grid">
+      <figure>
+        <img src="assets/img/bleep_216_synth.jpg" alt="Hairspray バーチャルアナログシンセサイザーの PERFORM View" data-i18n-alt="inst.va.alt" loading="lazy">
+        <figcaption data-i18n="cap.va">Hairspray VA - PERFORM View</figcaption>
+      </figure>
+      <div>
+        <p class="tagline" data-i18n="inst.va.tagline">デュアルオシレーター・バーチャルアナログ</p>
+        <p class="desc" data-i18n="inst.va.desc">16 ボイスのアナログモデリング・ポリシンセ。20 のウェーブテーブルバンクを備えたデュアルオシレーター、12/24 dB ラダーフィルター、ユニゾンスタック、アナログドリフト、ステレオ BBD コーラス、ディレイ、LushReverb を搭載。</p>
+        <ul class="feats">
+          <li data-i18n="inst.va.f1">PWM、サブオシレーター、ノイズ、20 のウェーブテーブルバンクを備えたデュアル DCO</li>
+          <li data-i18n="inst.va.f2">デュアル ADSR エンベロープとキートラッキングを備えた 12/24 dB ラダーフィルター</li>
+          <li data-i18n="inst.va.f3">ポリ / モノ / レガート、ポルタメント、6 ボイスユニゾン、アナログドリフト</li>
+          <li data-i18n="inst.va.f4">97 種のファクトリープリセット、BBD コーラス、ステレオディレイ、LushReverb</li>
+        </ul>
+        <p class="dim" data-i18n="inst.listen">試聴:</p>
+        <div class="track">
+          <button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button>
+          <span class="name">Hairspray Analog Pad</span>
+          <span class="eng">Hairspray VA</span>
+          <audio src="assets/audio/hairspray-analog-pad.mp3" preload="none"></audio>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2><span class="anch">02</span><span data-i18n="feat.title">ステージだけでなく、DAW のために作られた</span></h2>
+  <p class="lede" data-i18n="feat.intro">Quadra のあらゆる部分はホストから駆動することを前提に設計されています。オートメーション可能なパラメーター、クリーンなエンジン切り替え、完全な状態リコールを備えています。</p>
+  <div class="grid">
+    <div class="card"><h3 data-i18n="feat.p1.t">ホストからオートメーション可能な 23 パラメーター</h3><p data-i18n="feat.p1.b">インストゥルメントセレクター、マスターボリューム、パート 1-4 のレベル / パン / ミュート、Mod FX の深さとレート、リバーブとディレイのミックス、ディレイタイムとテンポシンク、3 バンド EQ。すべて DAW のオートメーションレーンに公開されています。</p></div>
+    <div class="card"><h3 data-i18n="feat.p2.t">MIDI CC ブリッジ</h3><p data-i18n="feat.p2.b">ハードウェアコントローラーがそのままエンジンにマッピングされるので、既存のキーボードやフェーダーリグをプラグイン内でそのまま使い続けられます。</p></div>
+    <div class="card"><h3 data-i18n="feat.p3.t">クリックノイズのない楽器切り替え</h3><p data-i18n="feat.p3.b">エンジンを切り替えると前のエンジンがクリーンに消音されるため、演奏中やオートメーションで楽器を変えても音が残り続けることはありません。</p></div>
+    <div class="card"><h3 data-i18n="feat.p4.t">ASIO、WASAPI、CoreAudio</h3><p data-i18n="feat.p4.b">スタンドアロンアプリは Windows で低レイテンシの ASIO と WASAPI、macOS で CoreAudio を提供します。DAW 内ではホストがオーディオデバイスを管理します。</p></div>
+    <div class="card"><h3 data-i18n="feat.p5.t">初回起動時の 3 ステップオンボーディング</h3><p data-i18n="feat.p5.b">言語、オーディオ &amp; MIDI、無料サウンドライブラリの 3 ステップ。24 のインターフェース言語に対応し、フッターの Setup ボタンからいつでも再表示できます。</p></div>
+    <div class="card"><h3 data-i18n="feat.p6.t">7 ステップのガイドツアー</h3><p data-i18n="feat.p6.b">インタラクティブなスポットライトツアーが、スイッチャーバー、5 つのフェイスプレート、フッターのコントロールを順に案内します。フッターの Tour ボタンからいつでも再生できます。</p></div>
+    <div class="card"><h3 data-i18n="feat.p7.t">DAW の状態を完全リコール</h3><p data-i18n="feat.p7.b">プロジェクトは、すべてのパート、スプリット、パン、FX 設定、読み込んだ SF2/SFZ パスに加え、23 のホストパラメーターすべてを、保存したときの状態そのままにリコールします。</p></div>
+    <div class="card"><h3 data-i18n="feat.p8.t">無料、DRM フリー、GPL v3</h3><p data-i18n="feat.p8.b">ライセンスサーバーもドングルも試用期間もありません。Quadra は GNU GPL v3 のもとで公開されたフリーのオープンソースソフトウェアです。</p></div>
+  </div>
+</section>
+
+<section id="listen">
+  <h2><span class="anch">03</span><span data-i18n="listen.title">エンジンの音を聴く</span></h2>
+  <p class="lede" data-i18n="listen.intro">これらのデモは本物の Quadra エンジンからレンダリングされたものです。モックアップはありません。任意のトラックで再生を押すと、1 曲ずつ再生されます。</p>
+
+  <h3>Quadra SF2/SFZ</h3>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Fanfare Grand</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Amped Rhodes</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-amped-rhodes.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Big Band Horns</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-big-band-horns.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Oktoberfest</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-oktoberfest.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Blade Runner Pad</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-bladerunner.mp3" preload="none"></audio></div>
+
+  <h3>B3 Organ</h3>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Doo-B B3</span><span class="eng">B3 Organ</span><audio src="assets/audio/doo-b-b3.mp3" preload="none"></audio></div>
+
+  <h3>Electric Piano</h3>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Room 73 Rhodes</span><span class="eng">Electric Piano</span><audio src="assets/audio/hotelbar-rhodes.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Room 200A Wurli</span><span class="eng">Electric Piano</span><audio src="assets/audio/hotelbar-wurli.mp3" preload="none"></audio></div>
+
+  <h3>Poloshirt FM</h3>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">DX7 Piano</span><span class="eng">Poloshirt FM</span><audio src="assets/audio/poloshirt-fm-dx7-piano.mp3" preload="none"></audio></div>
+
+  <h3>Hairspray VA</h3>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Analog Pad</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-analog-pad.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Jump 1984</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-jump.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Polysynth</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-polysynth.mp3" preload="none"></audio></div>
+
+  <p class="dim" data-i18n="listen.note">すべてのデモはライブエンジンからレンダリングされています。プラグインに同梱されるのと同じコードです。</p>
+</section>
+
+<section id="library">
+  <h2><span class="anch">04</span><span data-i18n="lib.title">無料の ~2 GB サウンドライブラリ。一度ダウンロードするだけ</span></h2>
+  <div class="callout">
+    <p data-i18n="lib.p1">Quadra SF2/SFZ エンジンには、無料で商用利用可能なサンプルライブラリの内蔵ブラウザーが付属します。初回オンボーディングでは 2 つのスターターパックを提示し、バックグラウンドでダウンロードしながらライブ進捗、SHA-256 検証、再開、キャンセルが可能です:</p>
+    <div class="pack">
+      <div class="pname">Fanfare Core v1.0</div>
+      <div class="pdesc" data-i18n="lib.pack1desc">Fanfare Core v1.0 (~922 MB)。Chateau Grand ピアノ、6 レイヤーの Salamander C5、ステージキー、オルガン、GM バンク、ドラムを収録。</div>
+    </div>
+    <div class="pack">
+      <div class="pname">Fanfare Orchestra &amp; Guitars v1.0</div>
+      <div class="pdesc" data-i18n="lib.pack2desc">Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB、CC0)。VSCO 2 CE のオーケストラセクション、アンサンブル、Amped Strat ギターを収録。</div>
+    </div>
+    <p data-i18n="lib.shared">ストレージは Fanfare Live と共有されます (Windows は %APPDATA%\Fanfare、macOS は ~/Library/Application Support/Fanfare)。すでにステージホストを使っている場合、ライブラリを二重にダウンロードすることはありません。</p>
+    <p data-i18n="lib.note">B3 Organ、Electric Piano、Poloshirt FM、Hairspray VA はダウンロードなしですぐに音が出ます。自分の .sf2 / .sfz ファイルはいつでもドラッグ＆ドロップで読み込めます。</p>
+  </div>
+</section>
+
+<section id="downloads">
+  <h2><span class="anch">05</span><span data-i18n="dl.title">Quadra をダウンロード</span></h2>
+  <p class="lede" data-i18n="dl.body">Quadra はフリーのオープンソースソフトウェアです (GNU GPL v3)。最新ビルドは GitHub Releases から入手するか、リポジトリをクローンして自分でビルドできます。プラグインはライブの Fanfare エンジンソースを直接コンパイルします。</p>
+  <div class="cta-row">
+    <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="dl.releases">リリース &amp; インストーラー</a>
+    <a class="btn" href="https://github.com/openrig-host/Quadra" data-i18n="dl.repo">GitHub リポジトリ</a>
+    <a class="btn" href="https://www.gnu.org/licenses/gpl-3.0.html" data-i18n="dl.license">GPL v3 ライセンス</a>
+  </div>
+  <p class="formats" data-i18n="dl.platforms">Windows: Quadra.vst3 + Quadra.exe (ASIO) · macOS: Quadra.component (AU) + Quadra.vst3 + Quadra.app</p>
+</section>
+
+</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span class="live"><a href="https://openrig-host.github.io/fanfare/" data-i18n="foot.live">無料ステージホスト Fanfare Live の一部</a></span>
+    <span data-i18n="foot.copy">Quadra は Fanfare のプロジェクトです。GNU GPL v3 のもとで公開されたフリーのオープンソースソフトウェア。</span>
+    <a href="manual.html" data-i18n="foot.manual">マニュアルを読む</a>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

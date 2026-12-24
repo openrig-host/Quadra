@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="meta.mtitle">Manual Quadra - Pemasangan, Onboarding, Automasi dan Lima Instrumen</title>
+<meta name="description" content="Manual rasmi Quadra: pemasangan (VST3 / AU / Standalone), onboarding kali pertama dan lawatan berpandu, suis instrumen dan semua 23 parameter automasi DAW, Pustaka Bunyi yang dikongsi, serta satu bab untuk setiap satu daripada lima instrumen." data-i18n-content="meta.mdesc">
+<meta name="robots" content="index, follow">
+<!--ALT-START-->
+<link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="x-default" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="en" href="https://openrig-host.github.io/Quadra/manual.html">
+<link rel="alternate" hreflang="bn" href="https://openrig-host.github.io/Quadra/manual-bn.html">
+<link rel="alternate" hreflang="de" href="https://openrig-host.github.io/Quadra/manual-de.html">
+<link rel="alternate" hreflang="el" href="https://openrig-host.github.io/Quadra/manual-el.html">
+<link rel="alternate" hreflang="es" href="https://openrig-host.github.io/Quadra/manual-es.html">
+<link rel="alternate" hreflang="fr" href="https://openrig-host.github.io/Quadra/manual-fr.html">
+<link rel="alternate" hreflang="hi" href="https://openrig-host.github.io/Quadra/manual-hi.html">
+<link rel="alternate" hreflang="hu" href="https://openrig-host.github.io/Quadra/manual-hu.html">
+<link rel="alternate" hreflang="id" href="https://openrig-host.github.io/Quadra/manual-id.html">
+<link rel="alternate" hreflang="it" href="https://openrig-host.github.io/Quadra/manual-it.html">
+<link rel="alternate" hreflang="ja" href="https://openrig-host.github.io/Quadra/manual-ja.html">
+<link rel="alternate" hreflang="ko" href="https://openrig-host.github.io/Quadra/manual-ko.html">
+<link rel="alternate" hreflang="ms" href="https://openrig-host.github.io/Quadra/manual-ms.html">
+<link rel="alternate" hreflang="nl" href="https://openrig-host.github.io/Quadra/manual-nl.html">
+<link rel="alternate" hreflang="pa" href="https://openrig-host.github.io/Quadra/manual-pa.html">
+<link rel="alternate" hreflang="pl" href="https://openrig-host.github.io/Quadra/manual-pl.html">
+<link rel="alternate" hreflang="pt" href="https://openrig-host.github.io/Quadra/manual-pt.html">
+<link rel="alternate" hreflang="ru" href="https://openrig-host.github.io/Quadra/manual-ru.html">
+<link rel="alternate" hreflang="th" href="https://openrig-host.github.io/Quadra/manual-th.html">
+<link rel="alternate" hreflang="tl" href="https://openrig-host.github.io/Quadra/manual-tl.html">
+<link rel="alternate" hreflang="tr" href="https://openrig-host.github.io/Quadra/manual-tr.html">
+<link rel="alternate" hreflang="uk" href="https://openrig-host.github.io/Quadra/manual-uk.html">
+<link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
+<link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
+<!--ALT-END-->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/quadra.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <nav class="main">
+      <a href="index.html" data-i18n="m.nav.home">Laman utama Quadra</a>
+      <a href="manual.html" data-i18n="nav.manual">Manual</a>
+    </nav>
+    <div class="lang-switch">
+      <label for="lang" data-i18n="m.nav.language">Bahasa</label>
+      <select id="lang" class="lang">
+        <option data-lang="en" data-href="manual.html">English</option>
+        <option data-lang="bn" data-href="manual-bn.html">বাংলা</option>
+        <option data-lang="de" data-href="manual-de.html">Deutsch</option>
+        <option data-lang="el" data-href="manual-el.html">Ελληνικά</option>
+        <option data-lang="es" data-href="manual-es.html">Español</option>
+        <option data-lang="fr" data-href="manual-fr.html">Français</option>
+        <option data-lang="hi" data-href="manual-hi.html">हिन्दी</option>
+        <option data-lang="hu" data-href="manual-hu.html">Magyar</option>
+        <option data-lang="id" data-href="manual-id.html">Bahasa Indonesia</option>
+        <option data-lang="it" data-href="manual-it.html">Italiano</option>
+        <option data-lang="ja" data-href="manual-ja.html">日本語</option>
+        <option data-lang="ko" data-href="manual-ko.html">한국어</option>
+        <option selected data-lang="ms" data-href="manual-ms.html">Bahasa Melayu</option>
+        <option data-lang="nl" data-href="manual-nl.html">Nederlands</option>
+        <option data-lang="pa" data-href="manual-pa.html">ਪੰਜਾਬੀ</option>
+        <option data-lang="pl" data-href="manual-pl.html">Polski</option>
+        <option data-lang="pt" data-href="manual-pt.html">Português</option>
+        <option data-lang="ru" data-href="manual-ru.html">Русский</option>
+        <option data-lang="th" data-href="manual-th.html">ไทย</option>
+        <option data-lang="tl" data-href="manual-tl.html">Filipino</option>
+        <option data-lang="tr" data-href="manual-tr.html">Türkçe</option>
+        <option data-lang="uk" data-href="manual-uk.html">Українська</option>
+        <option data-lang="vi" data-href="manual-vi.html">Tiếng Việt</option>
+        <option data-lang="zh" data-href="manual-zh.html">简体中文</option>
+      </select>
+    </div>
+  </div>
+</header>
+
+<div class="wrap manual-layout">
+
+<nav class="toc" aria-label="Kandungan" data-i18n-aria="m.toc.aria">
+  <h2 data-i18n="m.toc.title">Kandungan</h2>
+  <input class="filter" type="search" placeholder="Tapis bab..." data-i18n-placeholder="m.toc.filter" aria-label="Tapis bab" data-i18n-aria="m.toc.filterAria">
+  <ol>
+    <li><a href="#ch1" data-i18n="m.ch1.title">1. Pemasangan</a></li>
+    <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding &amp; Lawatan Berpandu</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Suis Instrumen &amp; Automasi DAW</a></li>
+    <li><a href="#ch4" data-i18n="m.ch4.title">4. Pustaka Bunyi Dikongsi &amp; Fanfare Live</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Workstation Quadra SF2/SFZ</a></li>
+    <li><a href="#ch6" data-i18n="m.ch6.title">6. Organ Tonewheel B3</a></li>
+    <li><a href="#ch7" data-i18n="m.ch7.title">7. Piano Elektrik</a></li>
+    <li><a href="#ch8" data-i18n="m.ch8.title">8. Synth Poloshirt FM</a></li>
+    <li><a href="#ch9" data-i18n="m.ch9.title">9. Synth Hairspray VA</a></li>
+  </ol>
+</nav>
+
+<article class="manual-body">
+
+<section id="ch1">
+  <h2><span class="anch">01</span><span data-i18n="m.ch1.title">1. Pemasangan</span></h2>
+  <p data-i18n="ch1.intro">Quadra dihantar dalam tiga format. Di dalam DAW, gunakan format plugin yang disokong hos anda; secara kendiri, gunakan aplikasi standalone.</p>
+  <h3 data-i18n="ch1.win">Windows</h3>
+  <ul>
+    <li data-i18n="ch1.win.vst3">VST3: salin Quadra.vst3 ke folder VST3 anda (biasanya C:\Program Files\Common Files\VST3) dan imbas semula plugin dalam DAW anda.</li>
+    <li data-i18n="ch1.win.exe">Standalone: jalankan Quadra.exe. Pada pelancaran pertama, wizard onboarding membantu anda memilih peranti audio ASIO atau WASAPI, saiz penimbal dan papan kekunci MIDI anda.</li>
+  </ul>
+  <h3 data-i18n="ch1.mac">macOS</h3>
+  <ul>
+    <li data-i18n="ch1.mac.au">AU: pasang Quadra.component ke ~/Library/Audio/Plug-Ins/Components (atau /Library/Audio/Plug-Ins/Components untuk semua pengguna), kemudian imbas semula dalam DAW anda.</li>
+    <li data-i18n="ch1.mac.vst3">VST3: pasang Quadra.vst3 ke ~/Library/Audio/Plug-Ins/VST3.</li>
+    <li data-i18n="ch1.mac.app">Standalone: buka Quadra.app. Audio macOS berjalan pada CoreAudio; luluskan prompt Gatekeeper pada pembukaan pertama jika macOS meminta.</li>
+  </ul>
+  <p class="dim" data-i18n="ch1.note">Semua format berkongsi satu pemasangan bebas lesen - tiada pengaktifan, akaun atau dongle pada bila-bila masa.</p>
+</section>
+
+<section id="ch2">
+  <h2><span class="anch">02</span><span data-i18n="m.ch2.title">2. Onboarding &amp; Lawatan Berpandu</span></h2>
+  <p data-i18n="ch2.intro">Kali pertama anda membuka editor Quadra, wizard persediaan 3 langkah akan muncul. Anda boleh membukanya semula bila-bila masa dari butang Setup di footer.</p>
+  <h3 data-i18n="ch2.step1.t">Langkah 1 - Bahasa</h3>
+  <p data-i18n="ch2.step1.b">Pilih bahasa paparan daripada 24 bahasa antara muka yang disertakan. Anda boleh bertukar bila-bila masa dari menu bahasa di footer; pilihan diingati.</p>
+  <h3 data-i18n="ch2.step2.t">Langkah 2 - Audio &amp; MIDI</h3>
+  <p data-i18n="ch2.step2.b">Dalam aplikasi standalone, pilih peranti output audio, kadar sampel, saiz penimbal dan input MIDI. Di dalam DAW, langkah ini menerangkan bahawa trek hos anda mengurus routing, kadar sampel dan MIDI.</p>
+  <h3 data-i18n="ch2.step3.t">Langkah 3 - Pustaka Bunyi Percuma</h3>
+  <p data-i18n="ch2.step3.b">Pilih folder untuk Pustaka Bunyi dan bariskan dua pek permulaan percuma yang selamat komersial (sekitar 2 GB jumlah). Muat turun berjalan di latar belakang dengan kemajuan langsung semasa anda bermain; pengesahan SHA-256, resume dan batal terbina dalam.</p>
+  <figure>
+    <img src="assets/img/quadra_downloads_v2.jpg" alt="Pengurus muat turun Pustaka Bunyi dengan kemajuan langsung" data-i18n-alt="ch2.dl.alt" loading="lazy">
+    <figcaption data-i18n="ch2.dl.cap">Muat turun Pustaka Bunyi berjalan di latar belakang dengan kemajuan langsung.</figcaption>
+  </figure>
+  <p data-i18n="ch2.packs">Pek tersebut ialah Fanfare Core v1.0 (~922 MB) dan Fanfare Orchestra &amp; Guitars v1.0 (~1.05 GB, CC0). B3 Organ, Electric Piano, Poloshirt FM dan Hairspray VA berfungsi serta-merta tanpa sebarang muat turun.</p>
+  <p class="dim" data-i18n="ch2.reopen">Selesai persediaan lebih awal? Buka semula wizard bila-bila masa dengan butang Setup di footer - pilihan anda diingati.</p>
+  <h3 data-i18n="ch2.tour.t">Lawatan berpandu 7-hentian</h3>
+  <p data-i18n="ch2.tour.b">Di akhir onboarding (atau bila-bila masa melalui butang Tour di footer), lawatan spotlight interaktif memperkenalkan plugin ini. Gunakan kekunci anak panah atau butang Back / Next; Esc menutupnya.</p>
+  <ol>
+    <li data-i18n="ch2.tour.s1">Hentian 1: bar suis instrumen 5-in-1</li>
+    <li data-i18n="ch2.tour.s2">Hentian 2: faceplate workstation Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s3">Hentian 3: organ tonewheel B3 dan Leslie 122</li>
+    <li data-i18n="ch2.tour.s4">Hentian 4: piano elektrik Rhodes &amp; Wurlitzer</li>
+    <li data-i18n="ch2.tour.s5">Hentian 5: synth FM 6-op Poloshirt</li>
+    <li data-i18n="ch2.tour.s6">Hentian 6: synth analog maya Hairspray</li>
+    <li data-i18n="ch2.tour.s7">Hentian 7: footer - Setup, Tour dan 24 bahasa</li>
+  </ol>
+</section>
+
+<section id="ch3">
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Suis Instrumen &amp; Automasi DAW</span></h2>
+  <p data-i18n="ch3.intro">Bar atas editor bertukar antara kelima-lima instrumen. Suis yang sama didedahkan kepada DAW anda sebagai parameter Instrument, supaya anda boleh mengautomasi pertukaran enjin daripada satu trek.</p>
+  <p data-i18n="ch3.switch">Pertukaran instrumen membisukan enjin sebelumnya dengan bersih - nota tidak pernah tersangkut. Setiap instrumen menyimpan keadaannya sendiri, dan seluruh keadaan plugin disimpan bersama projek anda.</p>
+  <p data-i18n="ch3.params">Quadra mendedahkan 23 parameter boleh automasi hos. Nama parameter di bawah ialah nama literal yang dipaparkan DAW anda.</p>
+  <table class="params">
+    <thead>
+      <tr>
+        <th data-i18n="ch3.col.param">Parameter</th>
+        <th data-i18n="ch3.col.type">Jenis</th>
+        <th data-i18n="ch3.col.range">Julat</th>
+        <th data-i18n="ch3.col.default">Lalai</th>
+        <th data-i18n="ch3.col.desc">Fungsinya</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="pname">instrument</td><td>Choice</td><td>0-4</td><td>0 (Quadra SF2)</td><td data-i18n="ch3.p.instrument">Memilih enjin aktif: Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM atau Hairspray VA.</td></tr>
+      <tr><td class="pname">masterGain</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.masterGain">Paras output master seluruh plugin.</td></tr>
+      <tr><td class="pname">part1Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Paras campuran satu bahagian SF2/SFZ (Bahagian 1-4).</td></tr>
+      <tr><td class="pname">part1Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo satu bahagian SF2/SFZ, -1 (kiri) hingga +1 (kanan).</td></tr>
+      <tr><td class="pname">part1Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Membisukan satu bahagian SF2/SFZ apabila aktif.</td></tr>
+      <tr><td class="pname">part2Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Paras campuran satu bahagian SF2/SFZ (Bahagian 1-4).</td></tr>
+      <tr><td class="pname">part2Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo satu bahagian SF2/SFZ, -1 (kiri) hingga +1 (kanan).</td></tr>
+      <tr><td class="pname">part2Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Membisukan satu bahagian SF2/SFZ apabila aktif.</td></tr>
+      <tr><td class="pname">part3Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Paras campuran satu bahagian SF2/SFZ (Bahagian 1-4).</td></tr>
+      <tr><td class="pname">part3Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo satu bahagian SF2/SFZ, -1 (kiri) hingga +1 (kanan).</td></tr>
+      <tr><td class="pname">part3Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Membisukan satu bahagian SF2/SFZ apabila aktif.</td></tr>
+      <tr><td class="pname">part4Level</td><td>Float</td><td>0..1</td><td>0.5</td><td data-i18n="ch3.p.partLevel">Paras campuran satu bahagian SF2/SFZ (Bahagian 1-4).</td></tr>
+      <tr><td class="pname">part4Pan</td><td>Float</td><td>-1..+1</td><td>0</td><td data-i18n="ch3.p.partPan">Pan stereo satu bahagian SF2/SFZ, -1 (kiri) hingga +1 (kanan).</td></tr>
+      <tr><td class="pname">part4Mute</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.partMute">Membisukan satu bahagian SF2/SFZ apabila aktif.</td></tr>
+      <tr><td class="pname">modFxDepth</td><td>Float</td><td>0..1</td><td>0.65</td><td data-i18n="ch3.p.modFxDepth">Kedalaman kesan modulasi yang dikongsi (tremolo / Leslie).</td></tr>
+      <tr><td class="pname">modFxRate</td><td>Float</td><td>0..1</td><td>0.45</td><td data-i18n="ch3.p.modFxRate">Kadar kesan modulasi yang dikongsi (lebih kurang 0.8-10 Hz).</td></tr>
+      <tr><td class="pname">reverbMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.reverbMix">Campuran wet LushReverb yang dikongsi.</td></tr>
+      <tr><td class="pname">delayMix</td><td>Float</td><td>0..1</td><td>0</td><td data-i18n="ch3.p.delayMix">Campuran wet delay stereo yang dikongsi.</td></tr>
+      <tr><td class="pname">delayTimeMs</td><td>Float</td><td>40..800 ms</td><td>320</td><td data-i18n="ch3.p.delayTimeMs">Masa delay dalam milisaat apabila segerak tempo dimatikan.</td></tr>
+      <tr><td class="pname">delaySync</td><td>Bool</td><td>off / on</td><td>off</td><td data-i18n="ch3.p.delaySync">Apabila aktif, masa delay mengikuti tempo hos sebagai not suku.</td></tr>
+      <tr><td class="pname">eqLow</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqLow">Gain jalur rendah EQ 3-jalur yang dikongsi.</td></tr>
+      <tr><td class="pname">eqMid</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqMid">Gain jalur tengah EQ 3-jalur yang dikongsi.</td></tr>
+      <tr><td class="pname">eqHigh</td><td>Float</td><td>-12..+12 dB</td><td>0</td><td data-i18n="ch3.p.eqHigh">Gain jalur tinggi EQ 3-jalur yang dikongsi.</td></tr>
+    </tbody>
+  </table>
+  <h3 data-i18n="ch3.tempo.t">Segerak tempo</h3>
+  <p data-i18n="ch3.tempo.b">Delay enjin ialah milisaat mutlak (40-800 ms). Hidupkan Delay Tempo Sync dan Quadra menukar BPM playhead hos kepada delay not suku (60000 / BPM, dihadkan kepada 40-800 ms) - supaya delay kekal musikal apabila tempo projek berubah.</p>
+  <h3 data-i18n="ch3.state.t">Recall keadaan</h3>
+  <p data-i18n="ch3.state.b">Plugin menyimpan keadaan enjin penuh (keempat-empat bahagian, split, pan, FX dan laluan SF2/SFZ yang dimuatkan) bersama semua 23 parameter hos dalam satu blok. Membuka semula projek memulihkan segalanya, termasuk instrumen yang dipilih.</p>
+  <p class="dim" data-i18n="ch3.cc">Pengawal MIDI perkakasan sampai ke enjin melalui jambatan MIDI CC; workstation SF2/SFZ juga menawarkan MIDI learn setiap parameter di dalam UI-nya.</p>
+</section>
+
+<section id="ch4">
+  <h2><span class="anch">04</span><span data-i18n="m.ch4.title">4. Pustaka Bunyi Dikongsi &amp; Fanfare Live</span></h2>
+  <p data-i18n="ch4.intro">Quadra berkongsi Pustaka Bunyi dan tetapannya dengan Fanfare Live, hos pentas percuma daripada projek yang sama.</p>
+  <p data-i18n="ch4.paths">Pustaka dan tetapan berada di %APPDATA%\Fanfare pada Windows dan ~/Library/Application Support/Fanfare pada macOS - folder sama yang digunakan Fanfare Live.</p>
+  <figure>
+    <img src="assets/img/fanfare_sounds_v2.jpg" alt="Pelayar Pustaka Bunyi dengan pek terpasang" data-i18n-alt="ch4.lib.alt" loading="lazy">
+    <figcaption data-i18n="ch4.lib.cap">Pelayar Pustaka Bunyi yang dikongsi.</figcaption>
+  </figure>
+  <p data-i18n="ch4.p1">Kerana storan dikongsi, memasang Quadra di samping Fanfare Live tidak pernah mencetuskan muat turun ~2 GB kedua: pek, keadaan onboarding dan pilihan folder soundLibraryRoot semuanya diingati merentas kedua-dua aplikasi.</p>
+  <p data-i18n="ch4.p2">Pelayar pustaka di dalam enjin Quadra SF2/SFZ membaca katalog dan pek terpasang yang sama seperti hos pentas, termasuk patch pengguna dan pelayar cakera Roland S-Series vintage pilihan.</p>
+  <p data-i18n="ch4.p3">Bahasa antara muka, tema dan tetapan UI turut dikongsi (ui_settings.json), dan katalog 23 bahasa antara muka disemai ke folder i18n yang dikongsi pada pembukaan editor pertama.</p>
+  <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Baru dalam ekosistem ini? Fanfare Live ialah hos pentas percuma tempat instrumen ini berasal.</a></p>
+</section>
+
+<section id="ch5">
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Workstation Quadra SF2/SFZ</span></h2>
+  <p data-i18n="ch5.intro">Enjin Quadra SF2/SFZ ialah workstation SoundFont multi-timbral 4-bahagian yang diilhamkan oleh rak gigging klasik: bina timbunan 4-lapisan, split papan kekunci dan kombinasi bertukar-velositi tanpa sebarang plugin pihak ketiga.</p>
+  <figure>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Paparan performance workstation Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Quadra SF2: empat bay bahagian dengan skop, meter dan bar praset.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch5.b1">Paparan performance: rak perkakasan 4-bay (Bahagian A-D) dengan skop langsung, meter VU, bar praset, volume, tune dan kuasa setiap bahagian.</li>
+    <li data-i18n="ch5.b2">Paparan edit: keempat-empat bahagian dalam grid 2x2 dengan graf sampul ADSR boleh seret, cutoff/resonans penapis dan tuning klik-untuk-taip.</li>
+    <li data-i18n="ch5.b3">Learn julat kekunci bukan-modal: klik L: atau H: pada satu bahagian dan mainkan satu kekunci untuk menetapkan titik split; lengkung velositi setiap bahagian (LIN / SOFT / HARD / FIX) dan sensitiviti.</li>
+    <li data-i18n="ch5.b4">FX studio dikongsi: mod FX (off / tremolo suitcase / Leslie 122 dwi-rotor), chorus Juno, delay stereo, LushReverb dan EQ 3-jalur boleh sapu dengan nod lengkung boleh seret.</li>
+    <li data-i18n="ch5.b5">Pelayar Pustaka Bunyi terbina dalam dengan pek permulaan percuma selamat komersial, pemilih praset berkumpulan dan laci patch pengguna.</li>
+    <li data-i18n="ch5.b6">Seret dan lepas fail .sf2 / .sfz anda sendiri terus ke faceplate.</li>
+  </ul>
+  <figure>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Paparan edit Quadra SF2/SFZ dengan empat bahagian dalam grid" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Paparan edit (grid quad 2x2).</figcaption>
+  </figure>
+</section>
+
+<section id="ch6">
+  <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Organ Tonewheel B3</span></h2>
+  <p data-i18n="ch6.intro">Enjin B3 memodelkan rantaian isyarat organ tonewheel lengkap dalam konsol walnut dan gangsa berus - tiada plugin luaran diperlukan.</p>
+  <figure>
+    <img src="assets/img/fanfare_b3_organ.jpg" alt="Konsol organ tonewheel B3" data-i18n-alt="ch6.alt" loading="lazy">
+    <figcaption data-i18n="ch6.cap">B3 Organ: drawbar, pengimbas dan kawalan Leslie dwi-rotor.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch6.b1">Penjana 91-tonewheel dengan nisbah gear autentik, key click, crosstalk penjana (LEAK) dan perkusi harmonik klasik.</li>
+    <li data-i18n="ch6.b2">Vibrato / chorus pengimbas LC (V1-V3, C1-C3) dengan kawalan kedalaman warble.</li>
+    <li data-i18n="ch6.b3">Preamp tiub AO-28 dengan drive, tone dan ekspresi swell (CC 11).</li>
+    <li data-i18n="ch6.b4">Kabinet Leslie 122 / 147 / 760 asinkron ganda, terbuka atau tertutup, dengan rocker slow / fast dan brake.</li>
+    <li data-i18n="ch6.b5">Kekunci pendaftaran songsang pilihan (P-KEYS) yang menukar oktaf paling bawah menjadi pendaftaran drawbar boleh atur cara.</li>
+    <li data-i18n="ch6.b6">FX studio onboard: lengkung voicing, reverb bilik kayu, EQ 3-jalur, pemampatan dan delay ping-pong.</li>
+  </ul>
+</section>
+
+<section id="ch7">
+  <h2><span class="anch">07</span><span data-i18n="m.ch7.title">7. Piano Elektrik</span></h2>
+  <p data-i18n="ch7.intro">Enjin Electric Piano menyampaikan dua instrumen vintage pemodelan fizikal - Room 73 (tine gaya Rhodes) dan Room 200A (reed gaya Wurlitzer) - dengan suite FX vintage penuh.</p>
+  <figure>
+    <img src="assets/img/hotelbar_ep.jpg" alt="Konsol piano elektrik" data-i18n-alt="ch7.alt" loading="lazy">
+    <figcaption data-i18n="ch7.cap">Electric Piano: model Rhodes dan Wurlitzer dengan amp vintage dan FX.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch7.b1">Room 73: model tine dan tonebar sejajar fasa dengan bark harmonik, ping bell, hentakan keybed dan serangan tukul.</li>
+    <li data-i18n="ch7.b2">Room 200A: model reed elektrostatik dengan bark ber-pintu velositi, kemanisan daftar atas dan voicing pembesar suara terbina dalam dwi.</li>
+    <li data-i18n="ch7.b3">Baris tone &amp; feel: volume, tone, bark, drive, decay, lengkung velositi dan lebar stereo.</li>
+    <li data-i18n="ch7.b4">Baris FX vintage: tremolo stereo optik, phaser 6-peringkat, chorus BBD, Leslie 122, delay ping-pong redaman tape dan reverb bilik.</li>
+    <li data-i18n="ch7.b5">12 praset kilang (Mark II Ballad, Suitcase Trem, Bark City, Wurli Leslie dan banyak lagi) ditambah simpanan praset pengguna serta-merta.</li>
+  </ul>
+</section>
+
+<section id="ch8">
+  <h2><span class="anch">08</span><span data-i18n="m.ch8.title">8. Synth Poloshirt FM</span></h2>
+  <p data-i18n="ch8.intro">Poloshirt FM ialah synthesizer FM klasik dengan lima topologi perkakasan, editor operator mendalam dan 558 praset kilang vintage.</p>
+  <figure>
+    <img src="assets/img/coplandx_fm_synth.jpg" alt="Editor operator Poloshirt FM" data-i18n-alt="ch8.alt" loading="lazy">
+    <figcaption data-i18n="ch8.cap">Poloshirt FM: kad operator dan rajah algoritma langsung.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch8.b1">Lima topologi: DX7 (6-op, 32 algoritma), DX21/DX100 (4-op), TX81Z (4-op dengan 8 bentuk gelombang), mod berlapis dwi 2x4-op dan dwi 2x6-op.</li>
+    <li data-i18n="ch8.b2">Kad operator penuh: kadar dan aras sampul, aras output, coarse/fine/detune, mod frekuensi tetap dan bentuk gelombang TX81Z.</li>
+    <li data-i18n="ch8.b3">Rajah algoritma langsung (algoritma 1-32) dengan maklum balas global, LFO dan sampul pitch.</li>
+    <li data-i18n="ch8.b4">558 praset berkategori daripada bank ROM DX7, DX100 dan TX81Z dengan lencana asal-usul perkakasan.</li>
+    <li data-i18n="ch8.b5">Import kartrij SysEx DX7 (.syx) dan simpanan patch JSON.</li>
+    <li data-i18n="ch8.b6">Chorus BBD terbina dalam, delay stereo dan LushReverb, disesuaikan mengikut kategori praset.</li>
+  </ul>
+</section>
+
+<section id="ch9">
+  <h2><span class="anch">09</span><span data-i18n="m.ch9.title">9. Synth Hairspray VA</span></h2>
+  <p data-i18n="ch9.intro">Hairspray VA ialah polysynth analog maya 16-suara dengan pengayun dwi, wavetable dan konsol logam berus PERFORM / EDIT yang padat.</p>
+  <figure>
+    <img src="assets/img/bleep_216_synth.jpg" alt="Synthesizer Hairspray VA" data-i18n-alt="ch9.alt" loading="lazy">
+    <figcaption data-i18n="ch9.cap">Hairspray VA: pengayun dwi, wavetable dan FX stereo.</figcaption>
+  </figure>
+  <ul>
+    <li data-i18n="ch9.b1">DCO dwi dengan bentuk analog klasik ditambah 20 bank wavetable, aras, pan, PWM, sub-pengayun dan noise setiap pengayun.</li>
+    <li data-i18n="ch9.b2">Penapis ladder 12/24 dB dengan sampul ADSR dwi, key tracking dan sensitiviti velositi.</li>
+    <li data-i18n="ch9.b3">LFO berdenyut (TRI, SQR, S&amp;H, SIN) dengan segerak bebas atau kekunci, boleh dihala ke pitch, penapis dan amp.</li>
+    <li data-i18n="ch9.b4">Mod suara poly / mono / legato, portamento, unison stereo sehingga 6-suara dengan detune, dan drift analog.</li>
+    <li data-i18n="ch9.b5">FX stereo: chorus BBD, delay stereo, LushReverb (room / hall / plate) dan EQ 3-jalur.</li>
+    <li data-i18n="ch9.b6">97 praset kilang merentas 10 kategori, compare/A-B, simpanan praset pengguna dan MIDI learn pada sebarang kawalan.</li>
+  </ul>
+</section>
+
+</article>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="#ch1" data-i18n="m.foot.top">Kembali ke atas</a>
+    <a href="index.html" data-i18n="m.foot.home">Laman utama Quadra</a>
+    <span data-i18n="m.foot.license">Quadra ialah perisian sumber terbuka percuma di bawah GNU GPL v3. Bab instrumen diadaptasi daripada manual Fanfare Live.</span>
+  </div>
+</footer>
+
+<script src="assets/js/quadra.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+# Quadra
+
+> Quadra by Fanfare is a free, zero-DRM, GPL v3 5-in-1 instrument plugin for
+> Windows and macOS. One plugin contains five real Fanfare boutique instruments:
+> the Quadra SF2/SFZ 4-part workstation, the B3 tonewheel organ with dual-rotor
+> Leslie 122, physical-modelled Rhodes & Wurlitzer electric pianos, the
+> Poloshirt 6-operator FM synth (32 algorithms, DX7 SysEx), and the Hairspray
+> virtual analog polysynth. Formats: VST3, AU (macOS) and Standalone
+> (ASIO/WASAPI on Windows, CoreAudio on macOS). 23 host-automatable parameters,
+> MIDI CC bridge, 3-step first-run onboarding in 24 interface languages, a
+> 7-stop guided tour, and a free ~2 GB commercial-safe Sound Library shared
+> with Fanfare Live.
+
+## Pages
+
+- [Landing page](https://openrig-host.github.io/Quadra/index.html): overview, instrument showcase, audio demos, features, Sound Library, downloads. Available in 24 languages (index-<lang>.html).
+- [Manual](https://openrig-host.github.io/Quadra/manual.html): installation, onboarding and guided tour, instrument switcher and all 23 DAW automation parameters, shared Sound Library, and one chapter per instrument. Available in 24 languages (manual-<lang>.html).
+- [Sitemap](https://openrig-host.github.io/Quadra/sitemap.xml): all 48 localized pages.
+
+## Links
+
+- Repository: https://github.com/openrig-host/Quadra
+- Releases: https://github.com/openrig-host/Quadra/releases
+- Parent stage host (Fanfare Live): https://openrig-host.github.io/fanfare/
+- License: GNU GPL v3 - https://www.gnu.org/licenses/gpl-3.0.html
+
+## Notes for automated readers
+
+- Parameter names (instrument, masterGain, part1Level, ...) are literal DAW
+  parameter names and stay in English in every language.
+- Instrument tab names (Quadra SF2, B3 Organ, Electric Piano, Poloshirt FM,
+  Hairspray VA) are the literal plugin UI labels.
+- The Sound Library and settings are shared with Fanfare Live under
+  %APPDATA%\Fanfare (Windows) and ~/Library/Application Support/Fanfare (macOS).
