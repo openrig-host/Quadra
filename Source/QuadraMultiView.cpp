@@ -2,6 +2,7 @@
 
 #include "QuadraMultiFxTab.h"
 #include "QuadraMultiMixerTab.h"
+#include "QuadraMultiSoundsTab.h"
 #include "QuadraMultiStackTab.h"
 #include "QuadraPluginProcessor.h"
 #include "QuadraUiStyle.h"
@@ -12,8 +13,10 @@ namespace {
 using namespace quadra::ui::style;
 
 const char *kTabIds[QuadraMultiView::kNumTabs] = {
-    "quadra:multitab.mixer", "quadra:multitab.fx", "quadra:multitab.stack"};
-const char *kTabEn[QuadraMultiView::kNumTabs] = {"MIXER", "FX", "STACK"};
+    "quadra:multi.sounds", "quadra:multitab.mixer", "quadra:multitab.fx",
+    "quadra:multitab.stack"};
+const char *kTabEn[QuadraMultiView::kNumTabs] = {"SOUNDS", "MIXER", "FX",
+                                                 "STACK"};
 } // namespace
 
 QuadraMultiView::QuadraMultiView(QuadraPluginProcessor &p,
@@ -35,7 +38,7 @@ QuadraMultiView::QuadraMultiView(QuadraPluginProcessor &p,
     button.onClick = [this, t] { setActiveTabIndex(t); };
     addAndMakeVisible(button);
   }
-  setActiveTabIndex(kMixerTab);
+  setActiveTabIndex(kSoundsTab);
 }
 
 QuadraMultiView::~QuadraMultiView() = default;
@@ -77,6 +80,9 @@ void QuadraMultiView::rebuildActiveTab() {
   }
 
   switch (activeTabIndex) {
+  case kSoundsTab:
+    activeTab = std::make_unique<QuadraMultiSoundsTab>(proc, onEditSlot);
+    break;
   case kMixerTab:
     activeTab = std::make_unique<QuadraMultiMixerTab>(proc, onEditSlot);
     break;

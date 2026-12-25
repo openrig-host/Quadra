@@ -37,6 +37,10 @@ QuadraPluginEditor::QuadraPluginEditor(QuadraPluginProcessor &p)
       syncMountedView();
     }
   };
+  // Open directly into the MULTI workstation: the [MULTI] tab stays
+  // highlighted in the slot bar (refreshFromProcessor preserves it) and the
+  // main canvas mounts QuadraMultiView on its SOUNDS tab.
+  slotBar.setActiveView(quadra::ui::QuadraSlotBar::kMultiViewIndex);
   rebuildMountedView();
 
   footerBar.setOnOpenSetup([this] { showOnboarding(); });

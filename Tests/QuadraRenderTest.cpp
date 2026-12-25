@@ -28,11 +28,13 @@
 #include "QuadraFxRack.h"
 #include "QuadraMultiFxTab.h"
 #include "QuadraMultiPreset.h"
+#include "QuadraMultiSoundsTab.h"
 #include "QuadraMultiView.h"
 #include "QuadraParamSpecs.h"
 #include "QuadraPluginEditor.h"
 #include "QuadraPluginProcessor.h"
 #include "QuadraSlotConfig.h"
+#include "QuadraSoundCatalog.h"
 
 namespace {
 
@@ -1180,6 +1182,192 @@ int main() {
     flushAll(*proc);
   }
 
+  // --- SOUNDS browser: unified catalog, filtering, loading, UI --------------
+  {
+    quadra::i18n::ensureInitialised();
+
+    // Catalog populates across Multis + all 5 live engines.
+    const auto catalog = quadra::QuadraSoundCatalog::buildCatalog(*proc);
+    int multis = 0, tape = 0, b3 = 0, ep = 0, fm = 0, va = 0;
+    bool hasCrowdedHome = false;
+    for (const auto &e : catalog) {
+      if (e.isMulti) {
+        ++multis;
+        continue;
+      }
+      switch (e.engine) {
+      case quadra::EngineType::SoundFont:
+        ++tape;
+        break;
+      case quadra::EngineType::B3Organ:
+        ++b3;
+        if (e.name == "Crowded Home")
+          hasCrowdedHome = true;
+        break;
+      case quadra::EngineType::EpPiano:
+        ++ep;
+        break;
+      case quadra::EngineType::FmSynth:
+        ++fm;
+        break;
+      case quadra::EngineType::VaSynth:
+        ++va;
+        break;
+      default:
+        break;
+      }
+    }
+    std::printf(
+        "  sounds catalog: %d total (multis %d, tapedeck %d, b3 %d, ep %d, "
+        "fm %d, va %d)\n",
+        (int)catalog.size(), multis, tape, b3, ep, fm, va);
+    check(multis >= 8, "sounds catalog: factory multis present");
+    check(tape > 0, "sounds catalog: Tapedeck patches present");
+    check(b3 > 0 && hasCrowdedHome,
+          "sounds catalog: B3 presets present incl Crowded Home");
+    check(ep > 0, "sounds catalog: E-Piano presets present");
+    check(fm >= 558, "sounds catalog: Poloshirt FM presets present (558+)");
+    check(va >= 97, "sounds catalog: Hairspray VA presets present (97+)");
+
+    // Filtering through the tab's own filter logic.
+    quadra::ui::QuadraMultiSoundsTab tab(*proc, [](int) {});
+    check(tab.getTotalCount() == (int)catalog.size(),
+          "sounds tab: loads the full catalog");
+    tab.setSize(1280, 860);
+    const int all = tab.getFilteredCount();
+    check(all == (int)catalog.size(), "sounds tab: no filter shows everything");
+
+    tab.setSearchText("Crowded Home");
+    check(tab.getFilteredCount() >= 1 && tab.getFilteredCount() < all,
+          "sounds tab: search narrows results");
+    tab.setSearchText("");
+    check(tab.getFilteredCount() == all, "sounds tab: clearing search restores");
+
+    tab.setCategoryFilter(2); // "Organs"
+    const int organs = tab.getFilteredCount();
+    check(organs > 0 && organs < all,
+          "sounds tab: category filter narrows results");
+    tab.setCategoryFilter(-1);
+
+    tab.setEngineFilter(2); // B3 Organ
+    check(tab.getFilteredCount() == b3,
+          "sounds tab: engine filter matches the B3 catalog count");
+    tab.setEngineFilter(-1);
+
+    tab.setUserOnly(true);
+    int userCount = 0;
+    for (const auto &e : catalog)
+      if (e.isUser)
+        ++userCount;
+    check(tab.getFilteredCount() == userCount,
+          "sounds tab: User Only filter matches user entry count");
+    tab.setUserOnly(false);
+
+    tab.setSearchText("zzz-no-such-sound-zzz");
+    check(tab.getFilteredCount() == 0, "sounds tab: empty state on no matches");
+    tab.setSearchText("");
+
+    // loadEntry: B3 preset into slot 1, EP preset into slot 2, each switching
+    // the slot's engine automatically and rendering non-silent audio.
+    proc->applyInitMultiDefaults();
+    flushAll(*proc);
+    const quadra::QuadraSoundEntry *b3Entry = nullptr;
+    const quadra::QuadraSoundEntry *epEntry = nullptr;
+    const quadra::QuadraSoundEntry *gospelEntry = nullptr;
+    for (const auto &e : catalog) {
+      if (b3Entry == nullptr && !e.isMulti && !e.isUser &&
+          e.engine == quadra::EngineType::B3Organ &&
+          e.name == "Crowded Home")
+        b3Entry = &e;
+      if (epEntry == nullptr && !e.isMulti && !e.isUser &&
+          e.engine == quadra::EngineType::EpPiano)
+        epEntry = &e;
+      if (gospelEntry == nullptr && e.isMulti &&
+          e.name == "Gospel Split - B3 + EP")
+        gospelEntry = &e;
+    }
+    check(b3Entry != nullptr && epEntry != nullptr && gospelEntry != nullptr,
+          "sounds catalog: loadable B3, EP and multi entries found");
+    if (b3Entry != nullptr && epEntry != nullptr) {
+      check(quadra::QuadraSoundCatalog::loadEntry(*proc, 0, *b3Entry),
+            "sounds load: B3 preset loads into slot 1");
+      check(proc->getSlotEngine(0) == quadra::EngineType::B3Organ &&
+                proc->getRack().getB3Engine(0).getCurrentPresetName() ==
+                    "Crowded Home",
+            "sounds load: slot 1 switched to B3 with Crowded Home applied");
+      check(quadra::QuadraSoundCatalog::loadEntry(*proc, 1, *epEntry),
+            "sounds load: EP preset loads into slot 2");
+      check(proc->getSlotEngine(1) == quadra::EngineType::EpPiano &&
+                proc->getRack().getEpEngine(1).getCurrentPresetName() ==
+                    epEntry->name,
+            "sounds load: slot 2 switched to EP with the preset applied");
+
+      renderBlocks(*proc, 1); // sync engine switches into the routing atomics
+      const auto audio = renderBlocks(*proc, 20, [](int block, juce::MidiBuffer &m) {
+        if (block == 0) {
+          noteOn(m, 1, 60);
+          noteOn(m, 1, 64);
+        }
+        if (block == 10) {
+          noteOff(m, 1, 60);
+          noteOff(m, 1, 64);
+        }
+      });
+      check(audio.peak() > 1.0e-4f && audio.nonFinite == 0,
+            "sounds load: loaded engines render non-silent finite audio");
+      check(proc->getSlotPeak(0) > 1.0e-4f && proc->getSlotPeak(1) > 1.0e-4f,
+            "sounds load: both target slots sound simultaneously");
+    }
+
+    // Multi entries apply through QuadraMultiPreset.
+    if (gospelEntry != nullptr) {
+      check(quadra::QuadraSoundCatalog::loadEntry(*proc, 0, *gospelEntry),
+            "sounds load: multi entry applies");
+      check(proc->getMultiName() == "Gospel Split - B3 + EP" &&
+                proc->getSlotEngine(0) == quadra::EngineType::B3Organ &&
+                proc->getSlotEngine(1) == quadra::EngineType::EpPiano,
+            "sounds load: multi restores name and slot engines");
+    }
+
+    // UI: instantiates, resizes and paints at both design sizes, and
+    // survives a live language switch.
+    auto paintTab = [&tab]() {
+      juce::Image canvas(juce::Image::ARGB, tab.getWidth(), tab.getHeight(),
+                         true);
+      juce::Graphics g(canvas);
+      tab.paintEntireComponent(g, true);
+    };
+    tab.setSize(1280, 860);
+    paintTab();
+    tab.setSize(980, 640);
+    paintTab();
+    check(tab.getWidth() == 980 && tab.getHeight() == 640,
+          "sounds tab: paints cleanly at 980x640");
+    tab.setSize(1280, 860);
+    paintTab();
+
+    tab.setTargetSlot(2);
+    check(tab.getTargetSlot() == 2, "sounds tab: target slot selects");
+    tab.setTargetSlot(0);
+
+    const bool esOk = Fanfare::I18n::getInstance().setLanguage("es", false);
+    quadra::i18n::applyQuadraLanguageOverlay();
+    tab.refreshLabels();
+    paintTab();
+    check(esOk && TR_ID("quadra:sounds.load", "Load") != "Load" &&
+              TR_ID("quadra:multi.sounds", "SOUNDS") != "SOUNDS",
+          "sounds tab: strings translate in Spanish");
+    Fanfare::I18n::getInstance().setLanguage("en", false);
+    quadra::i18n::applyQuadraLanguageOverlay();
+    tab.refreshLabels();
+    paintTab();
+    check(TR_ID("quadra:sounds.load", "Load") == "Load",
+          "sounds tab: survives live language switch back to English");
+
+    proc->applyInitMultiDefaults();
+    flushAll(*proc);
+  }
+
   // --- Editor: slot bar, 4-slot switching, popover, sizes, live i18n --------
   {
     const auto savedLang = Fanfare::I18n::getInstance().getLanguage();
@@ -1204,6 +1392,22 @@ int main() {
             "editor lays out at its design size");
 
       if (quadraEditor != nullptr) {
+        // Opens directly into the MULTI workstation on its SOUNDS tab, with
+        // the [MULTI] tab highlighted in the slot bar.
+        check(quadraEditor->isMultiWorkspaceActive() &&
+                  quadraEditor->getMultiView() != nullptr &&
+                  quadraEditor->getMultiView()->getActiveTabIndex() ==
+                      quadra::ui::QuadraMultiView::kSoundsTab &&
+                  quadraEditor->getSlotBar().getActiveView() ==
+                      quadra::ui::QuadraSlotBar::kMultiViewIndex,
+              "editor opens directly into the MULTI workspace (SOUNDS tab)");
+        paintEditor();
+
+        // Explicitly selecting a slot still mounts its boutique faceplate.
+        quadraEditor->setMultiWorkspaceActive(false);
+        proc->setSelectedSlot(0);
+        quadraEditor->syncMountedView();
+
         // Phase 2 acceptance: switch across all 4 slots and paint each.
         bool slotsOk = true;
         for (int s = 0; s < quadra::kNumSlots; ++s) {
@@ -1238,23 +1442,27 @@ int main() {
         editor->setSize(1280, 860);
         paintEditor();
 
-        // Phase 4B: MULTI workspace (MIXER / FX / STACK) mounts, switches
-        // tabs and targets, and paints at both design sizes.
+        // Phase 4B: MULTI workspace (SOUNDS / MIXER / FX / STACK) mounts,
+        // switches tabs and targets, and paints at both design sizes.
         quadraEditor->setMultiWorkspaceActive(true);
         auto *multiView = quadraEditor->getMultiView();
         check(multiView != nullptr, "MULTI workspace mounts");
         if (multiView != nullptr) {
           paintEditor();
+          // A freshly mounted MULTI workspace defaults to the SOUNDS tab.
+          check(multiView->getActiveTabIndex() ==
+                    quadra::ui::QuadraMultiView::kSoundsTab,
+                "MULTI workspace defaults to the SOUNDS tab");
           bool tabsOk = true;
-          for (int t = 0; t < 3; ++t) {
+          for (int t = 0; t < quadra::ui::QuadraMultiView::kNumTabs; ++t) {
             multiView->setActiveTabIndex(t);
             tabsOk = tabsOk && (multiView->getActiveTabIndex() == t);
             paintEditor();
           }
-          check(tabsOk, "MULTI workspace switches MIXER/FX/STACK tabs");
+          check(tabsOk, "MULTI workspace switches SOUNDS/MIXER/FX/STACK tabs");
 
           // FX tab: cycle AUX 1..3 + MASTER targets.
-          multiView->setActiveTabIndex(1);
+          multiView->setActiveTabIndex(quadra::ui::QuadraMultiView::kFxTab);
           auto *fxTab = dynamic_cast<quadra::ui::QuadraMultiFxTab *>(
               multiView->getActiveTabComponent());
           bool fxOk = fxTab != nullptr;
@@ -1268,14 +1476,14 @@ int main() {
           check(fxOk, "FX tab cycles AUX 1/2/3 + MASTER targets");
 
           editor->setSize(980, 640);
-          for (int t = 0; t < 3; ++t) {
+          for (int t = 0; t < quadra::ui::QuadraMultiView::kNumTabs; ++t) {
             multiView->setActiveTabIndex(t);
             paintEditor();
           }
           check(editor->getWidth() == 980 && editor->getHeight() == 640,
                 "MULTI workspace paints cleanly at 980x640");
           editor->setSize(1280, 860);
-          multiView->setActiveTabIndex(0);
+          multiView->setActiveTabIndex(quadra::ui::QuadraMultiView::kMixerTab);
           paintEditor();
 
           // Back to a slot faceplate.

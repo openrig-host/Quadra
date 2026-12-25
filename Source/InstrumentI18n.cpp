@@ -18,6 +18,27 @@ constexpr juce::uint32 kLangBtnBgColour = 0xff1c212b;
 constexpr juce::uint32 kLangBtnBorderColour = 0xff323b4a;
 constexpr juce::uint32 kLangBtnTextColour = 0xffd7e0ec;
 
+// Reads RFC 1952 gzip trailer ISIZE (uncompressed byte count, little-endian).
+juce::int64 gzipUncompressedSize(const char *data, int size) noexcept {
+  if (data == nullptr || size < 18)
+    return -1;
+  const auto *u = reinterpret_cast<const unsigned char *>(data + size - 4);
+  return static_cast<juce::int64>(
+      static_cast<uint32_t>(u[0]) | (static_cast<uint32_t>(u[1]) << 8) |
+      (static_cast<uint32_t>(u[2]) << 16) | (static_cast<uint32_t>(u[3]) << 24));
+}
+
+juce::MemoryBlock gunzipBytes(const char *data, int size) {
+  juce::MemoryBlock out;
+  if (data == nullptr || size <= 0)
+    return out;
+  juce::MemoryInputStream mem(data, static_cast<size_t>(size), false);
+  juce::GZIPDecompressorInputStream gz(
+      &mem, false, juce::GZIPDecompressorInputStream::gzipFormat);
+  gz.readIntoMemoryBlock(out);
+  return out;
+}
+
 void seedI18nCatalogs(const juce::File &appRoot) {
   const auto i18nDir = appRoot.getChildFile("i18n");
   i18nDir.createDirectory();
@@ -34,10 +55,24 @@ void seedI18nCatalogs(const juce::File &appRoot) {
     if (data == nullptr || dataSize <= 0)
       continue;
 
-    const auto dest = i18nDir.getChildFile(originalName);
+    juce::String fileName(originalName);
+    const bool isGzip = fileName.endsWithIgnoreCase(".gz");
+    if (isGzip)
+      fileName = fileName.dropLastCharacters(3);
+
+    const auto dest = i18nDir.getChildFile(fileName);
+    const juce::int64 expectedSize =
+        isGzip ? gzipUncompressedSize(data, dataSize)
+               : static_cast<juce::int64>(dataSize);
     if (!dest.existsAsFile() ||
-        dest.getSize() != static_cast<juce::int64>(dataSize)) {
-      dest.replaceWithData(data, static_cast<size_t>(dataSize));
+        (expectedSize > 0 && dest.getSize() != expectedSize)) {
+      if (isGzip) {
+        const auto decoded = gunzipBytes(data, dataSize);
+        if (decoded.getSize() > 0)
+          dest.replaceWithData(decoded.getData(), decoded.getSize());
+      } else {
+        dest.replaceWithData(data, static_cast<size_t>(dataSize));
+      }
     }
   }
 }
@@ -57,7 +92,8 @@ juce::String loadQuadraOverlayText() {
     const char *originalName = QuadraI18nOverlayData::originalFilenames[i];
     if (resourceName == nullptr || originalName == nullptr)
       continue;
-    if (juce::String(originalName) != "quadra_i18n.json")
+    const juce::String name(originalName);
+    if (name != "quadra_i18n.json" && name != "quadra_i18n.json.gz")
       continue;
 
     int dataSize = 0;
@@ -65,6 +101,12 @@ juce::String loadQuadraOverlayText() {
         QuadraI18nOverlayData::getNamedResource(resourceName, dataSize);
     if (data == nullptr || dataSize <= 0)
       return {};
+    if (name.endsWithIgnoreCase(".gz")) {
+      const auto decoded = gunzipBytes(data, dataSize);
+      return juce::String::fromUTF8(
+          static_cast<const char *>(decoded.getData()),
+          static_cast<int>(decoded.getSize()));
+    }
     return juce::String::fromUTF8(data, dataSize);
   }
   return {};

@@ -194,8 +194,8 @@ juce_add_binary_data(FanfareThumbs
 )
 
 # Live Fanfare i18n JSON catalogs (all languages, read-only from trunk).
-# Seeded into %APPDATA%\Fanfare\i18n on first editor open so every Quadra
-# instrument shares language settings and catalogs with Fanfare Live.
+# Gzipped at configure time into the build tree (~65-80% smaller binary) and
+# decompressed once on first run into %APPDATA%\Fanfare\i18n.
 file(GLOB QUADRA_I18N_SOURCES CONFIGURE_DEPENDS
     "${FANFARE_SOURCE_DIR}/../i18n/*.json"
 )
@@ -203,22 +203,37 @@ if(NOT QUADRA_I18N_SOURCES)
     message(FATAL_ERROR
         "No i18n catalogs found at '${FANFARE_SOURCE_DIR}/../i18n/*.json'.")
 endif()
+set(QUADRA_I18N_GZ_DIR "${CMAKE_CURRENT_BINARY_DIR}/i18n_gz")
+file(MAKE_DIRECTORY "${QUADRA_I18N_GZ_DIR}")
+set(QUADRA_I18N_GZ_SOURCES "")
+foreach(_i18n_src IN LISTS QUADRA_I18N_SOURCES)
+    get_filename_component(_i18n_name "${_i18n_src}" NAME)
+    set(_i18n_gz "${QUADRA_I18N_GZ_DIR}/${_i18n_name}.gz")
+    if(NOT EXISTS "${_i18n_gz}" OR "${_i18n_src}" IS_NEWER_THAN "${_i18n_gz}")
+        file(ARCHIVE_CREATE OUTPUT "${_i18n_gz}" PATHS "${_i18n_src}" FORMAT raw COMPRESSION GZip COMPRESSION_LEVEL 9)
+    endif()
+    list(APPEND QUADRA_I18N_GZ_SOURCES "${_i18n_gz}")
+endforeach()
 juce_add_binary_data(FanfareI18n
     HEADER_NAME "FanfareI18nBinaryData.h"
     NAMESPACE FanfareI18nData
     SOURCES
-        ${QUADRA_I18N_SOURCES}
+        ${QUADRA_I18N_GZ_SOURCES}
 )
 
 # Quadra-specific i18n overlay: translations for every quadra:* and plugin:*
-# TR_ID key across the 23 non-English Fanfare locales. Merged over the live
-# Fanfare catalog at runtime by quadra::i18n::applyQuadraLanguageOverlay()
-# (trunk catalogs stay read-only). Regenerate with Resources/gen_i18n.py.
+# TR_ID key across the 23 non-English Fanfare locales, gzipped at configure
+# time and decompressed on demand by quadra::i18n::applyQuadraLanguageOverlay().
+set(QUADRA_OVERLAY_SRC "${CMAKE_CURRENT_SOURCE_DIR}/Resources/quadra_i18n.json")
+set(QUADRA_OVERLAY_GZ "${QUADRA_I18N_GZ_DIR}/quadra_i18n.json.gz")
+if(NOT EXISTS "${QUADRA_OVERLAY_GZ}" OR "${QUADRA_OVERLAY_SRC}" IS_NEWER_THAN "${QUADRA_OVERLAY_GZ}")
+    file(ARCHIVE_CREATE OUTPUT "${QUADRA_OVERLAY_GZ}" PATHS "${QUADRA_OVERLAY_SRC}" FORMAT raw COMPRESSION GZip COMPRESSION_LEVEL 9)
+endif()
 juce_add_binary_data(QuadraI18nOverlay
     HEADER_NAME "QuadraI18nOverlayBinaryData.h"
     NAMESPACE QuadraI18nOverlayData
     SOURCES
-        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/quadra_i18n.json"
+        "${QUADRA_OVERLAY_GZ}"
 )
 
 # ---------------------------------------------------------------------------
@@ -350,8 +365,10 @@ target_sources(FanfareQuadra PRIVATE
     Source/QuadraWalkthroughOverlay.cpp
     Source/QuadraMultiRack.cpp
     Source/QuadraMultiPreset.cpp
+    Source/QuadraSoundCatalog.cpp
     Source/QuadraFxChainPreset.cpp
     Source/QuadraMultiView.cpp
+    Source/QuadraMultiSoundsTab.cpp
     Source/QuadraMultiMixerTab.cpp
     Source/QuadraMultiFxTab.cpp
     Source/QuadraMultiStackTab.cpp
@@ -386,8 +403,10 @@ target_sources(Quadra_render_test PRIVATE
     Source/QuadraWalkthroughOverlay.cpp
     Source/QuadraMultiRack.cpp
     Source/QuadraMultiPreset.cpp
+    Source/QuadraSoundCatalog.cpp
     Source/QuadraFxChainPreset.cpp
     Source/QuadraMultiView.cpp
+    Source/QuadraMultiSoundsTab.cpp
     Source/QuadraMultiMixerTab.cpp
     Source/QuadraMultiFxTab.cpp
     Source/QuadraMultiStackTab.cpp

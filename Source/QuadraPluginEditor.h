@@ -31,7 +31,9 @@ public:
   void syncMountedView();
 
   // MULTI workspace (Phase 4): when active, the main canvas mounts
-  // QuadraMultiView (MIXER / FX / STACK) instead of a slot faceplate.
+  // QuadraMultiView (SOUNDS / MIXER / FX / STACK) instead of a slot
+  // faceplate. Active by default so opening Quadra lands directly in the
+  // 4-slot MULTI workstation; clicking a slot tab [1..4] leaves it.
   void setMultiWorkspaceActive(bool shouldBeActive);
   bool isMultiWorkspaceActive() const noexcept { return multiWorkspaceActive; }
   quadra::ui::QuadraMultiView *getMultiView() const noexcept {
@@ -66,7 +68,7 @@ private:
   BoutiqueLookAndFeel boutiqueLaf;
   int mountedSlot = -1;
   quadra::EngineType mountedEngine = quadra::EngineType::Count;
-  bool multiWorkspaceActive = false;
+  bool multiWorkspaceActive = true;
 
   quadra::ui::QuadraSlotBar slotBar;
   std::unique_ptr<juce::Component> activeView;
