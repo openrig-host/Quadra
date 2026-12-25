@@ -81,21 +81,65 @@ int main(int argc, char *argv[]) {
   {
     int missing = 0;
     for (const auto &spec : quadra::paramSpecs()) {
-      if (!pluginParamNames.contains(juce::String(spec.name))) {
-        std::printf("  MISSING parameter %s\n", spec.name);
+      if (!pluginParamNames.contains(spec.name)) {
+        std::printf("  MISSING parameter %s\n", spec.name.toRawUTF8());
         ++missing;
       }
     }
     check(missing == 0, "every parameter name reaches the host");
   }
 
+  // Phase 3: the multi-slot host automation set must be complete.
+  {
+    const char *required[] = {
+        "Master Volume", "Selected Slot", "Delay Tempo Sync",
+        "Slot 1 Engine", "Slot 1 Level", "Slot 1 Pan", "Slot 1 Mute",
+        "Slot 1 Solo", "Slot 1 MIDI Channel", "Slot 1 Transpose",
+        "Slot 2 Engine", "Slot 2 MIDI Channel",
+        "Slot 3 Engine", "Slot 3 Transpose",
+        "Slot 4 Engine", "Slot 4 Level", "Slot 4 Pan", "Slot 4 Mute",
+        "Slot 4 Solo", "Slot 4 MIDI Channel", "Slot 4 Transpose",
+        // Phase 4: multi-out routing, aux sends/returns, master EQ.
+        "Slot 1 Output Bus", "Slot 2 Output Bus", "Slot 3 Output Bus",
+        "Slot 4 Output Bus", "Slot 1 Aux 1 Send", "Slot 2 Aux 2 Send",
+        "Slot 3 Aux 3 Send", "Slot 4 Aux 1 Send", "Aux 1 Return",
+        "Aux 1 Bypass", "Aux 2 Return", "Aux 2 Bypass", "Aux 3 Return",
+        "Aux 3 Bypass", "Master EQ Low (dB)", "Master EQ Mid (dB)",
+        "Master EQ High (dB)",
+    };
+    int missing = 0;
+    for (const auto *name : required)
+      if (!pluginParamNames.contains(name)) {
+        std::printf("  MISSING multi-slot parameter %s\n", name);
+        ++missing;
+      }
+    check(missing == 0, "all multi-slot host parameters reach the host");
+  }
+
+  auto findParam = [&instance](const juce::String &name)
+      -> juce::AudioProcessorParameter * {
+    for (auto *p : instance->getParameters())
+      if (p->getName(64) == name)
+        return p;
+    return nullptr;
+  };
+
   instance->enableAllBuses();
   instance->prepareToPlay(48000.0, 512);
+
+  // Phase 4: the plugin now exposes 4 stereo output buses (Out A-D).
+  // enableAllBuses() activates all of them, so render buffers must span
+  // every output channel or the VST3 wrapper's channel mapping reads out
+  // of bounds. Out A (Main) is channels 0-1.
+  const int totalOutCh =
+      juce::jmax(2, instance->getTotalNumOutputChannels());
+  std::printf("  output channels after enableAllBuses: %d\n", totalOutCh);
+  check(totalOutCh >= 2, "host sees at least the main stereo output");
 
   // Render MIDI through the wrapper. No SoundFont is loaded, so silence is
   // expected; the assertion is finite, sane output and no crash.
   {
-    juce::AudioBuffer<float> buffer(2, 512);
+    juce::AudioBuffer<float> buffer(totalOutCh, 512);
     juce::MidiBuffer midi;
     midi.addEvent(juce::MidiMessage::noteOn(1, 60, 0.85f), 0);
     midi.addEvent(juce::MidiMessage::controllerEvent(1, 64, 127), 0);
@@ -122,6 +166,47 @@ int main(int argc, char *argv[]) {
     check(peak < 100.0f, "rendered output stays in a sane range");
   }
 
+  // Phase 3: two engines render simultaneously through the VST3 wrapper.
+  // Slot 1 = B3 Organ on Ch 1, Slot 2 = Electric Piano on Ch 2.
+  {
+    if (auto *p = findParam("Slot 1 Engine"))
+      p->setValueNotifyingHost(2.0f / 5.0f); // choice index 2 of 0..5
+    if (auto *p = findParam("Slot 1 MIDI Channel"))
+      p->setValueNotifyingHost(1.0f / 16.0f); // choice index 1 of 0..16
+    if (auto *p = findParam("Slot 2 Engine"))
+      p->setValueNotifyingHost(3.0f / 5.0f);
+    if (auto *p = findParam("Slot 2 MIDI Channel"))
+      p->setValueNotifyingHost(2.0f / 16.0f);
+
+    juce::AudioBuffer<float> buffer(totalOutCh, 512);
+    juce::MidiBuffer midi;
+    float peak = 0.0f;
+    int nonFinite = 0;
+    for (int block = 0; block < 30; ++block) {
+      buffer.clear();
+      midi.clear();
+      if (block == 0) {
+        midi.addEvent(juce::MidiMessage::noteOn(1, 60, 0.85f), 0);
+        midi.addEvent(juce::MidiMessage::noteOn(2, 64, 0.85f), 0);
+      }
+      if (block == 15) {
+        midi.addEvent(juce::MidiMessage::noteOff(1, 60), 0);
+        midi.addEvent(juce::MidiMessage::noteOff(2, 64), 0);
+      }
+      instance->processBlock(buffer, midi);
+      for (int ch = 0; ch < buffer.getNumChannels(); ++ch)
+        for (int i = 0; i < 512; ++i) {
+          const float v = buffer.getReadPointer(ch)[i];
+          if (!std::isfinite(v))
+            ++nonFinite;
+          peak = std::max(peak, std::abs(v));
+        }
+    }
+    std::printf("  multi-slot render peak %.6f (B3 Ch1 + EP Ch2)\n", peak);
+    check(nonFinite == 0 && peak > 1.0e-4f && peak < 100.0f,
+          "two engines render simultaneously through the VST3 wrapper");
+  }
+
   // Editor creation through the host wrapper (real SoundFontComponent).
   if (auto *editor = instance->createEditorIfNeeded()) {
     check(editor->getWidth() > 0 && editor->getHeight() > 0,
@@ -137,12 +222,24 @@ int main(int argc, char *argv[]) {
     check(false, "plugin editor opens");
   }
 
-  // State round-trip through the host API.
+  // State round-trip through the host API, including multi-slot parameters.
   {
+    if (auto *p = findParam("Slot 1 Level"))
+      p->setValueNotifyingHost(0.33f); // 0..1 float: normalized == real
+
     juce::MemoryBlock state;
     instance->getStateInformation(state);
     check(state.getSize() > 64, "plugin saves state");
+
+    if (auto *p = findParam("Slot 1 Level"))
+      p->setValueNotifyingHost(0.9f);
     instance->setStateInformation(state.getData(), (int) state.getSize());
+
+    float restored = -1.0f;
+    if (auto *p = findParam("Slot 1 Level"))
+      restored = p->getValue();
+    check(std::abs(restored - 0.33f) < 0.01f,
+          "state round-trip restores multi-slot parameters");
     check(true, "plugin restores state");
   }
 

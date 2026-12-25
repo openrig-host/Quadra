@@ -3,6 +3,7 @@
 #include "FanfareConstants.h"
 #include "FanfareI18nBinaryData.h"
 #include "I18n.h"
+#include "QuadraI18nOverlayBinaryData.h"
 
 #include <mutex>
 
@@ -50,14 +51,126 @@ juce::String activeLanguageDisplayName() {
   return "English";
 }
 
+juce::String loadQuadraOverlayText() {
+  for (int i = 0; i < QuadraI18nOverlayData::namedResourceListSize; ++i) {
+    const char *resourceName = QuadraI18nOverlayData::namedResourceList[i];
+    const char *originalName = QuadraI18nOverlayData::originalFilenames[i];
+    if (resourceName == nullptr || originalName == nullptr)
+      continue;
+    if (juce::String(originalName) != "quadra_i18n.json")
+      continue;
+
+    int dataSize = 0;
+    const char *data =
+        QuadraI18nOverlayData::getNamedResource(resourceName, dataSize);
+    if (data == nullptr || dataSize <= 0)
+      return {};
+    return juce::String::fromUTF8(data, dataSize);
+  }
+  return {};
+}
+
+// Mirrors the candidate search order of Fanfare::I18n::loadCatalogForLanguage
+// so the merge base is the same catalog file the trunk loaded.
+juce::String loadBaseCatalogText(const juce::String &lang) {
+  const auto fileName = lang + ".json";
+  std::vector<juce::File> candidates;
+  candidates.push_back(FanfareConstants::getAppDirectory()
+                           .getChildFile("i18n")
+                           .getChildFile(fileName));
+
+  const auto exeDir = juce::File::getSpecialLocation(
+                          juce::File::currentExecutableFile)
+                          .getParentDirectory();
+  candidates.push_back(exeDir.getChildFile("i18n").getChildFile(fileName));
+  candidates.push_back(exeDir.getParentDirectory()
+                           .getChildFile("Resources")
+                           .getChildFile("i18n")
+                           .getChildFile(fileName));
+  candidates.push_back(juce::File::getCurrentWorkingDirectory()
+                           .getChildFile("i18n")
+                           .getChildFile(fileName));
+
+  for (const auto &f : candidates) {
+    if (f.existsAsFile())
+      return f.loadFileAsString();
+  }
+  return {};
+}
+
+// Applies the overlay for the active language. Registered inside
+// ensureInitialised() before any UI component listeners, so the merged
+// catalog is already in place when footers/editors refresh on a language
+// change broadcast. Intentionally leaked: it must outlive the I18n singleton
+// to avoid a dangling listener pointer at shutdown.
+class QuadraOverlayBridge : public juce::ChangeListener {
+public:
+  void changeListenerCallback(juce::ChangeBroadcaster *source) override {
+    if (source == &Fanfare::I18n::getInstance())
+      quadra::i18n::applyQuadraLanguageOverlay();
+  }
+};
+
+QuadraOverlayBridge &overlayBridge() {
+  static auto *bridge = new QuadraOverlayBridge();
+  return *bridge;
+}
+
 } // namespace
 
 void ensureInitialised() {
   static std::once_flag initFlag;
   std::call_once(initFlag, [] {
     seedI18nCatalogs(FanfareConstants::getAppDirectory());
-    Fanfare::I18n::getInstance().initialise();
+    auto &i18n = Fanfare::I18n::getInstance();
+    i18n.initialise();
+    // Register before any UI component listeners so the overlay is merged
+    // before footers/editors refresh on a language change broadcast.
+    i18n.addChangeListener(&overlayBridge());
+    applyQuadraLanguageOverlay();
   });
+}
+
+void applyQuadraLanguageOverlay() {
+  auto &i18n = Fanfare::I18n::getInstance();
+  const auto lang = i18n.getLanguage().trim().toLowerCase();
+  if (lang.isEmpty() || lang == "en")
+    return;
+
+  const auto baseText = loadBaseCatalogText(lang);
+  const auto overlayText = loadQuadraOverlayText();
+  if (baseText.isEmpty() || overlayText.isEmpty())
+    return;
+
+  auto base = juce::JSON::parse(baseText);
+  auto *baseRoot = base.getDynamicObject();
+  auto overlay = juce::JSON::parse(overlayText);
+  auto *overlayRoot = overlay.getDynamicObject();
+  if (baseRoot == nullptr || overlayRoot == nullptr)
+    return;
+
+  auto *locales = overlayRoot->getProperty("locales").getDynamicObject();
+  if (locales == nullptr)
+    return;
+  auto *langEntry = locales->getProperty(lang).getDynamicObject();
+  if (langEntry == nullptr)
+    return;
+  auto *overlayById = langEntry->getProperty("byId").getDynamicObject();
+  if (overlayById == nullptr)
+    return;
+
+  // Overlay byId wins; the base byEn map is copied through unchanged so
+  // TR(en) lookups and the prevTranslatedToEn snapshot keep working.
+  if (baseRoot->getProperty("byId").getDynamicObject() == nullptr)
+    baseRoot->setProperty("byId", juce::var(new juce::DynamicObject()));
+  auto *baseById = baseRoot->getProperty("byId").getDynamicObject();
+  if (baseById == nullptr)
+    return;
+
+  for (const auto &prop : overlayById->getProperties())
+    baseById->setProperty(prop.name, prop.value);
+
+  i18n.loadCatalogFromJsonText(juce::JSON::toString(base));
 }
 
 PluginFooterBar::PluginFooterBar(const juce::String &instrumentLabel)

@@ -5,6 +5,7 @@ out/
 cmake-build-*/
 CMakeFiles/
 CMakeCache.txt
+CMakeUserPresets.json
 _deps/
 
 # Visual Studio / MSVC / Xcode / IDE
@@ -29,6 +30,11 @@ _deps/
 *.exe
 *.dll
 *.app
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
 
 # Python
 __pycache__/

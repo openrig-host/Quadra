@@ -81,7 +81,7 @@ void QuadraWalkthroughOverlay::populateStops() {
       {"plugin:tour_bar_title",
        "5-in-1 Instrument Switcher",
        "plugin:tour_bar_body",
-       "Switch between all five Fanfare instruments right here — or automate "
+       "Switch between all five Fanfare instruments right here - or automate "
        "the Instrument parameter from your DAW. Switching cleanly silences the "
        "previous engine so notes never hang.",
        TargetRegion::TopBar,
@@ -89,7 +89,7 @@ void QuadraWalkthroughOverlay::populateStops() {
        quadra::Instrument::SoundFont},
 
       {"plugin:tour_sf2_title",
-       "Quadra SF2/SFZ Workstation",
+       "Tapedeck SF2/SFZ Player",
        "plugin:tour_sf2_body",
        "Layer or split up to four SF2/SFZ parts with per-part EQ, insert FX, "
        "shared Leslie/Tremolo, lush reverb, and drag-and-drop sound loading. "
@@ -113,7 +113,7 @@ void QuadraWalkthroughOverlay::populateStops() {
        "Electric Piano (Rhodes & Wurlitzer)",
        "plugin:tour_ep_body",
        "Physical-modeled tine and reed electric pianos with bark, bell, "
-       "stereo tremolo, phaser, and vintage amp saturation — ready to play "
+       "stereo tremolo, phaser, and vintage amp saturation - ready to play "
        "with zero sample download.",
        TargetRegion::ActiveFaceplate,
        true,

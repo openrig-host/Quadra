@@ -92,6 +92,7 @@ No other shims were needed:
 
 ```
 CMakeLists.txt                     project definition (modelled on trunk plugin/CMakeLists.txt)
+Resources/Quadra_Icon.png          1024x1024 app icon (baked via ICON_BIG / ICON_SMALL)
 Source/JuceHeader.h                the only shim
 Source/InstrumentI18n.h/.cpp       shared i18n catalog seeding, init & PluginFooterBar switcher
 Source/QuadraParamSpecs.h          host-automation parameter table (shared with tests)

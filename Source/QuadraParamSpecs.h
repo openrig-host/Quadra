@@ -7,16 +7,22 @@
 
 // Host-automation parameter table and instrument registry for Fanfare Quadra.
 //
-// SoundFont parameters map onto the live SoundFontProcessor's public
-// std::atomic members (see Source/Synth/SoundFont/SoundFontProcessor.h in the
-// Fanfare trunk). Ranges mirror the engine's own clamping:
-//   gain / layer level / mixes .. 0..1 (normalized)
-//   layer pan .................. -1..+1
-//   modFxRate/modFxDepth ....... 0..1 normalized (rate maps to 0.8..10 Hz)
-//   delayTimeMs ................ 40..800 ms absolute
-//   EQ gains ................... -12..+12 dB
+// The multi-workstation parameter set (schema v2) exposes stable, English,
+// never-localized parameter IDs so DAW automation lanes never break on a
+// language switch:
+//   Global ....... masterGain, selectedSlot
+//   Per slot ..... slot{s}_engine / _level / _pan / _mute / _solo / _midiCh
+//                  / _transpose          (s = 1..4)
+//   Tempo sync ... delaySync (host BPM drives any active Sampler slot's delay)
+//
+// Per-slot key range (keyLow/keyHigh) and sustain enable are edited through
+// the slot routing popover and persisted in the v2 state JSON; they are
+// deliberately not host automatable.
 namespace quadra {
 
+// Legacy single-instrument vocabulary, still used by the original tab-bar
+// editor, the guided walkthrough and the brand mark. Maps 1:1 onto
+// EngineType (see QuadraSlotConfig.h) minus the Empty state.
 enum class Instrument : int {
   SoundFont = 0,
   B3Organ = 1,
@@ -35,7 +41,7 @@ struct InstrumentInfo {
 };
 
 inline constexpr std::array<InstrumentInfo, kNumInstruments> kInstruments = {{
-    {Instrument::SoundFont, "Quadra SF2", "Quadra SF2/SFZ"},
+    {Instrument::SoundFont, "Tapedeck", "Tapedeck SF2/SFZ"},
     {Instrument::B3Organ, "B3 Organ", "B3 Tonewheel Organ"},
     {Instrument::EpPiano, "Electric Piano", "Electric Piano"},
     {Instrument::FmSynth, "Poloshirt FM", "Poloshirt 6-Op FM"},
@@ -57,45 +63,108 @@ inline juce::StringArray instrumentChoiceNames() {
 enum class Kind { Float, Bool, Choice };
 
 struct ParamSpec {
-  const char *id;
-  const char *name;
+  juce::String id;
+  juce::String name;
   Kind kind;
-  float min;
-  float max;
-  float def;
+  float min = 0.0f;
+  float max = 1.0f;
+  float def = 0.0f;
+  float interval = 0.0f; // > 0 snaps float params (e.g. transpose semitones)
+  juce::StringArray choices; // only used by Kind::Choice
 };
 
+namespace detail {
+
+inline juce::StringArray slotEngineChoices() {
+  return {"Empty", "Tapedeck", "B3 Organ", "Electric Piano", "Poloshirt FM",
+          "Hairspray VA"};
+}
+
+inline juce::StringArray midiChannelChoices() {
+  juce::StringArray names;
+  names.add("Omni");
+  for (int ch = 1; ch <= 16; ++ch)
+    names.add("Ch " + juce::String(ch));
+  return names;
+}
+
+inline juce::StringArray selectedSlotChoices() {
+  juce::StringArray names;
+  for (int s = 1; s <= 4; ++s)
+    names.add("Slot " + juce::String(s));
+  return names;
+}
+
+inline juce::StringArray outputBusChoices() {
+  return {"Out A", "Out B", "Out C", "Out D"};
+}
+
+inline std::vector<ParamSpec> buildParamSpecs() {
+  std::vector<ParamSpec> specs;
+
+  specs.push_back({"masterGain", "Master Volume", Kind::Float, 0.0f, 1.0f,
+                   0.80f, 0.0f, {}});
+  specs.push_back({"selectedSlot", "Selected Slot", Kind::Choice, 0.0f, 3.0f,
+                   0.0f, 0.0f, selectedSlotChoices()});
+
+  for (int s = 1; s <= 4; ++s) {
+    const juce::String n = juce::String(s);
+    const juce::String prefix = "slot" + n + "_";
+    const juce::String label = "Slot " + n + " ";
+
+    // Init Multi: Slot 1 starts on the Sampler, Slots 2-4 start Empty.
+    const float engineDefault = (s == 1) ? 1.0f : 0.0f;
+    specs.push_back({prefix + "engine", label + "Engine", Kind::Choice, 0.0f,
+                     5.0f, engineDefault, 0.0f, slotEngineChoices()});
+    specs.push_back(
+        {prefix + "level", label + "Level", Kind::Float, 0.0f, 1.0f, 0.80f});
+    specs.push_back(
+        {prefix + "pan", label + "Pan", Kind::Float, -1.0f, 1.0f, 0.0f});
+    specs.push_back(
+        {prefix + "mute", label + "Mute", Kind::Bool, 0.0f, 1.0f, 0.0f});
+    specs.push_back(
+        {prefix + "solo", label + "Solo", Kind::Bool, 0.0f, 1.0f, 0.0f});
+    specs.push_back({prefix + "midiCh", label + "MIDI Channel", Kind::Choice,
+                     0.0f, 16.0f, 0.0f, 0.0f, midiChannelChoices()});
+    specs.push_back({prefix + "transpose", label + "Transpose", Kind::Float,
+                     -24.0f, 24.0f, 0.0f, 1.0f, {}});
+    // Phase 4: multi-out routing + aux sends.
+    specs.push_back({prefix + "outBus", label + "Output Bus", Kind::Choice,
+                     0.0f, 3.0f, 0.0f, 0.0f, outputBusChoices()});
+    for (int a = 1; a <= 3; ++a) {
+      specs.push_back({prefix + "aux" + juce::String(a),
+                       label + "Aux " + juce::String(a) + " Send", Kind::Float,
+                       0.0f, 1.0f, 0.0f});
+    }
+  }
+
+  // Phase 4: aux rack returns.
+  for (int a = 1; a <= 3; ++a) {
+    const juce::String n = juce::String(a);
+    specs.push_back({"aux" + n + "_return", "Aux " + n + " Return",
+                     Kind::Float, 0.0f, 1.0f, 0.85f});
+    specs.push_back(
+        {"aux" + n + "_bypass", "Aux " + n + " Bypass", Kind::Bool, 0.0f, 1.0f, 0.0f});
+  }
+
+  // Phase 4: master bus 3-band EQ.
+  specs.push_back(
+      {"masterEqLow", "Master EQ Low (dB)", Kind::Float, -12.0f, 12.0f, 0.0f});
+  specs.push_back(
+      {"masterEqMid", "Master EQ Mid (dB)", Kind::Float, -12.0f, 12.0f, 0.0f});
+  specs.push_back(
+      {"masterEqHigh", "Master EQ High (dB)", Kind::Float, -12.0f, 12.0f, 0.0f});
+
+  specs.push_back(
+      {"delaySync", "Delay Tempo Sync", Kind::Bool, 0.0f, 1.0f, 0.0f});
+
+  return specs;
+}
+
+} // namespace detail
+
 inline const std::vector<ParamSpec> &paramSpecs() {
-  static const std::vector<ParamSpec> specs = {
-      {"instrument", "Instrument", Kind::Choice, 0.0f,
-       static_cast<float>(kNumInstruments - 1), 0.0f},
-
-      {"masterGain", "Master Volume", Kind::Float, 0.0f, 1.0f, 0.5f},
-
-      {"part1Level", "Part 1 Level", Kind::Float, 0.0f, 1.0f, 0.5f},
-      {"part1Pan", "Part 1 Pan", Kind::Float, -1.0f, 1.0f, 0.0f},
-      {"part1Mute", "Part 1 Mute", Kind::Bool, 0.0f, 1.0f, 0.0f},
-      {"part2Level", "Part 2 Level", Kind::Float, 0.0f, 1.0f, 0.5f},
-      {"part2Pan", "Part 2 Pan", Kind::Float, -1.0f, 1.0f, 0.0f},
-      {"part2Mute", "Part 2 Mute", Kind::Bool, 0.0f, 1.0f, 0.0f},
-      {"part3Level", "Part 3 Level", Kind::Float, 0.0f, 1.0f, 0.5f},
-      {"part3Pan", "Part 3 Pan", Kind::Float, -1.0f, 1.0f, 0.0f},
-      {"part3Mute", "Part 3 Mute", Kind::Bool, 0.0f, 1.0f, 0.0f},
-      {"part4Level", "Part 4 Level", Kind::Float, 0.0f, 1.0f, 0.5f},
-      {"part4Pan", "Part 4 Pan", Kind::Float, -1.0f, 1.0f, 0.0f},
-      {"part4Mute", "Part 4 Mute", Kind::Bool, 0.0f, 1.0f, 0.0f},
-
-      {"modFxDepth", "Mod FX Depth", Kind::Float, 0.0f, 1.0f, 0.65f},
-      {"modFxRate", "Mod FX Rate", Kind::Float, 0.0f, 1.0f, 0.45f},
-      {"reverbMix", "Reverb Mix", Kind::Float, 0.0f, 1.0f, 0.0f},
-      {"delayMix", "Delay Mix", Kind::Float, 0.0f, 1.0f, 0.0f},
-      {"delayTimeMs", "Delay Time (ms)", Kind::Float, 40.0f, 800.0f, 320.0f},
-      {"delaySync", "Delay Tempo Sync", Kind::Bool, 0.0f, 1.0f, 0.0f},
-
-      {"eqLow", "EQ Low (dB)", Kind::Float, -12.0f, 12.0f, 0.0f},
-      {"eqMid", "EQ Mid (dB)", Kind::Float, -12.0f, 12.0f, 0.0f},
-      {"eqHigh", "EQ High (dB)", Kind::Float, -12.0f, 12.0f, 0.0f},
-  };
+  static const std::vector<ParamSpec> specs = detail::buildParamSpecs();
   return specs;
 }
 

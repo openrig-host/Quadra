@@ -210,6 +210,17 @@ juce_add_binary_data(FanfareI18n
         ${QUADRA_I18N_SOURCES}
 )
 
+# Quadra-specific i18n overlay: translations for every quadra:* and plugin:*
+# TR_ID key across the 23 non-English Fanfare locales. Merged over the live
+# Fanfare catalog at runtime by quadra::i18n::applyQuadraLanguageOverlay()
+# (trunk catalogs stay read-only). Regenerate with Resources/gen_i18n.py.
+juce_add_binary_data(QuadraI18nOverlay
+    HEADER_NAME "QuadraI18nOverlayBinaryData.h"
+    NAMESPACE QuadraI18nOverlayData
+    SOURCES
+        "${CMAKE_CURRENT_SOURCE_DIR}/Resources/quadra_i18n.json"
+)
+
 # ---------------------------------------------------------------------------
 # Live Fanfare compilation units. Headers come in through the include path;
 # these are the .cpp files the closure needs at link time.
@@ -282,6 +293,7 @@ function(quadra_configure_target tgt)
         juce::juce_gui_extra
         FanfareThumbs
         FanfareI18n
+        QuadraI18nOverlay
         nam_core
         sfizz::static
         shine_mp3
@@ -320,6 +332,8 @@ juce_add_plugin(FanfareQuadra
     BUNDLE_ID                     "com.fanfare.quadra"
     PLUGIN_MANUFACTURER_CODE      Fnfr
     PLUGIN_CODE                   Qdr4
+    ICON_BIG                      "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Quadra_Icon.png"
+    ICON_SMALL                    "${CMAKE_CURRENT_SOURCE_DIR}/Resources/Quadra_Icon.png"
     FORMATS                       ${QUADRA_FORMATS}
     IS_SYNTH                      TRUE
     NEEDS_MIDI_INPUT              TRUE
@@ -334,6 +348,16 @@ target_sources(FanfareQuadra PRIVATE
     Source/InstrumentI18n.cpp
     Source/QuadraOnboardingOverlay.cpp
     Source/QuadraWalkthroughOverlay.cpp
+    Source/QuadraMultiRack.cpp
+    Source/QuadraMultiPreset.cpp
+    Source/QuadraFxChainPreset.cpp
+    Source/QuadraMultiView.cpp
+    Source/QuadraMultiMixerTab.cpp
+    Source/QuadraMultiFxTab.cpp
+    Source/QuadraMultiStackTab.cpp
+    Source/QuadraSlotBar.cpp
+    Source/QuadraSlotRoutingPopover.cpp
+    Source/QuadraEmptySlotView.cpp
     Source/QuadraPluginProcessor.cpp
     Source/QuadraPluginEditor.cpp
     ${QUADRA_LIVE_SOURCES}
@@ -360,6 +384,16 @@ target_sources(Quadra_render_test PRIVATE
     Source/InstrumentI18n.cpp
     Source/QuadraOnboardingOverlay.cpp
     Source/QuadraWalkthroughOverlay.cpp
+    Source/QuadraMultiRack.cpp
+    Source/QuadraMultiPreset.cpp
+    Source/QuadraFxChainPreset.cpp
+    Source/QuadraMultiView.cpp
+    Source/QuadraMultiMixerTab.cpp
+    Source/QuadraMultiFxTab.cpp
+    Source/QuadraMultiStackTab.cpp
+    Source/QuadraSlotBar.cpp
+    Source/QuadraSlotRoutingPopover.cpp
+    Source/QuadraEmptySlotView.cpp
     Source/QuadraPluginProcessor.cpp
     Source/QuadraPluginEditor.cpp
     ${QUADRA_LIVE_SOURCES}

@@ -14,6 +14,16 @@ namespace quadra::i18n {
 // never from processBlock).
 void ensureInitialised();
 
+// Merges the embedded Quadra i18n overlay (Resources/quadra_i18n.json, all
+// quadra:* and plugin:* TR_ID keys for the 23 non-English locales) over the
+// live Fanfare catalog for the active language, then reloads the merged
+// catalog into Fanfare::I18n. The trunk catalogs on disk are never modified.
+//
+// Called automatically by ensureInitialised() and by an internal change
+// listener on every language switch; tests and other synchronous callers may
+// invoke it directly right after Fanfare::I18n::setLanguage().
+void applyQuadraLanguageOverlay();
+
 // Compact, reusable 30 px footer bar shared by all Quadra instruments
 // (Quadra, Quadra-B3, Quadra-DX, Quadra-EP, Quadra-V).
 // Left: link to Fanfare Live. Right: live language selector backed by

@@ -8,22 +8,25 @@
 #include <memory>
 #include <vector>
 
+#include "QuadraMultiRack.h"
 #include "QuadraParamSpecs.h"
+#include "QuadraSlotConfig.h"
 #include "RackSlot.h"
 
-// Fanfare Quadra
+// Fanfare Quadra — 4-slot multi-instrument workstation.
 //
-// A multi-instrument host wrapper around the live Fanfare instrument suite.
-// The plugin owns one real RackSlot (the same class the app uses) and drives
-// its chain slot 0 engines:
-//   - Quadra SF2/SFZ (4-part SoundFontProcessor + shared FX/EQ)
-//   - B3 Tonewheel Organ + Leslie 122 (B3OrganProcessor)
-//   - Electric Piano (EpPianoProcessor: Rhodes / Wurlitzer)
-//   - Poloshirt FM (FmSynthProcessor: 6-op FM)
-//   - Hairspray VA (FanfareSynthProcessor: virtual analog)
+// The plugin owns a heap-allocated QuadraMultiRack holding 4 universal
+// instrument slots. Each slot independently runs any of the 5 live Fanfare
+// engines (Sampler SF2/SFZ, B3 Organ, Electric Piano, Poloshirt FM,
+// Hairspray VA) or stays Empty, with lock-free per-slot MIDI routing
+// (channel filter, key split, transpose, sustain gate), solo/mute,
+// constant-power pan and stuck-note prevention.
 //
 // All DSP and UI code comes from the live Fanfare headers via
 // FANFARE_SOURCE_DIR; nothing is copied or forked.
+//
+// DAW state is a versioned JSON payload (schemaVersion 2) inside the XML
+// state wrapper; v1 single-instrument projects migrate into Slot 1.
 class QuadraPluginProcessor : public juce::AudioProcessor,
                               public juce::ChangeBroadcaster {
 public:
@@ -35,6 +38,8 @@ public:
   void releaseResources() override;
   void reset() override;
   void processBlock(juce::AudioBuffer<float> &, juce::MidiBuffer &) override;
+  bool isBusesLayoutSupported(
+      const BusesLayout &layouts) const override;
 
   juce::AudioProcessorEditor *createEditor() override;
   bool hasEditor() const override { return true; }
@@ -54,20 +59,79 @@ public:
   void getStateInformation(juce::MemoryBlock &destData) override;
   void setStateInformation(const void *data, int sizeInBytes) override;
 
-  // --- Used by the editor & tests -------------------------------------------
-  RackSlot &getSlot() noexcept { return *slot; }
-  Fanfare::SoundFontProcessor &getEngine() noexcept {
-    return slot->getSoundFont(0);
+  // --- Multi preset support (QuadraMultiPreset) -----------------------------
+  // Captures the current 4-slot performance as a schema-v2 multi payload
+  // (the same JSON stored in DAW state and .quadra.json preset files).
+  juce::var captureMultiState();
+  // Applies a schema-v2 multi payload (factory multi or preset file).
+  bool applyMultiPresetState(const juce::var &multi);
+
+  // --- Multi-slot access (editor, presets, tests) ---------------------------
+  QuadraMultiRack &getRack() noexcept { return *rack; }
+  RackSlot &getSlot(int index) noexcept { return rack->getSlot(index); }
+  quadra::SlotRouting &getSlotRouting(int index) noexcept {
+    return rack->getRouting(index);
   }
-  B3OrganProcessor &getB3Organ() noexcept { return slot->getB3Organ(0); }
-  EpPianoProcessor &getEpPiano() noexcept { return slot->getEpPiano(0); }
-  FmSynthProcessor &getFmSynth() noexcept { return slot->getFmSynth(0); }
-  FanfareSynthProcessor &getVaSynth() noexcept { return slot->getSynth(0); }
+  quadra::EngineType getSlotEngine(int index) const noexcept {
+    return rack->getEngine(index);
+  }
+  float getSlotPeak(int index) const noexcept { return rack->getSlotPeak(index); }
+  int getHeldNoteCount(int index) const noexcept {
+    return rack->getHeldNoteCount(index);
+  }
+
+  int getSelectedSlot() const noexcept {
+    return selectedSlot.load(std::memory_order_acquire);
+  }
+  void setSelectedSlot(int index);
+  void setSlotEngine(int index, quadra::EngineType engine);
+
+  // UI routing setters. Param-backed fields go through APVTS so the host
+  // sees them; key range and sustain live only in the routing atomics.
+  bool setSlotParamValue(int slot, const juce::String &field, float value);
+  void setSlotKeyRange(int slot, int low, int high);
+  void setSlotSustainEnabled(int slot, bool enabled);
+  void setSlotModWheelEnabled(int slot, bool enabled);
+  void setSlotCcEnabled(int slot, bool enabled);
+
+  // Master output meter (post limiter) and last raw input note-on, polled
+  // by the slot bar / routing popover timers on the message thread.
+  float getMasterPeakL() const noexcept { return rack->getMasterPeakL(); }
+  float getMasterPeakR() const noexcept { return rack->getMasterPeakR(); }
+  float getMasterGainReductionDb() const noexcept {
+    return rack->getMasterGainReductionDb();
+  }
+  int getAndClearLastInputNote() noexcept {
+    return lastInputNote.exchange(-1, std::memory_order_acq_rel);
+  }
+
+  juce::String getMultiName() const { return multiName; }
+  void setMultiName(const juce::String &name);
+
+  // Sets a host parameter by ID from a real (denormalised) value, notifying
+  // the host. Used by the slot bar, routing popover and multi presets.
+  bool setParamValue(const juce::String &id, float realValue);
+
   juce::AudioProcessorValueTreeState &getApvts() noexcept { return apvts; }
 
+  // Resets every slot to the spec "Init Multi" defaults (Slot 1 Sampler,
+  // Slots 2-4 Empty, Omni, full key range). Used by v1 migration and the
+  // Init multi preset action.
+  void applyInitMultiDefaults(bool resetMaster = true);
+
+  // --- Legacy single-instrument API (drives Slot 1) -------------------------
+  // Kept for the original tab-bar editor, walkthrough and brand mark while
+  // the UI migrates to the slot bar; maps 1:1 onto Slot 1's engine.
+  RackSlot &getSlot() noexcept { return rack->getSlot(0); }
+  Fanfare::SoundFontProcessor &getEngine() noexcept {
+    return rack->getSoundFontEngine(0);
+  }
+  B3OrganProcessor &getB3Organ() noexcept { return rack->getB3Engine(0); }
+  EpPianoProcessor &getEpPiano() noexcept { return rack->getEpEngine(0); }
+  FmSynthProcessor &getFmSynth() noexcept { return rack->getFmEngine(0); }
+  FanfareSynthProcessor &getVaSynth() noexcept { return rack->getVaEngine(0); }
   quadra::Instrument getActiveInstrument() const noexcept {
-    return quadra::clampInstrument(
-        activeInstrument.load(std::memory_order_acquire));
+    return quadra::engineTypeToInstrument(rack->getEngine(0));
   }
   void setActiveInstrument(quadra::Instrument instrument);
 
@@ -85,28 +149,26 @@ private:
   void pullEngineChangesToParameters();
   void invalidateParameterCache();
   void captureParameterCache();
-  void pushEngineStateToParameters();
   void updateTempoSync();
-  void resetInstrument(quadra::Instrument instrument);
-  bool isInstrumentEnabled(quadra::Instrument instrument) const noexcept;
-  void processInstrumentChunk(quadra::Instrument instrument,
-                              juce::AudioBuffer<float> &view,
-                              juce::MidiBuffer &midi);
+  float computeSyncedDelaySec() const;
+  void restoreV2State(const juce::var &multi);
+  void migrateV1State(const juce::ValueTree &tree);
 
   // Heap-allocated so QuadraPluginProcessor stays small (~few hundred bytes)
-  // even though RackSlot embeds the full live engine suite (~1.09 MB).
-  std::unique_ptr<RackSlot> slot;
+  // even though the rack embeds 4 full live engine suites (~4.4 MB) plus
+  // the Phase 4 aux FX racks and master bus (~11 MB).
+  std::unique_ptr<QuadraMultiRack> rack;
 
   juce::AudioProcessorValueTreeState apvts;
   std::vector<std::unique_ptr<Binding>> bindings;
 
-  std::atomic<int> activeInstrument{
-      static_cast<int>(quadra::Instrument::SoundFont)};
-  quadra::Instrument lastRenderedInstrument = quadra::Instrument::SoundFont;
+  std::atomic<float> masterGain{0.80f};
+  std::atomic<int> selectedSlot{0};
+  std::atomic<int> lastInputNote{-1};
+  juce::String multiName = "Init: Tapedeck"; // message-thread only
 
   double currentSampleRate = 44100.0;
   int preparedMaxBlock = 8192;
-  juce::MidiBuffer chunkMidi; // audio-thread scratch for block chunking
 
   JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(QuadraPluginProcessor)
 };

@@ -1,6 +1,7 @@
 #include "QuadraPluginEditor.h"
 
 #include "I18n.h"
+#include "QuadraEmptySlotView.h"
 #include "StandaloneAudioBridge.h"
 
 // Live boutique Fanfare instrument UIs compiled straight from trunk (read-only).
@@ -11,56 +12,32 @@
 #include "Synth/SoundFont/ui/SoundFontComponent.h"
 
 namespace {
-constexpr int kTopBarHeightPx = 38;
 constexpr int kFooterHeightPx = 30;
-constexpr int kTabGapPx = 6;
-constexpr int kTabRadioGroupId = 4101;
-
 constexpr juce::uint32 kEditorBackdropColour = 0xff14171c;
-constexpr juce::uint32 kTopBarBgColour = 0xff111419;
-constexpr juce::uint32 kTopBarBorderColour = 0xff252b36;
-constexpr juce::uint32 kTabOffBgColour = 0xff1a1f28;
-constexpr juce::uint32 kTabOnBgColour = 0xff283140;
-constexpr juce::uint32 kTabOffTextColour = 0xff9aa6b8;
-constexpr juce::uint32 kTabOnTextColour = 0xfff2e8d5;
-constexpr juce::uint32 kTabAccentColour = 0xffd99b38;
 } // namespace
 
 QuadraPluginEditor::QuadraPluginEditor(QuadraPluginProcessor &p)
-    : juce::AudioProcessorEditor(p), proc(p), footerBar("Quadra") {
+    : juce::AudioProcessorEditor(p),
+      proc(p),
+      slotBar(p),
+      footerBar("Quadra") {
   // Seed bundled i18n catalogs and initialise Fanfare::I18n on the message
   // thread before constructing any live boutique component.
   quadra::i18n::ensureInitialised();
+  setLookAndFeel(&boutiqueLaf);
 
-  for (int i = 0; i < quadra::kNumInstruments; ++i) {
-    const auto &info = quadra::kInstruments[static_cast<size_t>(i)];
-    auto &btn = instrumentTabs[static_cast<size_t>(i)];
-    btn.setButtonText(info.shortName);
-    btn.setTooltip(info.displayName);
-    btn.setClickingTogglesState(true);
-    btn.setRadioGroupId(kTabRadioGroupId);
-    btn.setColour(juce::TextButton::buttonColourId,
-                  juce::Colour(kTabOffBgColour));
-    btn.setColour(juce::TextButton::buttonOnColourId,
-                  juce::Colour(kTabOnBgColour));
-    btn.setColour(juce::TextButton::textColourOffId,
-                  juce::Colour(kTabOffTextColour));
-    btn.setColour(juce::TextButton::textColourOnId,
-                  juce::Colour(kTabOnTextColour));
-    btn.onClick = [this, inst = info.id] {
-      if (proc.getActiveInstrument() != inst) {
-        proc.setActiveInstrument(inst);
-        rebuildActiveView();
-        updateTabSelection();
-        resized();
-        repaint();
-      }
-    };
-    addAndMakeVisible(btn);
-  }
-
-  rebuildActiveView();
-  updateTabSelection();
+  addAndMakeVisible(slotBar);
+  slotBar.onViewSelected = [this](int view) {
+    if (view == quadra::ui::QuadraSlotBar::kMultiViewIndex) {
+      setMultiWorkspaceActive(true);
+    } else {
+      multiWorkspaceActive = false;
+      proc.setSelectedSlot(view);
+      slotBar.setActiveView(view);
+      syncMountedView();
+    }
+  };
+  rebuildMountedView();
 
   footerBar.setOnOpenSetup([this] { showOnboarding(); });
   footerBar.setOnStartTour([this] { showWalkthrough(); });
@@ -82,46 +59,19 @@ QuadraPluginEditor::QuadraPluginEditor(QuadraPluginProcessor &p)
 }
 
 QuadraPluginEditor::~QuadraPluginEditor() {
+  setLookAndFeel(nullptr);
   proc.removeChangeListener(this);
   Fanfare::I18n::getInstance().removeChangeListener(this);
 }
 
 void QuadraPluginEditor::paint(juce::Graphics &g) {
   g.fillAll(juce::Colour(kEditorBackdropColour));
-
-  auto topBar = getLocalBounds().removeFromTop(kTopBarHeightPx);
-  g.setColour(juce::Colour(kTopBarBgColour));
-  g.fillRect(topBar);
-  g.setColour(juce::Colour(kTopBarBorderColour));
-  g.drawHorizontalLine(topBar.getBottom() - 1, 0.0f,
-                       static_cast<float>(getWidth()));
-
-  const auto activeIdx = static_cast<size_t>(mountedInstrument);
-  if (activeIdx < instrumentTabs.size()) {
-    const auto bounds = instrumentTabs[activeIdx].getBounds();
-    if (!bounds.isEmpty()) {
-      g.setColour(juce::Colour(kTabAccentColour));
-      g.fillRect(bounds.getX() + 4, topBar.getBottom() - 3,
-                 juce::jmax(0, bounds.getWidth() - 8), 2);
-    }
-  }
 }
 
 void QuadraPluginEditor::resized() {
   auto area = getLocalBounds();
-  auto topBar = area.removeFromTop(kTopBarHeightPx).reduced(10, 5);
-  const int totalGap = kTabGapPx * (quadra::kNumInstruments - 1);
-  const int tabWidth =
-      juce::jmax(100, (topBar.getWidth() - totalGap) / quadra::kNumInstruments);
-  for (int i = 0; i < quadra::kNumInstruments; ++i) {
-    auto &btn = instrumentTabs[static_cast<size_t>(i)];
-    const int w = (i == quadra::kNumInstruments - 1) ? topBar.getWidth()
-                                                     : tabWidth;
-    btn.setBounds(topBar.removeFromLeft(w));
-    if (i < quadra::kNumInstruments - 1)
-      topBar.removeFromLeft(kTabGapPx);
-  }
-
+  slotBar.setBounds(
+      area.removeFromTop(quadra::ui::QuadraSlotBar::kBarHeight));
   auto footer = area.removeFromBottom(kFooterHeightPx);
   if (activeView != nullptr)
     activeView->setBounds(area);
@@ -135,18 +85,16 @@ void QuadraPluginEditor::resized() {
 
 juce::Rectangle<int> QuadraPluginEditor::regionBounds(
     QuadraWalkthroughOverlay::TargetRegion region) const {
-  auto area = getLocalBounds();
-  auto topBar = area.removeFromTop(kTopBarHeightPx);
-  auto footer = area.removeFromBottom(kFooterHeightPx);
   switch (region) {
   case QuadraWalkthroughOverlay::TargetRegion::TopBar:
-    return topBar;
+    return slotBar.getBounds();
   case QuadraWalkthroughOverlay::TargetRegion::FooterBar:
-    return footer;
+    return footerBar.getBounds();
   case QuadraWalkthroughOverlay::TargetRegion::ActiveFaceplate:
-    return area;
+    return activeView != nullptr ? activeView->getBounds()
+                                 : getLocalBounds();
   }
-  return area;
+  return getLocalBounds();
 }
 
 void QuadraPluginEditor::showOnboarding() {
@@ -179,10 +127,11 @@ void QuadraPluginEditor::showWalkthrough() {
   if (walkthroughOverlay == nullptr) {
     QuadraWalkthroughOverlay::Callbacks cbs;
     cbs.onSelectInstrument = [this](quadra::Instrument inst) {
-      if (proc.getActiveInstrument() != inst) {
-        proc.setActiveInstrument(inst);
-        syncActiveInstrument();
-      }
+      // The walkthrough drives the currently selected slot's engine so the
+      // mounted faceplate follows along.
+      proc.setSlotEngine(proc.getSelectedSlot(),
+                         quadra::instrumentToEngineType(inst));
+      syncMountedView();
     };
     cbs.getRegionBounds = [this](QuadraWalkthroughOverlay::TargetRegion r) {
       return regionBounds(r);
@@ -204,70 +153,117 @@ void QuadraPluginEditor::dismissWalkthrough() {
   }
 }
 
-void QuadraPluginEditor::syncActiveInstrument() {
-  if (proc.getActiveInstrument() != mountedInstrument) {
-    rebuildActiveView();
-    updateTabSelection();
-    resized();
-    repaint();
+void QuadraPluginEditor::setMultiWorkspaceActive(bool shouldBeActive) {
+  if (multiWorkspaceActive == shouldBeActive) {
+    slotBar.setActiveView(shouldBeActive
+                              ? quadra::ui::QuadraSlotBar::kMultiViewIndex
+                              : proc.getSelectedSlot());
+    return;
   }
+  multiWorkspaceActive = shouldBeActive;
+  slotBar.setActiveView(shouldBeActive
+                            ? quadra::ui::QuadraSlotBar::kMultiViewIndex
+                            : proc.getSelectedSlot());
+  syncMountedView();
+}
+
+void QuadraPluginEditor::syncMountedView() {
+  if (multiWorkspaceActive) {
+    if (getMultiView() == nullptr)
+      rebuildMountedView();
+    else
+      slotBar.refreshFromProcessor();
+    return;
+  }
+
+  // Leaving the MULTI workspace always remounts the slot faceplate, even
+  // when the slot state matches the stale pre-MULTI mounted values.
+  if (getMultiView() != nullptr) {
+    rebuildMountedView();
+    return;
+  }
+
+  const int sel = proc.getSelectedSlot();
+  const auto engine = proc.getSlotEngine(sel);
+  if (sel != mountedSlot || engine != mountedEngine)
+    rebuildMountedView();
+  else
+    slotBar.refreshFromProcessor();
 }
 
 void QuadraPluginEditor::changeListenerCallback(
     juce::ChangeBroadcaster *source) {
   if (source == &Fanfare::I18n::getInstance()) {
-    rebuildActiveView();
-    resized();
-    repaint();
+    refreshForLanguageChange();
   } else if (source == &proc) {
-    syncActiveInstrument();
+    syncMountedView();
   }
 }
 
-void QuadraPluginEditor::updateTabSelection() {
-  const auto active = proc.getActiveInstrument();
-  for (int i = 0; i < quadra::kNumInstruments; ++i) {
-    const bool isSelected = (static_cast<quadra::Instrument>(i) == active);
-    instrumentTabs[static_cast<size_t>(i)].setToggleState(
-        isSelected, juce::dontSendNotification);
-  }
+void QuadraPluginEditor::refreshForLanguageChange() {
+  slotBar.refreshLabels();
+  rebuildMountedView();
+  resized();
+  repaint();
 }
 
-void QuadraPluginEditor::rebuildActiveView() {
-  if (activeView != nullptr)
+void QuadraPluginEditor::rebuildMountedView() {
+  if (activeView != nullptr) {
     removeChildComponent(activeView.get());
+    activeView.reset();
+  }
 
-  mountedInstrument = proc.getActiveInstrument();
+  if (multiWorkspaceActive) {
+    activeView = std::make_unique<quadra::ui::QuadraMultiView>(
+        proc, [this](int slot) {
+          // MIXER "Edit" button: jump straight to that slot's faceplate.
+          setMultiWorkspaceActive(false);
+          proc.setSelectedSlot(slot);
+          syncMountedView();
+        });
+    addAndMakeVisible(*activeView);
+    slotBar.refreshFromProcessor();
+    resized();
+    return;
+  }
 
-  // Chain slot 0. Each component's close callback is a no-op inside a plugin
-  // host; the DAW owns the window lifetime.
-  switch (mountedInstrument) {
-  case quadra::Instrument::SoundFont:
+  mountedSlot = proc.getSelectedSlot();
+  mountedEngine = proc.getSlotEngine(mountedSlot);
+
+  if (mountedEngine == quadra::EngineType::Empty) {
     activeView =
-        std::make_unique<SoundFontComponent>(proc.getSlot(), [] {}, 0);
-    break;
-  case quadra::Instrument::B3Organ:
-    activeView =
-        std::make_unique<B3OrganComponent>(proc.getSlot(), [] {}, 0);
-    break;
-  case quadra::Instrument::EpPiano:
-    activeView =
-        std::make_unique<EpPianoComponent>(proc.getSlot(), [] {}, 0);
-    break;
-  case quadra::Instrument::FmSynth:
-    activeView =
-        std::make_unique<FmSynthComponent>(proc.getSlot(), [] {}, 0);
-    break;
-  case quadra::Instrument::VaSynth:
-    activeView =
-        std::make_unique<FanfareSynthComponent>(proc.getSlot(), [] {}, 0);
-    break;
-  case quadra::Instrument::Count:
-    break;
+        std::make_unique<quadra::ui::QuadraEmptySlotView>(proc, mountedSlot);
+  } else {
+    // Chain slot 0 of the selected slot's RackSlot. Each component's close
+    // callback is a no-op inside a plugin host; the DAW owns window lifetime.
+    auto &slot = proc.getSlot(mountedSlot);
+    switch (mountedEngine) {
+    case quadra::EngineType::SoundFont:
+      activeView = std::make_unique<SoundFontComponent>(slot, [] {}, 0);
+      break;
+    case quadra::EngineType::B3Organ:
+      activeView = std::make_unique<B3OrganComponent>(slot, [] {}, 0);
+      break;
+    case quadra::EngineType::EpPiano:
+      activeView = std::make_unique<EpPianoComponent>(slot, [] {}, 0);
+      break;
+    case quadra::EngineType::FmSynth:
+      activeView = std::make_unique<FmSynthComponent>(slot, [] {}, 0);
+      break;
+    case quadra::EngineType::VaSynth:
+      activeView = std::make_unique<FanfareSynthComponent>(slot, [] {}, 0);
+      break;
+    case quadra::EngineType::Empty:
+    case quadra::EngineType::Count:
+      break;
+    }
   }
 
   if (activeView != nullptr)
     addAndMakeVisible(*activeView);
+
+  slotBar.refreshFromProcessor();
+  resized();
 
   if (onboardingOverlay != nullptr)
     onboardingOverlay->toFront(false);
