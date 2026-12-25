@@ -11,9 +11,14 @@ on:
     paths-ignore:
       - '**.md'
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Optional GitHub Release tag (e.g. v1.0.0) to sign/notarize and upload artifacts to"
+        required: false
+        default: ""
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-windows:
@@ -79,13 +84,32 @@ jobs:
           New-Item -ItemType Directory -Force -Path dist-win | Out-Null
           Copy-Item -Recurse -Force build-win/FanfareQuadra_artefacts/Release/VST3/Quadra.vst3 dist-win/
           Copy-Item -Force build-win/FanfareQuadra_artefacts/Release/Standalone/Quadra.exe dist-win/
+          $tag = if ("${{ github.ref_type }}" -eq "tag") { "${{ github.ref_name }}" } elseif ("${{ github.event.inputs.release_tag }}") { "${{ github.event.inputs.release_tag }}" } else { "dev" }
+          $zipName = "Quadra-$tag-Windows-x64.zip"
+          Compress-Archive -Path dist-win\* -DestinationPath $zipName -Force
+          Write-Output "win_zip=$zipName" >> $env:GITHUB_OUTPUT
+          Write-Output "tag=$tag" >> $env:GITHUB_OUTPUT
+        id: win_meta
 
       - name: Upload Windows x64 Artifact
         uses: actions/upload-artifact@v4
         with:
           name: Quadra-Windows-x64
-          path: dist-win
+          path: ${{ steps.win_meta.outputs.win_zip }}
           if-no-files-found: error
+
+      - name: Attach Windows zip to GitHub Release
+        if: steps.win_meta.outputs.tag != 'dev'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $tag = "${{ steps.win_meta.outputs.tag }}"
+          $zip = "${{ steps.win_meta.outputs.win_zip }}"
+          gh release view $tag --repo "${{ github.repository }}" *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $zip --repo "${{ github.repository }}" --clobber
+          }
 
   build-macos:
     name: "macOS (${{ matrix.arch }} AU + VST3 + Standalone)"
@@ -166,3 +190,143 @@ jobs:
           name: Quadra-macOS-${{ matrix.arch }}
           path: Quadra-macOS-${{ matrix.arch }}.tar.gz
           if-no-files-found: error
+
+  package-macos-universal:
+    name: "macOS (Merge Universal AU+VST3, Sign & Notarize)"
+    needs: build-macos
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - name: Download arm64 bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: Quadra-macOS-arm64
+          path: pkg/downloads
+
+      - name: Download x86_64 bundles
+        uses: actions/download-artifact@v4
+        with:
+          name: Quadra-macOS-x86_64
+          path: pkg/downloads
+
+      - name: Merge Universal AU & VST3 with lipo
+        run: |
+          mkdir -p pkg/arm64 pkg/x86_64 pkg/universal
+          tar -xzf pkg/downloads/Quadra-macOS-arm64.tar.gz -C pkg/arm64
+          tar -xzf pkg/downloads/Quadra-macOS-x86_64.tar.gz -C pkg/x86_64
+
+          for bundle in Quadra.component Quadra.vst3; do
+            ditto "pkg/arm64/${bundle}" "pkg/universal/${bundle}"
+            lipo -create \
+              -output "pkg/universal/${bundle}/Contents/MacOS/Quadra" \
+              "pkg/arm64/${bundle}/Contents/MacOS/Quadra" \
+              "pkg/x86_64/${bundle}/Contents/MacOS/Quadra"
+            lipo -info "pkg/universal/${bundle}/Contents/MacOS/Quadra"
+            lipo -archs "pkg/universal/${bundle}/Contents/MacOS/Quadra" | grep -qw arm64
+            lipo -archs "pkg/universal/${bundle}/Contents/MacOS/Quadra" | grep -qw x86_64
+          done
+
+      - name: Resolve version label & signing eligibility
+        id: meta
+        env:
+          APPLE_CERT_P12: ${{ secrets.APPLE_CERT_P12 }}
+          APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          TAG=""
+          if [[ "${GITHUB_REF_TYPE:-}" == "tag" ]]; then
+            TAG="${GITHUB_REF_NAME}"
+          elif [[ -n "${{ github.event.inputs.release_tag }}" ]]; then
+            TAG="${{ github.event.inputs.release_tag }}"
+          fi
+          LABEL="${TAG:-dev}"
+          OUT_ZIP="Quadra-${LABEL}-macOS-Universal-AU-VST3.zip"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "out_zip=${OUT_ZIP}" >> "$GITHUB_OUTPUT"
+
+          if [[ "${GITHUB_EVENT_NAME}" != "pull_request" && -n "$APPLE_CERT_P12" && -n "$APPLE_CERT_PASSWORD" && -n "$APPLE_ID" && -n "$APPLE_TEAM_ID" && -n "$APPLE_APP_PASSWORD" && ( -n "$TAG" || "${GITHUB_EVENT_NAME}" == "workflow_dispatch" ) ]]; then
+            echo "should_sign=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_sign=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Import Apple Developer ID certificate
+        if: steps.meta.outputs.should_sign == 'true'
+        env:
+          APPLE_CERT_P12: ${{ secrets.APPLE_CERT_P12 }}
+          APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+        run: |
+          KEYCHAIN_PATH="$RUNNER_TEMP/quadra-signing.keychain-db"
+          KEYCHAIN_PASS="$(uuidgen)"
+          CERT_PATH="$RUNNER_TEMP/quadra-cert.p12"
+
+          echo -n "$APPLE_CERT_P12" | base64 --decode > "$CERT_PATH"
+          security create-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security import "$CERT_PATH" -P "$APPLE_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN_PATH"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASS" "$KEYCHAIN_PATH"
+          security list-keychains -d user -s "$KEYCHAIN_PATH" login.keychain-db
+          security default-keychain -s "$KEYCHAIN_PATH"
+          rm -f "$CERT_PATH"
+          echo "KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+
+      - name: Sign, notarize & staple AU + VST3
+        if: steps.meta.outputs.should_sign == 'true'
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          SIGN_ID="$(security find-identity -v -p codesigning "$KEYCHAIN_PATH" | awk -F'"' '/Developer ID Application/ { print $2; exit }')"
+          if [[ -z "$SIGN_ID" ]]; then
+            echo "ERROR: Developer ID Application identity not found in keychain"
+            exit 1
+          fi
+          for bundle in Quadra.component Quadra.vst3; do
+            codesign --force --deep --options runtime --timestamp --sign "$SIGN_ID" "pkg/universal/${bundle}"
+            codesign --verify --deep --strict --verbose=2 "pkg/universal/${bundle}"
+          done
+          ditto -c -k --sequesterRsrc pkg/universal notarize-submit.zip
+          xcrun notarytool submit notarize-submit.zip \
+            --apple-id "$APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_APP_PASSWORD" \
+            --wait
+          rm -f notarize-submit.zip
+          for bundle in Quadra.component Quadra.vst3; do
+            xcrun stapler staple "pkg/universal/${bundle}"
+          done
+          ditto -c -k --sequesterRsrc pkg/universal "${{ steps.meta.outputs.out_zip }}"
+
+      - name: Clean up temporary signing keychain
+        if: always() && env.KEYCHAIN_PATH != ''
+        run: |
+          security delete-keychain "$KEYCHAIN_PATH" || true
+
+      - name: Package unsigned Universal AU+VST3 zip (PR / non-release)
+        if: steps.meta.outputs.should_sign != 'true'
+        run: |
+          ditto -c -k --sequesterRsrc pkg/universal "${{ steps.meta.outputs.out_zip }}"
+
+      - name: Upload macOS Universal Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Quadra-macOS-Universal-AU-VST3
+          path: ${{ steps.meta.outputs.out_zip }}
+          if-no-files-found: error
+
+      - name: Attach signed macOS zip to GitHub Release
+        if: steps.meta.outputs.should_sign == 'true' && steps.meta.outputs.tag != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          ZIP="${{ steps.meta.outputs.out_zip }}"
+          if gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --repo "${{ github.repository }}" --clobber
+          else
+            echo "Release $TAG does not exist yet; signed zip is saved in the workflow artifact."
+          fi
