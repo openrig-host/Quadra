@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Quadra Manual - Installation, Onboarding, Automation and the Five Instruments</title>
-<meta name="description" content="The official Quadra manual: installation (VST3 / AU / Standalone), first-run onboarding and the guided tour, the instrument switcher and all 23 DAW automation parameters, the shared Sound Library, and a chapter for each of the five instruments." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Quadra Manual - 4-Slot Multi Workstation, Aux FX Racks, Master EQ and the Five Engines</title>
+<meta name="description" content="The official Quadra manual: installation (VST3 / AU / Standalone), 4-slot Multi workstation (MIXER, FX, STACK), 3 modular Aux FX racks, 10-band Master Graphic EQ with FFT RTA, Out A-D multi-out, the shared Sound Library, and a chapter for each of the five engines." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual.html">
@@ -61,9 +61,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Installation</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding &amp; Guided Tour</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Instrument Switcher &amp; DAW Automation</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4-Slot Multi Workstation, Aux FX &amp; Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Shared Sound Library &amp; Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4-Part SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 Tonewheel Organ</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM Synth</a></li>
@@ -108,8 +108,8 @@
   <h3 data-i18n="ch2.tour.t">7-stop guided tour</h3>
   <p data-i18n="ch2.tour.b">At the end of onboarding (or anytime via the footer Tour button) an interactive spotlight tour introduces the plugin. Use the arrow keys or the Back / Next buttons; Esc closes it.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Stop 1: the 5-in-1 instrument switcher bar</li>
-    <li data-i18n="ch2.tour.s2">Stop 2: the Quadra SF2/SFZ workstation faceplate</li>
+    <li data-i18n="ch2.tour.s1">Stop 1: the [1][2][3][4] | [MULTI] top bar &amp; preset cluster</li>
+    <li data-i18n="ch2.tour.s2">Stop 2: the Tapedeck 4-part SF2/SFZ faceplate</li>
     <li data-i18n="ch2.tour.s3">Stop 3: the B3 tonewheel organ and Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Stop 4: the Rhodes &amp; Wurlitzer electric piano</li>
     <li data-i18n="ch2.tour.s5">Stop 5: the Poloshirt 6-op FM synth</li>
@@ -119,10 +119,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Instrument Switcher &amp; DAW Automation</span></h2>
-  <p data-i18n="ch3.intro">The top bar of the editor switches between the five instruments. The same switch is exposed to your DAW as the Instrument parameter, so you can automate engine changes from a track.</p>
-  <p data-i18n="ch3.switch">Switching instruments cleanly silences the previous engine - notes never hang. Each instrument keeps its own state, and the whole plugin state is saved with your project.</p>
-  <p data-i18n="ch3.params">Quadra exposes 23 host-automatable parameters. Parameter names below are the literal names your DAW shows.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4-Slot Multi Workstation, Aux FX &amp; Master EQ</span></h2>
+  <p data-i18n="ch3.intro">The slim top bar switches between Slots 1-4 and the MULTI workspace (MIXER, FX, STACK), plus Multi preset navigation (&lt; [Preset] &gt; Save Init) and a calibrated stereo Master meter.</p>
+  <p data-i18n="ch3.switch">All four slots run simultaneously with lock-free MIDI routing, per-slot Sust/Mod/CC filters, stuck-note protection on mute/split changes, 3 modular 4-slot Aux FX racks and a live 10-band Master Graphic EQ + RTA on Out A.</p>
+  <p data-i18n="ch3.params">Quadra exposes per-slot Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), Aux 1-3 sends, Aux Return/Bypass and Master controls directly to your DAW.</p>
   <table class="params">
     <thead>
       <tr>
@@ -175,44 +175,44 @@
     <figcaption data-i18n="ch4.lib.cap">The shared Sound Library browser.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Because storage is shared, installing Quadra next to Fanfare Live never triggers a second ~2 GB download: packs, onboarding state and the soundLibraryRoot folder choice are all remembered across both apps.</p>
-  <p data-i18n="ch4.p2">The library browser inside the Quadra SF2/SFZ engine reads the same catalog and installed packs as the stage host, including user patches and the optional vintage Roland S-Series disk browser.</p>
+  <p data-i18n="ch4.p2">The library browser inside Tapedeck reads the same catalog and installed packs as the stage host, including user patches and the optional vintage Roland S-Series disk browser.</p>
   <p data-i18n="ch4.p3">Interface language, theme and UI settings are shared too (ui_settings.json), and the 23 interface language catalogs are seeded into the shared i18n folder on first editor open.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">New to the ecosystem? Fanfare Live is the free stage host these instruments came from.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</span></h2>
-  <p data-i18n="ch5.intro">The Quadra SF2/SFZ engine is a 4-part multi-timbral SoundFont workstation inspired by classic gigging racks: build 4-layer stacks, keyboard splits and velocity-switched combinations without any third-party plugin.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4-Part SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck is a 4-part multi-timbral SF2/SFZ engine inspired by classic gigging racks: build 4-layer stacks, keyboard splits and velocity-switched combinations without any third-party plugin.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ workstation performance view" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: four part bays with scopes, meters and preset bars.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tapedeck 4-part SF2/SFZ performance view" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: four tape decks with scopes, meters and preset bars.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Performance view: a 4-bay hardware rack (Parts A-D) with live scopes, VU meters, preset bars, per-part volume, tune and power.</li>
-    <li data-i18n="ch5.b2">Edit view: all four parts in a 2x2 grid with draggable ADSR envelope graphs, filter cutoff/resonance and click-to-type tuning.</li>
-    <li data-i18n="ch5.b3">Non-modal key-range learn: click L: or H: on a part and play a key to set split points; per-part velocity curve (LIN / SOFT / HARD / FIX) and sensitivity.</li>
+    <li data-i18n="ch5.b1">Performance view: a 4-deck hardware rack (Decks A-D) with live scopes, VU meters, preset bars, per-deck volume, tune and power.</li>
+    <li data-i18n="ch5.b2">Edit view: all four decks in a 2x2 grid with draggable ADSR envelope graphs, filter cutoff/resonance and click-to-type tuning.</li>
+    <li data-i18n="ch5.b3">Non-modal key-range learn: click L: or H: on a deck and play a key to set split points; per-deck velocity curve (LIN / SOFT / HARD / FIX) and sensitivity.</li>
     <li data-i18n="ch5.b4">Shared studio FX: mod FX (off / suitcase tremolo / dual-rotor Leslie 122), Juno chorus, stereo delay, LushReverb and a sweepable 3-band EQ with draggable curve nodes.</li>
     <li data-i18n="ch5.b5">Built-in Sound Library browser with the free commercial-safe starter packs, grouped preset picker and user patch drawer.</li>
     <li data-i18n="ch5.b6">Drag and drop your own .sf2 / .sfz files straight onto the faceplate.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Quadra SF2/SFZ edit view with four parts in a grid" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit view (2x2 quad grid).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Tapedeck edit view with four tape decks in a grid" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Edit view (2x2 quad grid).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 Tonewheel Organ</span></h2>
-  <p data-i18n="ch6.intro">The B3 engine models a complete tonewheel organ signal chain in a walnut and brushed-bronze console - no external plugins required.</p>
+  <p data-i18n="ch6.intro">The B3 engine models a complete tonewheel organ signal chain in a walnut and brushed-bronze console - shipping with tuned presets including Crowded Home, Basic Ballad and Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 tonewheel organ console" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: drawbars, scanner and dual-rotor Leslie controls.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">91-tonewheel generator with authentic gear ratios, key click, generator crosstalk (LEAK) and classic harmonic percussion.</li>
+    <li data-i18n="ch6.b1">91-tonewheel generator with authentic gear ratios, key click, generator crosstalk (LEAK), +12 upper-manual default and classic harmonic percussion.</li>
     <li data-i18n="ch6.b2">LC scanner vibrato / chorus (V1-V3, C1-C3) with warble depth control.</li>
-    <li data-i18n="ch6.b3">AO-28 tube preamp with drive, tone and swell expression (CC 11).</li>
-    <li data-i18n="ch6.b4">Dual asynchronous Leslie 122 / 147 / 760 cabinets, open or closed, with slow / fast rocker and brake.</li>
+    <li data-i18n="ch6.b3">4 selectable 4x-oversampled ADAA tube overdrive circuits (122 Tube, 147 Grind, Lord Stack, Warm Iron), full-sweep Tone with upper-mid presence bite and swell expression (CC 11).</li>
+    <li data-i18n="ch6.b4">Leslie 122 / 147 / 760 cabinets (Open or Closed back) with 360-degree rotating room reflections, slow/fast rocker and brake.</li>
     <li data-i18n="ch6.b5">Optional inverted registration keys (P-KEYS) turning the bottom octave into programmable drawbar registrations.</li>
     <li data-i18n="ch6.b6">Onboard studio FX: voicing curve, wood room reverb, 3-band EQ, compression and ping-pong delay.</li>
   </ul>

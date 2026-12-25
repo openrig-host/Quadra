@@ -104,7 +104,7 @@
   <p class="lede" data-i18n="inst.intro">上部のバーで 5 つの楽器を切り替えます。DAW から Instrument パラメーターをオートメーションすることも可能です。切り替え時は前のエンジンをクリーンに消音するので、音が残り続けることはありません。各エンジンは本物の Fanfare ブティック UI で描画されます。</p>
 
   <div class="tabs" role="tablist">
-    <button data-tab="sf2" aria-selected="true">Quadra SF2</button>
+    <button data-tab="sf2" aria-selected="true">Tapedeck</button>
     <button data-tab="b3" aria-selected="false">B3 Organ</button>
     <button data-tab="ep" aria-selected="false">Electric Piano</button>
     <button data-tab="fm" aria-selected="false">Poloshirt FM</button>
@@ -130,7 +130,7 @@
         <div class="track">
           <button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button>
           <span class="name">Fanfare Grand</span>
-          <span class="eng">Quadra SF2</span>
+          <span class="eng">Tapedeck</span>
           <audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio>
         </div>
       </div>
@@ -246,7 +246,7 @@
   <h2><span class="anch">02</span><span data-i18n="feat.title">ステージだけでなく、DAW のために作られた</span></h2>
   <p class="lede" data-i18n="feat.intro">Quadra のあらゆる部分はホストから駆動することを前提に設計されています。オートメーション可能なパラメーター、クリーンなエンジン切り替え、完全な状態リコールを備えています。</p>
   <div class="grid">
-    <div class="card"><h3 data-i18n="feat.p1.t">ホストからオートメーション可能な 23 パラメーター</h3><p data-i18n="feat.p1.b">インストゥルメントセレクター、マスターボリューム、パート 1-4 のレベル / パン / ミュート、Mod FX の深さとレート、リバーブとディレイのミックス、ディレイタイムとテンポシンク、3 バンド EQ。すべて DAW のオートメーションレーンに公開されています。</p></div>
+    <div class="card"><h3 data-i18n="feat.p1.t">ホストからオートメーション可能な 23 パラメーター</h3><p data-i18n="feat.p1.b">Instrument セレクター、マスターボリューム、パート 1-4 のレベル / パン / ミュート、Mod FX の深さとレート、リバーブとディレイのミックス、ディレイタイムとテンポシンク、3 バンド EQ。すべて DAW のオートメーションレーンに公開されています。</p></div>
     <div class="card"><h3 data-i18n="feat.p2.t">MIDI CC ブリッジ</h3><p data-i18n="feat.p2.b">ハードウェアコントローラーがそのままエンジンにマッピングされるので、既存のキーボードやフェーダーリグをプラグイン内でそのまま使い続けられます。</p></div>
     <div class="card"><h3 data-i18n="feat.p3.t">クリックノイズのない楽器切り替え</h3><p data-i18n="feat.p3.b">エンジンを切り替えると前のエンジンがクリーンに消音されるため、演奏中やオートメーションで楽器を変えても音が残り続けることはありません。</p></div>
     <div class="card"><h3 data-i18n="feat.p4.t">ASIO、WASAPI、CoreAudio</h3><p data-i18n="feat.p4.b">スタンドアロンアプリは Windows で低レイテンシの ASIO と WASAPI、macOS で CoreAudio を提供します。DAW 内ではホストがオーディオデバイスを管理します。</p></div>
@@ -261,15 +261,14 @@
   <h2><span class="anch">03</span><span data-i18n="listen.title">エンジンの音を聴く</span></h2>
   <p class="lede" data-i18n="listen.intro">これらのデモは本物の Quadra エンジンからレンダリングされたものです。モックアップはありません。任意のトラックで再生を押すと、1 曲ずつ再生されます。</p>
 
-  <h3>Quadra SF2/SFZ</h3>
-  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Fanfare Grand</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio></div>
-  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Amped Rhodes</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-amped-rhodes.mp3" preload="none"></audio></div>
-  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Big Band Horns</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-big-band-horns.mp3" preload="none"></audio></div>
-  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Oktoberfest</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-oktoberfest.mp3" preload="none"></audio></div>
-  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Blade Runner Pad</span><span class="eng">Quadra SF2</span><audio src="assets/audio/quadra-bladerunner.mp3" preload="none"></audio></div>
+  <h3>Tapedeck</h3>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Fanfare Grand</span><span class="eng">Tapedeck</span><audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Amped Rhodes</span><span class="eng">Tapedeck</span><audio src="assets/audio/quadra-amped-rhodes.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Oktoberfest</span><span class="eng">Tapedeck</span><audio src="assets/audio/quadra-oktoberfest.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Blade Runner Pad</span><span class="eng">Tapedeck</span><audio src="assets/audio/quadra-bladerunner.mp3" preload="none"></audio></div>
 
   <h3>B3 Organ</h3>
-  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Doo-B B3</span><span class="eng">B3 Organ</span><audio src="assets/audio/doo-b-b3.mp3" preload="none"></audio></div>
+  <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Doo-B B3 (Tuned 147 Leslie)</span><span class="eng">B3 Organ</span><audio src="assets/audio/doo-b-b3.mp3" preload="none"></audio></div>
 
   <h3>Electric Piano</h3>
   <div class="track"><button class="play" type="button" aria-label="オーディオデモを再生" data-i18n-aria="ui.playAria"></button><span class="name">Room 73 Rhodes</span><span class="eng">Electric Piano</span><audio src="assets/audio/hotelbar-rhodes.mp3" preload="none"></audio></div>
