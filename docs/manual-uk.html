@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Посібник Quadra - Встановлення, початкове налаштування, автоматизація та п'ять інструментів</title>
-<meta name="description" content="Офіційний посібник Quadra: встановлення (VST3 / AU / Standalone), початкове налаштування при першому запуску й тур, перемикач інструментів і всі 23 параметри автоматизації DAW, спільна Бібліотека звуків і розділ для кожного з п'яти інструментів." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Посібник Quadra - 4-слотна мульти робоча станція, Aux FX рейки, Master EQ та п'ять рушіїв</title>
+<meta name="description" content="Офіційний посібник Quadra: встановлення (VST3 / AU / Standalone), 4-слотна мульти робоча станція (MIXER, FX, STACK), 3 модульні Aux FX рейки, 10-смуговий Master Graphic EQ з FFT RTA, мультивихід Out A-D, спільна Бібліотека звуків і розділ для кожного з п'яти рушіїв." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-uk.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Головна Quadra</a>
       <a href="manual.html" data-i18n="nav.manual">Посібник</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Встановлення</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Початкове налаштування й тур</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Перемикач інструментів і автоматизація DAW</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4-слотна мульти робоча станція, Aux FX та Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Спільна Бібліотека звуків і Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Робоча станція Quadra SF2/SFZ</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4-частинний SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. Тонколесовий орган B3</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Синтезатор Poloshirt FM</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">Тур із 7 зупинок</h3>
   <p data-i18n="ch2.tour.b">Наприкінці початкового налаштування (або будь-коли через кнопку «Тур» на нижній панелі) інтерактивний тур із підсвічуванням знайомить із плагіном. Використовуйте стрілки або кнопки «Назад» / «Далі»; Esc закриває тур.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Зупинка 1: панель перемикання інструментів 5-в-1</li>
-    <li data-i18n="ch2.tour.s2">Зупинка 2: панель робочої станції Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s1">Зупинка 1: 4-слотна верхня панель [1][2][3][4] | [MULTI] та єдиний браузер SOUNDS</li>
+    <li data-i18n="ch2.tour.s2">Зупинка 2: лицьова панель Tapedeck (4-частинний SF2/SFZ)</li>
     <li data-i18n="ch2.tour.s3">Зупинка 3: тонколесовий орган B3 і Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Зупинка 4: електропіано Rhodes &amp; Wurlitzer</li>
     <li data-i18n="ch2.tour.s5">Зупинка 5: FM-синтезатор Poloshirt на 6 операторів</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Перемикач інструментів і автоматизація DAW</span></h2>
-  <p data-i18n="ch3.intro">Верхня панель редактора перемикає п'ять інструментів. Той самий перемикач виведено у ваш DAW як параметр Instrument, тож зміну рушія можна автоматизувати з доріжки.</p>
-  <p data-i18n="ch3.switch">Перемикання інструментів чисто вимикає попередній рушій - ноти ніколи не зависають. Кожен інструмент зберігає свій стан, а весь стан плагіна зберігається разом із проєктом.</p>
-  <p data-i18n="ch3.params">Quadra надає 23 параметри з автоматизацією хоста. Імена параметрів нижче - це точні імена, які показує ваш DAW.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4-слотна мульти робоча станція, Aux FX та Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Quadra відкривається одразу в робочу область MULTI (SOUNDS, MIXER, FX, STACK). Переглядайте 700+ звуків усіх п'яти рушіїв у SOUNDS і завантажуйте будь-який пресет у слоти 1-4 в один клік або одразу перемикайтеся на boutique-панель будь-якого слота з верхньої панелі.</p>
+  <p data-i18n="ch3.switch">Усі чотири слоти працюють одночасно з MIDI-маршрутизацією без блокувань, фільтрами Sust/Mod/CC для кожного слота, захистом від завислих нот при зміні вимкнення/розділення, 3 модульними 4-слотовими Aux FX рейками та живим 10-смуговим Master Graphic EQ + RTA на Out A.</p>
+  <p data-i18n="ch3.params">Quadra виводить у ваш DAW параметри кожного слота: Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), посили Aux 1-3, Aux Return/Bypass і керування Master.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">Спільний браузер Бібліотеки звуків.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Оскільки сховище спільне, встановлення Quadra поруч із Fanfare Live ніколи не запускає друге завантаження ~2 GB: пакети, стан початкового налаштування та вибір теки soundLibraryRoot запам'ятовуються в обох застосунках.</p>
-  <p data-i18n="ch4.p2">Браузер бібліотеки всередині рушія Quadra SF2/SFZ читає той самий каталог і встановлені пакети, що й сценічний хост, включно з користувацькими патчами та додатковим браузером дисків вінтажної Roland S-Series.</p>
+  <p data-i18n="ch4.p2">Браузер бібліотеки всередині Tapedeck читає той самий каталог і встановлені пакети, що й сценічний хост, включно з користувацькими патчами та додатковим браузером дисків вінтажної Roland S-Series.</p>
   <p data-i18n="ch4.p3">Мова інтерфейсу, тема та налаштування UI теж спільні (ui_settings.json), а 23 каталоги мов інтерфейсу розміщуються у спільну теку i18n під час першого відкриття редактора.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Вперше в екосистемі? Fanfare Live - безкоштовний сценічний хост, з якого походять ці інструменти.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Робоча станція Quadra SF2/SFZ</span></h2>
-  <p data-i18n="ch5.intro">Рушій Quadra SF2/SFZ - це 4-частинна мультитембральна SoundFont-робоча станція, натхненна класичними гастрольними рейками: будуйте 4-шарові стеки, розділення клавіатури та комбінації з перемиканням за велоситі без жодного стороннього плагіна.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4-частинний SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck - це 4-частинний мультитембральний рушій SF2/SFZ, натхненний класичними гастрольними рейками: будуйте 4-шарові стеки, розділення клавіатури та комбінації з перемиканням за велоситі без жодного стороннього плагіна.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Вигляд Performance робочої станції Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: чотири відсіки частин з осцилографами, вимірювачами та панелями пресетів.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Вигляд Performance 4-частинного рушія Tapedeck SF2/SFZ" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: чотири деки з осцилографами, вимірювачами та панелями пресетів.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Режим Performance: апаратна рейка на 4 відсіки (Частини A-D) з живими осцилографами, VU-метрами, панелями пресетів і гучністю, налаштуванням та живленням для кожної частини.</li>
-    <li data-i18n="ch5.b2">Режим Edit: усі чотири частини у сітці 2x2 з графіками огинаючих ADSR, що перетягуються, зрізом/резонансом фільтра та налаштуванням введенням кліком.</li>
-    <li data-i18n="ch5.b3">Немодальне навчання діапазону клавіш: натисніть L: або H: на частині й зіграйте клавішу, щоб задати точки розділення; крива велоситі (LIN / SOFT / HARD / FIX) і чутливість для кожної частини.</li>
+    <li data-i18n="ch5.b1">Режим Performance: апаратна рейка на 4 деки (Деки A-D) з живими осцилографами, VU-метрами, панелями пресетів, а також гучністю, налаштуванням і живленням для кожної деки.</li>
+    <li data-i18n="ch5.b2">Режим Edit: усі чотири деки у сітці 2x2 з графіками огинаючих ADSR, що перетягуються, зрізом/резонансом фільтра та налаштуванням введенням кліком.</li>
+    <li data-i18n="ch5.b3">Немодальне навчання діапазону клавіш: натисніть L: або H: на декі й зіграйте клавішу, щоб задати точки розділення; крива велоситі (LIN / SOFT / HARD / FIX) і чутливість для кожної деки.</li>
     <li data-i18n="ch5.b4">Спільні студійні FX: mod FX (off / валізне тремоло / двохроторний Leslie 122), хорус Juno, стерео-дилер, LushReverb і 3-смуговий еквалайзер із розгорткою та перетягуваними вузлами кривої.</li>
     <li data-i18n="ch5.b5">Вбудований браузер Бібліотеки звуків із безкоштовними комерційно безпечними стартовими пакетами, згрупованим вибором пресетів і висувною шухлядою користувацьких патчів.</li>
     <li data-i18n="ch5.b6">Перетягуйте власні файли .sf2 / .sfz просто на панель.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Вигляд Edit Quadra SF2/SFZ з чотирма частинами у сітці" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - вигляд Edit (сітка 2x2).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Вигляд Edit Tapedeck із чотирма деками у сітці" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - вигляд Edit (сітка 2x2).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Тонколесовий орган B3</span></h2>
-  <p data-i18n="ch6.intro">Рушій B3 моделює повний сигнальний ланцюжок тонколесового органа в консолі з горіха та шліфованої бронзи - без зовнішніх плагінів.</p>
+  <p data-i18n="ch6.intro">Рушій B3 моделює повний сигнальний ланцюжок тонколесового органа в консолі з горіха та шліфованої бронзи - з налаштованими пресетами, включно з Crowded Home, Basic Ballad і Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="Консоль тонколесового органа B3" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: регістри, сканер і керування двохроторним Leslie.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">Генератор на 91 тонколесі з автентичними передатними відношеннями, клацанням клавіш, перехресними перешкодами генератора (LEAK) і класичною гармонійною перкусією.</li>
+    <li data-i18n="ch6.b1">Генератор на 91 тонколесі з автентичними передатними відношеннями, клацанням клавіш, перехресними перешкодами генератора (LEAK), типовим +12 на верхньому мануалі та класичною гармонійною перкусією.</li>
     <li data-i18n="ch6.b2">Вібрато / хорус LC-сканера (V1-V3, C1-C3) з керуванням глибиною warble.</li>
-    <li data-i18n="ch6.b3">Ламповий передпідсилювач AO-28 з драйвом, тоном і swell-експресією (CC 11).</li>
-    <li data-i18n="ch6.b4">Подвійні асинхронні кабінети Leslie 122 / 147 / 760, відкриті або закриті, з гойдалкою повільно / швидко та гальмом.</li>
+    <li data-i18n="ch6.b3">4 вибірні лампові схеми перевантаження ADAA з 4-кратним оверсемплінгом (122 Tube, 147 Grind, Lord Stack, Warm Iron), повнодіапазонний Tone з виразною верхньою серединою та swell-експресія (CC 11).</li>
+    <li data-i18n="ch6.b4">Кабінети Leslie 122 / 147 / 760 (відкрита або закрита задня панель) з обертовими відбиттями кімнати на 360 градусів, гойдалкою повільно/швидко та гальмом.</li>
     <li data-i18n="ch6.b5">Додаткові обернені клавіші реєстрів (P-KEYS), що перетворюють нижню октаву на програмовані комбінації регістрів drawbar.</li>
     <li data-i18n="ch6.b6">Бортові студійні FX: крива войсингу, реверберація дерев'яної кімнати, 3-смуговий еквалайзер, компресія та пінг-понг дилер.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Догори</a>
     <a href="index.html" data-i18n="m.foot.home">Головна сторінка Quadra</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Частина Fanfare Live - безкоштовного сценічного хоста</span></a>
     <span data-i18n="m.foot.license">Quadra - безкоштовне відкрите ПЗ під GNU GPL v3. Розділи про інструменти адаптовані з посібника Fanfare Live.</span>
   </div>
 </footer>

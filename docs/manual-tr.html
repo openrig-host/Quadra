@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Quadra Kılavuzu - Kurulum, İlk Kurulum, Otomasyon ve Beş Enstrüman</title>
-<meta name="description" content="Resmi Quadra kılavuzu: kurulum (VST3 / AU / Standalone), ilk çalıştırma kurulumu ve rehberli tur, enstrüman geçişi ve tüm 23 DAW otomasyon parametresi, ortak Ses Kütüphanesi ve beş enstrümanın her biri için bir bölüm." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Quadra Kılavuzu - 4 Slotlu Multi Workstation, Aux FX Rafları, Master EQ ve Beş Motor</title>
+<meta name="description" content="Resmi Quadra kılavuzu: kurulum (VST3 / AU / Standalone), 4 slotlu Multi workstation (MIXER, FX, STACK), 3 modüler Aux FX rafı, FFT RTA'lı 10 bantlı Master Graphic EQ, Out A-D multi-out, ortak Ses Kütüphanesi ve beş motorun her biri için bir bölüm." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-tr.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Quadra ana sayfası</a>
       <a href="manual.html" data-i18n="nav.manual">Kılavuz</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Kurulum</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. İlk Kurulum ve Rehberli Tur</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Enstrüman Geçişi ve DAW Otomasyonu</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4 Slotlu Multi Workstation, Aux FX ve Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Ortak Ses Kütüphanesi ve Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4 Bölümlü SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 Ton Tekerlekli Organ</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM Sentezleyici</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">7 duraklı rehberli tur</h3>
   <p data-i18n="ch2.tour.b">İlk kurulumun sonunda (veya alt çubuktaki Tur düğmesiyle herhangi bir zamanda) etkileşimli bir spot ışıklı tur eklentiyi tanıtır. Ok tuşlarını veya Geri / İleri düğmelerini kullanın; Esc kapatır.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Durak 1: 5'i 1 arada enstrüman geçiş çubuğu</li>
-    <li data-i18n="ch2.tour.s2">Durak 2: Quadra SF2/SFZ workstation ön paneli</li>
+    <li data-i18n="ch2.tour.s1">Durak 1: 4 slotlu [1][2][3][4] | [MULTI] üst çubuğu ve birleşik SOUNDS tarayıcısı</li>
+    <li data-i18n="ch2.tour.s2">Durak 2: Tapedeck 4 bölümlü SF2/SFZ ön paneli</li>
     <li data-i18n="ch2.tour.s3">Durak 3: B3 ton tekerlekli organ ve Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Durak 4: Rhodes &amp; Wurlitzer elektrik piyano</li>
     <li data-i18n="ch2.tour.s5">Durak 5: Poloshirt 6-op FM synth</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Enstrüman Geçişi ve DAW Otomasyonu</span></h2>
-  <p data-i18n="ch3.intro">Editörün üst çubuğu beş enstrüman arasında geçiş yapar. Aynı anahtar, DAW'nıza Instrument parametresi olarak sunulur; böylece motor değişimlerini bir parçadan otomatize edebilirsiniz.</p>
-  <p data-i18n="ch3.switch">Enstrümanlar arasında geçiş önceki motoru temizce sessize alır - notalar asla askıda kalmaz. Her enstrüman kendi durumunu korur ve eklentinin tüm durumu projenizle birlikte kaydedilir.</p>
-  <p data-i18n="ch3.params">Quadra, host tarafından otomatize edilebilen 23 parametre sunar. Aşağıdaki parametre adları, DAW'nızın gösterdiği birebir adlardır.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4 Slotlu Multi Workstation, Aux FX ve Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Quadra doğrudan MULTI çalışma alanına (SOUNDS, MIXER, FX, STACK) açılır. SOUNDS içinde beş motorun tümündeki 700+ sesi gezinin ve herhangi bir preset'i tek tıklamayla Slot 1-4'e yükleyin ya da üst çubuktan doğrudan herhangi bir slotun boutique ön paneline geçin.</p>
+  <p data-i18n="ch3.switch">Dört slotun tümü; lock-free MIDI yönlendirmesi, slot başına Sust/Mod/CC filtreleri, sessize alma/split değişimlerinde takılı nota koruması, 3 modüler 4 slotlu Aux FX rafı ve Out A üzerinde canlı 10 bantlı Master Graphic EQ + RTA ile aynı anda çalışır.</p>
+  <p data-i18n="ch3.params">Quadra, slot başına Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), Aux 1-3 send'leri, Aux Return/Bypass ve Master kontrollerini doğrudan DAW'nıza açar.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">Ortak Ses Kütüphanesi tarayıcısı.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Depolama ortak olduğu için Quadra'yı Fanfare Live'ın yanına kurmak asla ikinci bir ~2 GB indirmeyi tetiklemez: paketler, ilk kurulum durumu ve soundLibraryRoot klasör seçimi her iki uygulamada da hatırlanır.</p>
-  <p data-i18n="ch4.p2">Quadra SF2/SFZ motorunun içindeki kütüphane tarayıcısı, sahne hostuyla aynı kataloğu ve kurulu paketleri okur; kullanıcı patch'leri ve isteğe bağlı vintage Roland S-Series disk tarayıcısı dahil.</p>
+  <p data-i18n="ch4.p2">Tapedeck içindeki kütüphane tarayıcısı, sahne hostuyla aynı kataloğu ve kurulu paketleri okur; kullanıcı patch'leri ve isteğe bağlı vintage Roland S-Series disk tarayıcısı dahil.</p>
   <p data-i18n="ch4.p3">Arayüz dili, tema ve UI ayarları da ortaktır (ui_settings.json) ve 23 arayüz dili kataloğu, editör ilk açıldığında ortak i18n klasörüne yerleştirilir.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Ekosisteme yeni misiniz? Fanfare Live, bu enstrümanların geldiği ücretsiz sahne hostudur.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</span></h2>
-  <p data-i18n="ch5.intro">Quadra SF2/SFZ motoru, klasik konser raflarından esinlenen 4 bölümlü multi-timbral bir SoundFont workstation'ıdır: herhangi bir üçüncü taraf eklenti olmadan 4 katmanlı yığınlar, klavye split'leri ve velocity ile değişen kombinasyonlar kurun.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4 Bölümlü SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck, klasik konser raflarından esinlenen 4 bölümlü multi-timbral bir SF2/SFZ motorudur: herhangi bir üçüncü taraf eklenti olmadan 4 katmanlı yığınlar, klavye split'leri ve velocity ile değişen kombinasyonlar kurun.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ workstation performance görünümü" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: scope'lu, metreli ve preset çubuklu dört bölüm yuvası.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tapedeck 4 bölümlü SF2/SFZ performance görünümü" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: scope'lu, metreli ve preset çubuklu dört tape deck.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Performance görünümü: canlı scope'lar, VU metreler, preset çubukları ile bölüm başına ses seviyesi, akort ve güç içeren 4 yuvalı bir donanım rafı (Parts A-D).</li>
-    <li data-i18n="ch5.b2">Edit görünümü: dört bölümün tümü 2x2 ızgarada; sürüklenebilir ADSR zarf grafikleri, filtre cutoff/rezonans ve tıklayarak yazılan akort.</li>
-    <li data-i18n="ch5.b3">Modal olmayan tuş aralığı öğrenme: bir bölümde L: veya H:'ye tıklayın ve split noktalarını ayarlamak için bir tuşa basın; bölüm başına velocity eğrisi (LIN / SOFT / HARD / FIX) ve hassasiyet.</li>
+    <li data-i18n="ch5.b1">Performance görünümü: canlı scope'lar, VU metreler, preset çubukları ve deck başına ses seviyesi, akort ile güç içeren 4 deck'li bir donanım rafı (Deck'ler A-D).</li>
+    <li data-i18n="ch5.b2">Edit görünümü: dört deck'in tümü 2x2 ızgarada; sürüklenebilir ADSR zarf grafikleri, filtre cutoff/rezonans ve tıklayarak yazılan akort.</li>
+    <li data-i18n="ch5.b3">Modal olmayan tuş aralığı öğrenme: bir deck'te L: veya H:'ye tıklayın ve split noktalarını ayarlamak için bir tuşa basın; deck başına velocity eğrisi (LIN / SOFT / HARD / FIX) ve hassasiyet.</li>
     <li data-i18n="ch5.b4">Ortak stüdyo FX: mod FX (kapalı / suitcase tremolo / çift rotorlu Leslie 122), Juno chorus, stereo delay, LushReverb ve sürüklenebilir eğri düğümlü taranabilir 3 bantlı EQ.</li>
     <li data-i18n="ch5.b5">Ücretsiz, ticari açıdan güvenli başlangıç paketleri, gruplandırılmış preset seçici ve kullanıcı patch çekmecesi içeren yerleşik Ses Kütüphanesi tarayıcısı.</li>
     <li data-i18n="ch5.b6">Kendi .sf2 / .sfz dosyalarınızı doğrudan ön panele sürükleyip bırakın.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Dört bölümün ızgarada yer aldığı Quadra SF2/SFZ edit görünümü" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit görünümü (2x2 dörtlü ızgara).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Izgara içinde dört tape deck'li Tapedeck edit görünümü" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Edit görünümü (2x2 dörtlü ızgara).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 Ton Tekerlekli Organ</span></h2>
-  <p data-i18n="ch6.intro">B3 motoru, ceviz ve fırçalanmış bronz bir konsol içinde eksiksiz bir ton tekerlekli organ sinyal zincirini modeller - harici eklenti gerekmez.</p>
+  <p data-i18n="ch6.intro">B3 motoru, ceviz ve fırçalanmış bronz bir konsol içinde eksiksiz bir ton tekerlekli organ sinyal zincirini modeller - Crowded Home, Basic Ballad ve Tastefully Heavy dahil ayarlanmış preset'lerle birlikte gelir.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 ton tekerlekli organ konsolu" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: drawbar'lar, tarayıcı ve çift rotorlu Leslie kontrolleri.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">Otantik dişli oranları, key click, üreteç diyafonisi (LEAK) ve klasik harmonik perküsyonlu 91 ton tekerlekli üreteç.</li>
+    <li data-i18n="ch6.b1">Otantik dişli oranları, key click, üreteç diyafonisi (LEAK), +12 üst manuel varsayılanı ve klasik harmonik perküsyonlu 91 ton tekerlekli üreteç.</li>
     <li data-i18n="ch6.b2">Warble derinlik kontrollü LC tarayıcı vibrato / chorus (V1-V3, C1-C3).</li>
-    <li data-i18n="ch6.b3">Drive, ton ve swell ekspresyonlu (CC 11) AO-28 tüp preamp.</li>
-    <li data-i18n="ch6.b4">Yavaş / hızlı anahtarı ve frenli, açık veya kapalı çift asenkron Leslie 122 / 147 / 760 kabinleri.</li>
+    <li data-i18n="ch6.b3">4 seçilebilir 4x oversample'lı ADAA tüp overdrive devresi (122 Tube, 147 Grind, Lord Stack, Warm Iron), üst-orta presence ısırığı olan tam sweep'li Tone ve swell ekspresyonu (CC 11).</li>
+    <li data-i18n="ch6.b4">360 derece dönen oda yansımaları, yavaş/hızlı rocker ve frenli Leslie 122 / 147 / 760 kabinleri (Açık veya Kapalı arka panel).</li>
     <li data-i18n="ch6.b5">Alt oktavı programlanabilir drawbar kayıtlarına dönüştüren isteğe bağlı ters kayıt tuşları (P-KEYS).</li>
     <li data-i18n="ch6.b6">Yerleşik stüdyo FX: voicing eğrisi, ahşap oda reverb'i, 3 bantlı EQ, kompresyon ve ping-pong delay.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Yukarı dön</a>
     <a href="index.html" data-i18n="m.foot.home">Quadra ana sayfası</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Fanfare Live'ın bir parçası - ücretsiz sahne hostu</span></a>
     <span data-i18n="m.foot.license">Quadra, GNU GPL v3 altında ücretsiz açık kaynaklı bir yazılımdır. Enstrüman bölümleri Fanfare Live kılavuzundan uyarlanmıştır.</span>
   </div>
 </footer>

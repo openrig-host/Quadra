@@ -9,14 +9,14 @@
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="#instruments" data-i18n="nav.instruments">Instruments</a>
       <a href="#features" data-i18n="nav.features">Features</a>
@@ -62,21 +62,24 @@
 
 <section class="hero">
   <span class="badge" data-i18n="hero.badge">Free · Zero-DRM · GPL v3 · Windows &amp; macOS</span>
-  <h1><span class="q">Quadra</span></h1>
-  <p class="subtitle" data-i18n="hero.title">Four slots. Five engines. One workstation.</p>
-  <p class="body" data-i18n="hero.subtitle">Quadra puts five real Fanfare boutique instruments inside a 4-slot multi-timbral workstation - opening directly into a unified 700+ sound browser, Omnisphere-style MIXER, STACK key splits, 3 modular Aux FX racks and a live 10-band Master Graphic EQ.</p>
-  <p class="body" data-i18n="hero.body">Layer or split any combination of Tapedeck (4-part SF2/SFZ), a 91-tonewheel B3 organ with 4 selectable tube drive circuits and Leslie 122/147/760, physical-modelled Rhodes and Wurlitzer electric pianos, a 6-op FM synth with DX7 SysEx, and a dual-oscillator virtual analog polysynth. Free, zero-DRM, GPL v3, with Out A-D multi-out and full DAW state recall.</p>
+  <div class="hero-brand-row">
+    <img class="hero-logo" src="assets/img/quadra_icon.png" alt="Quadra logo">
+    <h1><span class="q">Quadra</span></h1>
+  </div>
+  <p class="subtitle" data-i18n="hero.title">Five classic instruments, ready to layer and play.</p>
+  <p class="body" data-i18n="hero.subtitle">Quadra brings all five Fanfare instruments together in one free, open-source plugin. Open it up, browse over 700 ready-to-play sounds, and stack up to four instruments at once for splits, layers, and studio sessions.</p>
+  <p class="body" data-i18n="hero.body">Blend a warm concert grand or strings in Tapedeck with a gritty B3 organ and rotating Leslie, a soulful Rhodes or Wurlitzer, classic 80s FM bells, or a lush analog pad. Built by musicians for players who want great sounds fast - with no accounts, no dongles, and no tracking.</p>
   <div class="cta-row">
     <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="hero.ctaDownload">Download Quadra</a>
     <a class="btn" href="manual.html" data-i18n="hero.ctaManual">Read the Manual</a>
   </div>
-  <p class="formats" data-i18n="hero.formats">VST3 · AU (macOS) · Standalone with ASIO / WASAPI / CoreAudio</p>
-  <p class="paramnote" data-i18n="hero.paramNote">4 simultaneous slots · 3 modular Aux FX racks · Out A-D multi-out · 10-band Master EQ + RTA</p>
+  <p class="formats" data-i18n="hero.formats">VST3 · AU (macOS) · Windows Standalone · Free &amp; Open Source</p>
+  <p class="paramnote" data-i18n="hero.paramNote">4-slot mixer · 700+ sounds · Built-in effects &amp; 10-band EQ · 24 languages</p>
 </section>
 
 <section id="instruments">
-  <h2><span class="anch">01</span><span data-i18n="inst.title">Five engines, four simultaneous slots</span></h2>
-  <p class="lede" data-i18n="inst.intro">Open straight into the unified SOUNDS browser to load any of 700+ presets across all five engines into Slots 1-4 in one click. Switch between [1][2][3][4] and [MULTI] (SOUNDS, MIXER, FX, STACK) from the slim top bar.</p>
+  <h2><span class="anch">01</span><span data-i18n="inst.title">Five instruments, one shared home</span></h2>
+  <p class="lede" data-i18n="inst.intro">Start in the SOUNDS browser to find what you're hearing in your head, click to drop it into any of the four slots, and jump straight into its full vintage faceplate whenever you want to tweak a drawbar, tine, or filter.</p>
 
   <div class="tabs" role="tablist">
     <button data-tab="sf2" aria-selected="true">Tapedeck</button>
@@ -119,13 +122,13 @@
         <figcaption data-i18n="cap.b3">B3 Organ - tonewheel console</figcaption>
       </figure>
       <div>
-        <p class="tagline" data-i18n="inst.b3.tagline">Tonewheel organ + 4-circuit tube drive + Leslie 122/147/760</p>
-        <p class="desc" data-i18n="inst.b3.desc">A 91-tonewheel drawbar organ in a walnut and brushed-bronze console: key click, harmonic percussion, scanner vibrato/chorus, 4 selectable 4x-oversampled ADAA tube overdrive circuits (122 Tube, 147 Grind, Lord Stack, Warm Iron), and three rotary cabinets (122 / 147 / 760) with Open/Closed back panels.</p>
+        <p class="tagline" data-i18n="inst.b3.tagline">Tonewheel organ + vintage tube drive + Leslie 122/147/760</p>
+        <p class="desc" data-i18n="inst.b3.desc">A warm, woody 91-tonewheel drawbar organ with key click, harmonic percussion, scanner vibrato/chorus, four selectable vintage tube overdrive circuits (122 Tube, 147 Grind, Lord Stack, Warm Iron), and three classic Leslie cabinets (122 / 147 / 760) with Open or Closed back panels.</p>
         <ul class="feats">
-          <li data-i18n="inst.b3.f1">9 drawbars with harmonic percussion, key click and +12 upper-manual default</li>
-          <li data-i18n="inst.b3.f2">4 selectable ADAA tube drive circuits (122 Tube, 147 Grind, Lord Stack, Warm Iron) + full-sweep Tone</li>
-          <li data-i18n="inst.b3.f3">Scanner vibrato / chorus (V1-V3, C1-C3) and swell expression</li>
-          <li data-i18n="inst.b3.f4">Leslie 122 / 147 / 760 cabinets (Open or Closed) with 360-degree room reflections</li>
+          <li data-i18n="inst.b3.f1">9 drawbars with harmonic percussion, key click and upper-manual tuning out of the box</li>
+          <li data-i18n="inst.b3.f2">Four vintage tube drive flavors (122 Tube, 147 Grind, Lord Stack, Warm Iron) + expressive Tone</li>
+          <li data-i18n="inst.b3.f3">Classic scanner vibrato / chorus (V1-V3, C1-C3) and swell pedal expression</li>
+          <li data-i18n="inst.b3.f4">Leslie 122 / 147 / 760 cabinets (Open or Closed) with natural room reflections</li>
         </ul>
         <p class="dim" data-i18n="inst.listen">Hear it:</p>
         <div class="track">
@@ -218,17 +221,17 @@
 </section>
 
 <section id="features">
-  <h2><span class="anch">02</span><span data-i18n="feat.title">Built as a true 4-slot multi workstation</span></h2>
-  <p class="lede" data-i18n="feat.intro">Everything you need for live splits, layered rigs and multi-timbral DAW templates in one zero-DRM plugin.</p>
+  <h2><span class="anch">02</span><span data-i18n="feat.title">Designed to stay out of your way</span></h2>
+  <p class="lede" data-i18n="feat.intro">Whether you're building a quick piano-and-pad layer for Sunday morning or a four-part rig in your DAW, everything is right where your hands expect it.</p>
   <div class="grid">
-    <div class="card"><h3 data-i18n="feat.p1.t">4-slot MIXER + Out A-D multi-out</h3><p data-i18n="feat.p1.b">Mix all four slots with calibrated stereo segmented dB meters, per-slot MIDI channel (Omni or 1-16), Mute/Solo, constant-power pan, Out A-D stereo bus routing and 3 Aux FX sends.</p></div>
-    <div class="card"><h3 data-i18n="feat.p2.t">STACK splits + per-slot MIDI filters</h3><p data-i18n="feat.p2.b">Drag key zones on the C-2..G8 keyboard ruler, capture split points with Learn Low / Learn High, transpose +/-24 st and gate Sustain, Mod Wheel and CCs per slot (while assigned B3 drawbars pierce automatically).</p></div>
-    <div class="card"><h3 data-i18n="feat.p3.t">3 modular 4-slot Aux FX racks</h3><p data-i18n="feat.p3.b">Chain up to four studio modules per Aux rack (3-Band EQ, Juno Chorus, Ping-Pong Delay, Lush Reverb, Bus Comp, Tube Drive) and save reusable .quadra-fx.json chains.</p></div>
-    <div class="card"><h3 data-i18n="feat.p4.t">10-Band Master EQ + live FFT RTA</h3><p data-i18n="feat.p4.b">Shape Out A with Fanfare's draggable 10-band Graphic EQ (Curve Link, per-band Q, live RTA POST spectrum) followed by a transparent -0.3 dBFS brickwall limiter.</p></div>
-    <div class="card"><h3 data-i18n="feat.p5.t">ASIO, WASAPI and CoreAudio</h3><p data-i18n="feat.p5.b">The standalone app offers low-latency ASIO and WASAPI on Windows and CoreAudio on macOS; inside a DAW your host manages the audio device and multi-out buses.</p></div>
-    <div class="card"><h3 data-i18n="feat.p6.t">Right-click MIDI Learn + 24 languages</h3><p data-i18n="feat.p6.b">Right-click any drawbar or synth knob to MIDI-learn hardware controllers, and switch between 24 bundled interface languages live from the footer.</p></div>
-    <div class="card"><h3 data-i18n="feat.p7.t">Full v2 Multi &amp; DAW state recall</h3><p data-i18n="feat.p7.b">Projects and .quadra.json Multi presets recall all 4 slots, splits, MIDI filters, Aux FX chains, 10-band Master EQ and loaded Tapedeck paths - with automatic v1 migration.</p></div>
-    <div class="card"><h3 data-i18n="feat.p8.t">Free, zero-DRM, GPL v3</h3><p data-i18n="feat.p8.b">No license servers, no dongles, no trials. Quadra is free open-source software under the GNU GPL v3.</p></div>
+    <div class="card"><h3 data-i18n="feat.p1.t">Four-slot mixer &amp; separate outputs</h3><p data-i18n="feat.p1.b">Balance all four slots with clear stereo meters, pan, mute/solo, MIDI channel routing, separate stereo outputs (Out A-D) for your DAW, and three Aux effect sends.</p></div>
+    <div class="card"><h3 data-i18n="feat.p2.t">Visual key splits &amp; clean MIDI filtering</h3><p data-i18n="feat.p2.b">Drag keyboard zones right on the visual piano, tap a key to set a split point, transpose by octave or semitone, and choose which slots listen to your sustain pedal, mod wheel, or knobs.</p></div>
+    <div class="card"><h3 data-i18n="feat.p3.t">Three modular Aux FX racks</h3><p data-i18n="feat.p3.b">Chain up to four studio effects per Aux send (EQ, Juno Chorus, Ping-Pong Delay, Lush Reverb, Bus Compressor, Tube Drive) and save your favorite chains to reuse anytime.</p></div>
+    <div class="card"><h3 data-i18n="feat.p4.t">Live 10-band Master EQ &amp; limiter</h3><p data-i18n="feat.p4.b">Shape your final mix with Fanfare's draggable 10-band Graphic EQ and live spectrum analyzer, backed by a gentle brickwall limiter so your output stays clean.</p></div>
+    <div class="card"><h3 data-i18n="feat.p5.t">Plays anywhere, works offline</h3><p data-i18n="feat.p5.b">Run Quadra as a VST3 or AU inside your favorite DAW, or open the Windows standalone app with low-latency ASIO/WASAPI. Everything runs 100% offline.</p></div>
+    <div class="card"><h3 data-i18n="feat.p6.t">Right-click MIDI Learn &amp; 24 languages</h3><p data-i18n="feat.p6.b">Right-click any drawbar or knob to pair it with your keyboard controller, and switch between 24 bundled languages anytime from the footer.</p></div>
+    <div class="card"><h3 data-i18n="feat.p7.t">Saves everything with your song</h3><p data-i18n="feat.p7.b">Save your favorite layered rigs as Multi presets or let your DAW remember every slot, split, effect chain, and EQ curve automatically.</p></div>
+    <div class="card"><h3 data-i18n="feat.p8.t">Free, open-source, zero telemetry</h3><p data-i18n="feat.p8.b">No subscriptions, no accounts, no background tracking. Quadra is free open-source software under the GNU GPL v3.</p></div>
   </div>
 </section>
 
@@ -293,7 +296,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <span class="live"><a href="https://openrig-host.github.io/fanfare/" data-i18n="foot.live">Part of Fanfare Live - the free stage host</a></span>
+    <span class="live"><a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Part of Fanfare Live - the free stage host</span></a></span>
     <span data-i18n="foot.copy">Quadra is a Fanfare project. Free open-source software under the GNU GPL v3.</span>
     <a href="manual.html" data-i18n="foot.manual">Read the manual</a>
   </div>

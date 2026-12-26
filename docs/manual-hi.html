@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Quadra मैनुअल - इंस्टॉलेशन, ऑनबोर्डिंग, ऑटोमेशन और पाँचों इंस्ट्रूमेंट्स</title>
-<meta name="description" content="आधिकारिक Quadra मैनुअल: इंस्टॉलेशन (VST3 / AU / स्टैंडअलोन), पहली बार चलाने पर ऑनबोर्डिंग और गाइडेड टूर, इंस्ट्रूमेंट स्विचर और सभी 23 DAW ऑटोमेशन पैरामीटर, साझा साउंड लाइब्रेरी, और पाँचों इंस्ट्रूमेंट्स में से हर एक के लिए एक अध्याय।" data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Quadra मैनुअल - 4-स्लॉट मल्टी वर्कस्टेशन, Aux FX रैक, Master EQ और पाँचों इंजन</title>
+<meta name="description" content="आधिकारिक Quadra मैनुअल: इंस्टॉलेशन (VST3 / AU / स्टैंडअलोन), 4-स्लॉट मल्टी वर्कस्टेशन (MIXER, FX, STACK), 3 मॉड्यूलर Aux FX रैक, FFT RTA के साथ 10-बैंड मास्टर ग्राफ़िक EQ, Out A-D मल्टी-आउट, साझा साउंड लाइब्रेरी, और पाँचों इंजनों में से हर एक के लिए एक अध्याय।" data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-hi.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Quadra होम</a>
       <a href="manual.html" data-i18n="nav.manual">मैनुअल</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. इंस्टॉलेशन</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. ऑनबोर्डिंग और गाइडेड टूर</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. इंस्ट्रूमेंट स्विचर और DAW ऑटोमेशन</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4-स्लॉट मल्टी वर्कस्टेशन, Aux FX और Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. साझा साउंड लाइब्रेरी और Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ वर्कस्टेशन</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4-पार्ट SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 टोनव्हील ऑर्गन</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM सिंथ</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">7-स्टॉप गाइडेड टूर</h3>
   <p data-i18n="ch2.tour.b">ऑनबोर्डिंग के अंत में (या फ़ुटर के Tour बटन से कभी भी) एक इंटरैक्टिव स्पॉटलाइट टूर प्लगइन से परिचित कराता है। ऐरो की या Back / Next बटन इस्तेमाल करें; Esc इसे बंद करता है।</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">स्टॉप 1: 5-in-1 इंस्ट्रूमेंट स्विचर बार</li>
-    <li data-i18n="ch2.tour.s2">स्टॉप 2: Quadra SF2/SFZ वर्कस्टेशन फ़ेसप्लेट</li>
+    <li data-i18n="ch2.tour.s1">स्टॉप 1: 4-स्लॉट [1][2][3][4] | [MULTI] टॉप बार और एकीकृत SOUNDS ब्राउज़र</li>
+    <li data-i18n="ch2.tour.s2">स्टॉप 2: Tapedeck 4-पार्ट SF2/SFZ फ़ेसप्लेट</li>
     <li data-i18n="ch2.tour.s3">स्टॉप 3: B3 टोनव्हील ऑर्गन और Leslie 122</li>
     <li data-i18n="ch2.tour.s4">स्टॉप 4: Rhodes और Wurlitzer इलेक्ट्रिक पियानो</li>
     <li data-i18n="ch2.tour.s5">स्टॉप 5: Poloshirt 6-op FM सिंथ</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. इंस्ट्रूमेंट स्विचर और DAW ऑटोमेशन</span></h2>
-  <p data-i18n="ch3.intro">एडिटर का टॉप बार पाँचों इंस्ट्रूमेंट्स के बीच स्विच करता है। यही स्विच आपके DAW में Instrument पैरामीटर के रूप में एक्सपोज़ होता है, इसलिए आप ट्रैक से इंजन बदलना ऑटोमेट कर सकते हैं।</p>
-  <p data-i18n="ch3.switch">इंस्ट्रूमेंट बदलने पर पिछला इंजन साफ़ तौर पर चुप हो जाता है - नोट कभी नहीं अटकते। हर इंस्ट्रूमेंट अपना स्टेट रखता है, और पूरा प्लगइन स्टेट आपके प्रोजेक्ट के साथ सेव होता है।</p>
-  <p data-i18n="ch3.params">Quadra 23 होस्ट-ऑटोमेटेबल पैरामीटर एक्सपोज़ करता है। नीचे दिए पैरामीटर नाम वही शाब्दिक नाम हैं जो आपका DAW दिखाता है।</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4-स्लॉट मल्टी वर्कस्टेशन, Aux FX और Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Quadra सीधे MULTI वर्कस्पेस (SOUNDS, MIXER, FX, STACK) में खुलता है। SOUNDS में पाँचों इंजनों के 700+ साउंड ब्राउज़ करें और कोई भी प्रीसेट एक क्लिक में Slots 1-4 में लोड करें, या पतली टॉप बार से सीधे किसी भी स्लॉट के बुटीक फ़ेसप्लेट पर जाएँ।</p>
+  <p data-i18n="ch3.switch">चारों स्लॉट एक साथ चलते हैं - लॉक-फ़्री MIDI रूटिंग, प्रति-स्लॉट Sust/Mod/CC फ़िल्टर, म्यूट/स्प्लिट बदलने पर अटके नोट से सुरक्षा, 3 मॉड्यूलर 4-स्लॉट Aux FX रैक और Out A पर लाइव 10-बैंड मास्टर ग्राफ़िक EQ + RTA के साथ।</p>
+  <p data-i18n="ch3.params">Quadra प्रति-स्लॉट Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), Aux 1-3 सेंड, Aux Return/Bypass और Master नियंत्रण सीधे आपके DAW को एक्सपोज़ करता है।</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">साझा साउंड लाइब्रेरी ब्राउज़र।</figcaption>
   </figure>
   <p data-i18n="ch4.p1">स्टोरेज साझा होने की वजह से, Fanfare Live के साथ Quadra इंस्टॉल करने पर कभी दूसरी ~2 GB डाउनलोड शुरू नहीं होती: पैक, ऑनबोर्डिंग स्टेट और soundLibraryRoot फ़ोल्डर का चुनाव दोनों ऐप में याद रखा जाता है।</p>
-  <p data-i18n="ch4.p2">Quadra SF2/SFZ इंजन के अंदर लाइब्रेरी ब्राउज़र स्टेज होस्ट जैसा ही कैटलॉग और इंस्टॉल किए पैक पढ़ता है, जिसमें यूज़र पैच और वैकल्पिक विंटेज Roland S-Series डिस्क ब्राउज़र शामिल हैं।</p>
+  <p data-i18n="ch4.p2">Tapedeck के अंदर का लाइब्रेरी ब्राउज़र स्टेज होस्ट जैसा ही कैटलॉग और इंस्टॉल किए पैक पढ़ता है, जिसमें यूज़र पैच और वैकल्पिक विंटेज Roland S-Series डिस्क ब्राउज़र शामिल हैं।</p>
   <p data-i18n="ch4.p3">इंटरफ़ेस भाषा, थीम और UI सेटिंग भी साझा हैं (ui_settings.json), और पहली बार एडिटर खोलने पर 23 इंटरफ़ेस भाषा कैटलॉग साझा i18n फ़ोल्डर में सीड किए जाते हैं।</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">इस इकोसिस्टम में नए हैं? Fanfare Live वह मुफ़्त स्टेज होस्ट है जहाँ से ये इंस्ट्रूमेंट्स आए हैं।</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ वर्कस्टेशन</span></h2>
-  <p data-i18n="ch5.intro">Quadra SF2/SFZ इंजन क्लासिक गिगिंग रैक से प्रेरित 4-पार्ट मल्टी-टिम्ब्रल SoundFont वर्कस्टेशन है: बिना किसी थर्ड-पार्टी प्लगइन के 4-लेयर स्टैक, कीबोर्ड स्प्लिट और वेलॉसिटी-स्विच्ड कॉम्बिनेशन बनाएँ।</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4-पार्ट SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck क्लासिक गिगिंग रैक से प्रेरित 4-पार्ट मल्टी-टिम्ब्रल SF2/SFZ इंजन है: बिना किसी थर्ड-पार्टी प्लगइन के 4-लेयर स्टैक, कीबोर्ड स्प्लिट और वेलॉसिटी-स्विच्ड कॉम्बिनेशन बनाएँ।</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ वर्कस्टेशन परफ़ॉर्मेंस व्यू" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: स्कोप, मीटर और प्रीसेट बार वाले चार पार्ट बे।</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tapedeck 4-पार्ट SF2/SFZ परफ़ॉर्मेंस व्यू" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: स्कोप, मीटर और प्रीसेट बार वाले चार टेप डेक।</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">परफ़ॉर्मेंस व्यू: लाइव स्कोप, VU मीटर, प्रीसेट बार, प्रति-पार्ट वॉल्यूम, ट्यून और पावर वाला 4-बे हार्डवेयर रैक (Parts A-D)।</li>
-    <li data-i18n="ch5.b2">एडिट व्यू: ड्रैग करने योग्य ADSR एन्वेलप ग्राफ़, फ़िल्टर कटऑफ़/रेज़ोनेंस और क्लिक-टू-टाइप ट्यूनिंग के साथ 2x2 ग्रिड में चारों पार्ट।</li>
-    <li data-i18n="ch5.b3">नॉन-मोडल की-रेंज लर्न: किसी पार्ट पर L: या H: क्लिक करें और स्प्लिट पॉइंट सेट करने के लिए एक की बजाएँ; प्रति-पार्ट वेलॉसिटी कर्व (LIN / SOFT / HARD / FIX) और सेंसिटिविटी।</li>
+    <li data-i18n="ch5.b1">परफ़ॉर्मेंस व्यू: लाइव स्कोप, VU मीटर, प्रीसेट बार, प्रति-डेक वॉल्यूम, ट्यून और पावर वाला 4-डेक हार्डवेयर रैक (Decks A-D)।</li>
+    <li data-i18n="ch5.b2">एडिट व्यू: ड्रैग करने योग्य ADSR एन्वेलप ग्राफ़, फ़िल्टर कटऑफ़/रेज़ोनेंस और क्लिक-टू-टाइप ट्यूनिंग के साथ 2x2 ग्रिड में चारों डेक।</li>
+    <li data-i18n="ch5.b3">नॉन-मोडल की-रेंज लर्न: किसी डेक पर L: या H: क्लिक करें और स्प्लिट पॉइंट सेट करने के लिए एक की बजाएँ; प्रति-डेक वेलॉसिटी कर्व (LIN / SOFT / HARD / FIX) और सेंसिटिविटी।</li>
     <li data-i18n="ch5.b4">साझा स्टूडियो FX: mod FX (off / सूटकेस ट्रेमोलो / डुअल-रोटर Leslie 122), Juno कोरस, स्टीरियो डिले, LushReverb और ड्रैग करने योग्य कर्व नोड्स वाला स्वीपेबल 3-बैंड EQ।</li>
     <li data-i18n="ch5.b5">मुफ़्त कमर्शियल-सेफ़ स्टार्टर पैक, समूहित प्रीसेट पिकर और यूज़र पैच ड्रॉअर वाला बिल्ट-इन साउंड लाइब्रेरी ब्राउज़र।</li>
     <li data-i18n="ch5.b6">अपनी .sf2 / .sfz फ़ाइलें सीधे फ़ेसप्लेट पर ड्रैग और ड्रॉप करें।</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="ग्रिड में चार पार्ट वाला Quadra SF2/SFZ एडिट व्यू" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - एडिट व्यू (2x2 क्वाड ग्रिड)।</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="ग्रिड में चार टेप डेक के साथ Tapedeck एडिट व्यू" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - एडिट व्यू (2x2 क्वाड ग्रिड)।</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 टोनव्हील ऑर्गन</span></h2>
-  <p data-i18n="ch6.intro">B3 इंजन अखरोट की लकड़ी और ब्रश्ड-ब्रॉन्ज़ कंसोल में पूरा टोनव्हील ऑर्गन सिग्नल चेन मॉडल करता है - कोई बाहरी प्लगइन ज़रूरी नहीं।</p>
+  <p data-i18n="ch6.intro">B3 इंजन अखरोट की लकड़ी और ब्रश्ड-ब्रॉन्ज़ कंसोल में पूरा टोनव्हील ऑर्गन सिग्नल चेन मॉडल करता है - ट्यून किए प्रीसेट के साथ, जिनमें Crowded Home, Basic Ballad और Tastefully Heavy शामिल हैं।</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 टोनव्हील ऑर्गन कंसोल" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: ड्रॉबार, स्कैनर और डुअल-रोटर Leslie नियंत्रण।</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">असली गियर रेशियो, की क्लिक, जनरेटर क्रॉसटॉक (LEAK) और क्लासिक हार्मोनिक पर्कशन वाला 91-टोनव्हील जनरेटर।</li>
+    <li data-i18n="ch6.b1">असली गियर रेशियो, की क्लिक, जनरेटर क्रॉसटॉक (LEAK), +12 अप्पर-मैन्युअल डिफ़ॉल्ट और क्लासिक हार्मोनिक पर्कशन वाला 91-टोनव्हील जनरेटर।</li>
     <li data-i18n="ch6.b2">वॉबल डेप्थ नियंत्रण के साथ LC स्कैनर वाइब्रेटो / कोरस (V1-V3, C1-C3)।</li>
-    <li data-i18n="ch6.b3">ड्राइव, टोन और स्वेल एक्सप्रेशन (CC 11) वाला AO-28 ट्यूब प्रीएम्प।</li>
-    <li data-i18n="ch6.b4">स्लो / फ़ास्ट रॉकर और ब्रेक के साथ डुअल एसिंक्रोनस Leslie 122 / 147 / 760 कैबिनेट, खुले या बंद।</li>
+    <li data-i18n="ch6.b3">4 चुनिंदा 4x-ओवरसैम्पल्ड ADAA ट्यूब ओवरड्राइव सर्किट (122 Tube, 147 Grind, Lord Stack, Warm Iron), अप्पर-मिड प्रेज़ेंस बाइट वाला फ़ुल-स्वीप Tone और स्वेल एक्सप्रेशन (CC 11)।</li>
+    <li data-i18n="ch6.b4">360-डिग्री घूमते रूम रिफ़्लेक्शन, स्लो/फ़ास्ट रॉकर और ब्रेक के साथ Leslie 122 / 147 / 760 कैबिनेट (Open या Closed बैक)।</li>
     <li data-i18n="ch6.b5">वैकल्पिक इन्वर्टेड रजिस्ट्रेशन कीज़ (P-KEYS) जो निचले ऑक्टेव को प्रोग्रामेबल ड्रॉबार रजिस्ट्रेशन में बदल देती हैं।</li>
     <li data-i18n="ch6.b6">ऑनबोर्ड स्टूडियो FX: वॉइसिंग कर्व, वुड रूम रिवर्ब, 3-बैंड EQ, कंप्रेशन और पिंग-पॉन्ग डिले।</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">ऊपर वापस जाएँ</a>
     <a href="index.html" data-i18n="m.foot.home">Quadra होम पेज</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Fanfare Live का हिस्सा - मुफ़्त स्टेज होस्ट</span></a>
     <span data-i18n="m.foot.license">Quadra GNU GPL v3 के तहत मुफ़्त ओपन-सोर्स सॉफ़्टवेयर है। इंस्ट्रूमेंट अध्याय Fanfare Live मैनुअल से अनुकूलित किए गए हैं।</span>
   </div>
 </footer>

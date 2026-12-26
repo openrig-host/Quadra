@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Manwal ng Quadra - Pag-install, Onboarding, Automation at ang Limang Instrumento</title>
-<meta name="description" content="Ang opisyal na manwal ng Quadra: pag-install (VST3 / AU / Standalone), first-run onboarding at ang guided tour, ang instrument switcher at lahat ng 23 DAW automation parameter, ang shared Sound Library, at isang kabanata para sa bawat isa sa limang instrumento." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Manwal ng Quadra - 4-Slot Multi Workstation, Aux FX Rack, Master EQ at ang Limang Engine</title>
+<meta name="description" content="Ang opisyal na manwal ng Quadra: pag-install (VST3 / AU / Standalone), 4-slot Multi workstation (MIXER, FX, STACK), 3 modular Aux FX rack, 10-band Master Graphic EQ na may FFT RTA, Out A-D multi-out, ang shared Sound Library, at isang kabanata para sa bawat isa sa limang engine." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-tl.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Quadra home</a>
       <a href="manual.html" data-i18n="nav.manual">Manwal</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Pag-install</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding at Guided Tour</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Instrument Switcher at DAW Automation</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4-Slot Multi Workstation, Aux FX at Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Shared Sound Library at Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4-Part SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 Tonewheel Organ</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM Synth</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">7-stop guided tour</h3>
   <p data-i18n="ch2.tour.b">Sa dulo ng onboarding (o kahit kailan sa pamamagitan ng Tour button sa footer), ipinakikilala ng isang interactive spotlight tour ang plugin. Gamitin ang arrow key o ang Back / Next button; isinasara ito ng Esc.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Stop 1: ang 5-in-1 instrument switcher bar</li>
-    <li data-i18n="ch2.tour.s2">Stop 2: ang Quadra SF2/SFZ workstation faceplate</li>
+    <li data-i18n="ch2.tour.s1">Stop 1: ang 4-slot [1][2][3][4] | [MULTI] top bar at pinag-isang SOUNDS browser</li>
+    <li data-i18n="ch2.tour.s2">Stop 2: ang Tapedeck 4-part SF2/SFZ faceplate</li>
     <li data-i18n="ch2.tour.s3">Stop 3: ang B3 tonewheel organ at Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Stop 4: ang Rhodes &amp; Wurlitzer electric piano</li>
     <li data-i18n="ch2.tour.s5">Stop 5: ang Poloshirt 6-op FM synth</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Instrument Switcher at DAW Automation</span></h2>
-  <p data-i18n="ch3.intro">Ang top bar ng editor ang nagpa-switch sa pagitan ng limang instrumento. Ang parehong switch ay naka-expose sa iyong DAW bilang Instrument parameter, kaya maa-automate mo ang pagpapalit ng engine mula sa isang track.</p>
-  <p data-i18n="ch3.switch">Maayos na pinapatay ng pagpapalit ng instrumento ang dating engine - hindi nagha-hang ang mga nota. May sari-sariling state ang bawat instrumento, at ang buong plugin state ay sina-save kasama ng iyong project.</p>
-  <p data-i18n="ch3.params">Nag-e-expose ang Quadra ng 23 host-automatable na parameter. Ang mga pangalan ng parameter sa ibaba ay ang literal na pangalang ipinapakita ng iyong DAW.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4-Slot Multi Workstation, Aux FX at Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Direktang bumubukas ang Quadra sa MULTI workspace (SOUNDS, MIXER, FX, STACK). Mag-browse ng 700+ sound mula sa limang engine sa SOUNDS at i-load ang anumang preset sa Slots 1-4 sa isang click, o lumipat diretso sa boutique faceplate ng anumang slot mula sa slim na top bar.</p>
+  <p data-i18n="ch3.switch">Sabaysabay na tumatakbo ang lahat ng apat na slot na may lock-free MIDI routing, per-slot Sust/Mod/CC filter, stuck-note protection sa mute/split change, 3 modular 4-slot Aux FX rack at isang live na 10-band Master Graphic EQ + RTA sa Out A.</p>
+  <p data-i18n="ch3.params">Direktang ini-e-expose ng Quadra sa iyong DAW ang per-slot Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), Aux 1-3 send, Aux Return/Bypass at Master control.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">Ang shared na Sound Library browser.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Dahil shared ang storage, hindi kailanman nagti-trigger ang pag-install ng Quadra katabi ng Fanfare Live ng pangalawang ~2 GB download: natatandaan ang mga pack, onboarding state at ang soundLibraryRoot folder choice sa parehong app.</p>
-  <p data-i18n="ch4.p2">Binabasa ng library browser sa loob ng Quadra SF2/SFZ engine ang parehong catalog at naka-install na pack tulad ng stage host, kabilang ang mga user patch at ang optional na vintage Roland S-Series disk browser.</p>
+  <p data-i18n="ch4.p2">Binabasa ng library browser sa loob ng Tapedeck ang parehong catalog at naka-install na pack tulad ng stage host, kabilang ang mga user patch at ang optional na vintage Roland S-Series disk browser.</p>
   <p data-i18n="ch4.p3">Shared din ang interface language, theme at UI settings (ui_settings.json), at ang 23 interface language catalog ay inilalagay sa shared i18n folder sa unang pagbukas ng editor.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Bago sa ecosystem na ito? Ang Fanfare Live ang libreng stage host kung saan nagmula ang mga instrumentong ito.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ Workstation</span></h2>
-  <p data-i18n="ch5.intro">Ang Quadra SF2/SFZ engine ay isang 4-part multi-timbral SoundFont workstation na hinango sa mga klasikong gigging rack: bumuo ng 4-layer stack, keyboard split at velocity-switched na kombinasyon nang walang third-party plugin.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4-Part SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">Ang Tapedeck ay isang 4-part multi-timbral SF2/SFZ engine na hinango sa mga klasikong gigging rack: bumuo ng 4-layer stack, keyboard split at velocity-switched na kombinasyon nang walang third-party plugin.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ workstation performance view" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: apat na part bay na may mga scope, meter at preset bar.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tapedeck 4-part SF2/SFZ performance view" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: apat na tape deck na may mga scope, meter at preset bar.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Performance view: isang 4-bay hardware rack (Part A-D) na may live scope, VU meter, preset bar, per-part volume, tune at power.</li>
-    <li data-i18n="ch5.b2">Edit view: lahat ng apat na part sa isang 2x2 grid na may draggable na ADSR envelope graph, filter cutoff/resonance at click-to-type na tuning.</li>
-    <li data-i18n="ch5.b3">Non-modal key-range learn: i-click ang L: o H: sa isang part at tugtugin ang isang key para itakda ang split point; per-part velocity curve (LIN / SOFT / HARD / FIX) at sensitivity.</li>
+    <li data-i18n="ch5.b1">Performance view: isang 4-deck hardware rack (Decks A-D) na may live scope, VU meter, preset bar, per-deck volume, tune at power.</li>
+    <li data-i18n="ch5.b2">Edit view: lahat ng apat na deck sa isang 2x2 grid na may draggable na ADSR envelope graph, filter cutoff/resonance at click-to-type na tuning.</li>
+    <li data-i18n="ch5.b3">Non-modal key-range learn: i-click ang L: o H: sa isang deck at tugtugin ang isang key para itakda ang split point; per-deck velocity curve (LIN / SOFT / HARD / FIX) at sensitivity.</li>
     <li data-i18n="ch5.b4">Shared studio FX: mod FX (off / suitcase tremolo / dual-rotor Leslie 122), Juno chorus, stereo delay, LushReverb at sweepable 3-band EQ na may draggable na curve node.</li>
     <li data-i18n="ch5.b5">Built-in Sound Library browser na may libre at commercial-safe na starter pack, grouped preset picker at user patch drawer.</li>
     <li data-i18n="ch5.b6">I-drag and drop ang sarili mong .sf2 / .sfz file direkta sa faceplate.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Quadra SF2/SFZ edit view na may apat na part sa isang grid" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit view (2x2 quad grid).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Tapedeck edit view na may apat na tape deck sa isang grid" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Edit view (2x2 quad grid).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 Tonewheel Organ</span></h2>
-  <p data-i18n="ch6.intro">Imini-model ng B3 engine ang kumpletong tonewheel organ signal chain sa isang walnut at brushed-bronze na console - walang kailangang external plugin.</p>
+  <p data-i18n="ch6.intro">Imini-model ng B3 engine ang kumpletong tonewheel organ signal chain sa isang walnut at brushed-bronze na console - kasama ang mga tuned preset tulad ng Crowded Home, Basic Ballad at Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 tonewheel organ console" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: mga drawbar, scanner at dual-rotor Leslie control.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">91-tonewheel generator na may authentic gear ratio, key click, generator crosstalk (LEAK) at klasikong harmonic percussion.</li>
+    <li data-i18n="ch6.b1">91-tonewheel generator na may authentic gear ratio, key click, generator crosstalk (LEAK), +12 upper-manual default at klasikong harmonic percussion.</li>
     <li data-i18n="ch6.b2">LC scanner vibrato / chorus (V1-V3, C1-C3) na may warble depth control.</li>
-    <li data-i18n="ch6.b3">AO-28 tube preamp na may drive, tone at swell expression (CC 11).</li>
-    <li data-i18n="ch6.b4">Dual asynchronous Leslie 122 / 147 / 760 cabinet, bukas o sarado, na may slow / fast rocker at brake.</li>
+    <li data-i18n="ch6.b3">4 mapipiling 4x-oversampled ADAA tube overdrive circuit (122 Tube, 147 Grind, Lord Stack, Warm Iron), full-sweep Tone na may upper-mid presence bite at swell expression (CC 11).</li>
+    <li data-i18n="ch6.b4">Leslie 122 / 147 / 760 cabinet (Open o Closed back) na may 360-degree na umiikot na room reflection, slow/fast rocker at brake.</li>
     <li data-i18n="ch6.b5">Optional na baligtad na registration key (P-KEYS) na ginagawang programmable drawbar registration ang pinakamababang octave.</li>
     <li data-i18n="ch6.b6">Onboard studio FX: voicing curve, wood room reverb, 3-band EQ, compression at ping-pong delay.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Bumalik sa itaas</a>
     <a href="index.html" data-i18n="m.foot.home">Quadra home page</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Bahagi ng Fanfare Live - ang libreng stage host</span></a>
     <span data-i18n="m.foot.license">Ang Quadra ay libre at open-source na software sa ilalim ng GNU GPL v3. Ang mga kabanata ng instrumento ay inangkop mula sa manwal ng Fanfare Live.</span>
   </div>
 </footer>

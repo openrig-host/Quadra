@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Manual Quadra - Instalasi, Onboarding, Otomasi, dan Kelima Instrumen</title>
-<meta name="description" content="Manual resmi Quadra: instalasi (VST3 / AU / Standalone), onboarding pertama kali dan tur berpemandu, sakelar instrumen dan semua 23 parameter otomasi DAW, Sound Library bersama, serta satu bab untuk masing-masing dari kelima instrumen." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Manual Quadra - Workstation Multi 4-Slot, Rak Aux FX, Master EQ, dan Kelima Mesin</title>
+<meta name="description" content="Manual resmi Quadra: instalasi (VST3 / AU / Standalone), workstation Multi 4-slot (MIXER, FX, STACK), 3 rak Aux FX modular, Master Graphic EQ 10-band dengan FFT RTA, multi-out Out A-D, Sound Library bersama, serta satu bab untuk masing-masing dari kelima mesin." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-id.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Beranda Quadra</a>
       <a href="manual.html" data-i18n="nav.manual">Panduan</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Instalasi</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding &amp; Tur Berpemandu</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Sakelar Instrumen &amp; Otomasi DAW</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Workstation Multi 4-Slot, Aux FX &amp; Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Sound Library Bersama &amp; Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Workstation Quadra SF2/SFZ</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (SF2/SFZ 4-Part)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. Organ Tonewheel B3</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Piano Elektrik</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Synth Poloshirt FM</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">Tur berpemandu 7-stop</h3>
   <p data-i18n="ch2.tour.b">Di akhir onboarding (atau kapan saja melalui tombol Tour di footer), tur spotlight interaktif memperkenalkan plugin ini. Gunakan tombol panah atau tombol Back / Next; Esc menutupnya.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Stop 1: bilah sakelar instrumen 5-in-1</li>
-    <li data-i18n="ch2.tour.s2">Stop 2: faceplate workstation Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s1">Stop 1: bilah atas 4-slot [1][2][3][4] | [MULTI] &amp; peramban SOUNDS terpadu</li>
+    <li data-i18n="ch2.tour.s2">Stop 2: faceplate Tapedeck SF2/SFZ 4-part</li>
     <li data-i18n="ch2.tour.s3">Stop 3: organ tonewheel B3 dan Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Stop 4: piano elektrik Rhodes &amp; Wurlitzer</li>
     <li data-i18n="ch2.tour.s5">Stop 5: synth FM 6-op Poloshirt</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Sakelar Instrumen &amp; Otomasi DAW</span></h2>
-  <p data-i18n="ch3.intro">Bilah atas editor beralih di antara kelima instrumen. Sakelar yang sama terekspos ke DAW Anda sebagai parameter Instrument, sehingga Anda dapat mengotomasi pergantian mesin dari sebuah track.</p>
-  <p data-i18n="ch3.switch">Beralih instrumen membungkam mesin sebelumnya dengan bersih - not tidak pernah menggantung. Setiap instrumen menyimpan statusnya sendiri, dan seluruh status plugin disimpan bersama proyek Anda.</p>
-  <p data-i18n="ch3.params">Quadra mengekspos 23 parameter yang dapat diotomasi host. Nama parameter di bawah adalah nama literal yang ditampilkan DAW Anda.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Workstation Multi 4-Slot, Aux FX &amp; Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Quadra langsung membuka ruang kerja MULTI (SOUNDS, MIXER, FX, STACK). Jelajahi 700+ suara di kelima mesin dalam SOUNDS dan muat preset apa pun ke Slot 1-4 dalam satu klik, atau beralih langsung ke faceplate boutique slot mana pun dari bilah atas yang ramping.</p>
+  <p data-i18n="ch3.switch">Keempat slot berjalan simultan dengan routing MIDI lock-free, filter Sust/Mod/CC per-slot, perlindungan not macet saat perubahan mute/split, 3 rak Aux FX modular 4-slot, dan Master Graphic EQ 10-band + RTA langsung pada Out A.</p>
+  <p data-i18n="ch3.params">Quadra mengekspos kontrol Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), send Aux 1-3, Aux Return/Bypass, dan Master per-slot langsung ke DAW Anda.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">Peramban Sound Library bersama.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Karena penyimpanan dibagikan, menginstal Quadra di samping Fanfare Live tidak pernah memicu unduhan ~2 GB kedua: paket, status onboarding, dan pilihan folder soundLibraryRoot semuanya diingat di kedua aplikasi.</p>
-  <p data-i18n="ch4.p2">Peramban pustaka di dalam mesin Quadra SF2/SFZ membaca katalog dan paket terpasang yang sama dengan stage host, termasuk patch pengguna dan peramban disk Roland S-Series vintage opsional.</p>
+  <p data-i18n="ch4.p2">Peramban pustaka di dalam Tapedeck membaca katalog dan paket terpasang yang sama dengan stage host, termasuk patch pengguna dan peramban disk Roland S-Series vintage opsional.</p>
   <p data-i18n="ch4.p3">Bahasa antarmuka, tema, dan pengaturan UI juga dibagikan (ui_settings.json), dan katalog 23 bahasa antarmuka ditanamkan ke folder i18n bersama saat editor pertama dibuka.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Baru di ekosistem ini? Fanfare Live adalah stage host gratis tempat instrumen ini berasal.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Workstation Quadra SF2/SFZ</span></h2>
-  <p data-i18n="ch5.intro">Mesin Quadra SF2/SFZ adalah workstation SoundFont multi-timbral 4-part yang terinspirasi rak gigging klasik: bangun tumpukan 4-layer, split keyboard, dan kombinasi yang beralih via velocity tanpa plugin pihak ketiga.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (SF2/SFZ 4-Part)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck adalah mesin SF2/SFZ multi-timbral 4-part yang terinspirasi rak gigging klasik: bangun tumpukan 4-layer, split keyboard, dan kombinasi yang beralih via velocity tanpa plugin pihak ketiga.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Tampilan performance workstation Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: empat bay part dengan scope, meter, dan bilah preset.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tampilan performance Tapedeck SF2/SFZ 4-part" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: empat deck tape dengan scope, meter, dan bilah preset.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Tampilan performance: rak perangkat keras 4-bay (Part A-D) dengan scope langsung, meter VU, bilah preset, volume, tune, dan daya per-part.</li>
-    <li data-i18n="ch5.b2">Tampilan edit: keempat part dalam kisi 2x2 dengan grafik envelope ADSR yang dapat diseret, cutoff/resonansi filter, dan tuning klik-untuk-ketik.</li>
-    <li data-i18n="ch5.b3">Learn rentang kunci non-modal: klik L: atau H: pada sebuah part lalu mainkan tuts untuk menetapkan titik split; kurva velocity per-part (LIN / SOFT / HARD / FIX) dan sensitivitas.</li>
+    <li data-i18n="ch5.b1">Tampilan performance: rak perangkat keras 4-deck (Deck A-D) dengan scope langsung, meter VU, bilah preset, volume, tune, dan daya per-deck.</li>
+    <li data-i18n="ch5.b2">Tampilan edit: keempat deck dalam kisi 2x2 dengan grafik envelope ADSR yang dapat diseret, cutoff/resonansi filter, dan tuning klik-untuk-ketik.</li>
+    <li data-i18n="ch5.b3">Learn rentang tuts non-modal: klik L: atau H: pada sebuah deck lalu mainkan tuts untuk menetapkan titik split; kurva velocity per-deck (LIN / SOFT / HARD / FIX) dan sensitivitas.</li>
     <li data-i18n="ch5.b4">FX studio bersama: mod FX (off / tremolo suitcase / Leslie 122 dual-rotor), chorus Juno, delay stereo, LushReverb, dan EQ 3-band sweepable dengan simpul kurva yang dapat diseret.</li>
     <li data-i18n="ch5.b5">Peramban Sound Library bawaan dengan paket starter gratis yang aman komersial, pemilih preset terkelompok, dan laci patch pengguna.</li>
     <li data-i18n="ch5.b6">Seret dan lepas file .sf2 / .sfz Anda sendiri langsung ke faceplate.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Tampilan edit Quadra SF2/SFZ dengan empat part dalam kisi" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Tampilan edit (kisi quad 2x2).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Tampilan edit Tapedeck dengan empat deck tape dalam kisi" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Tampilan edit (kisi quad 2x2).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Organ Tonewheel B3</span></h2>
-  <p data-i18n="ch6.intro">Mesin B3 memodelkan rantai sinyal organ tonewheel lengkap dalam konsol walnut dan perunggu disikat - tanpa plugin eksternal.</p>
+  <p data-i18n="ch6.intro">Mesin B3 memodelkan rantai sinyal organ tonewheel lengkap dalam konsol walnut dan perunggu disikat - dikirim dengan preset yang sudah di-tune termasuk Crowded Home, Basic Ballad, dan Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="Konsol organ tonewheel B3" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: drawbar, scanner, dan kontrol Leslie dual-rotor.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">Generator 91-tonewheel dengan rasio gear autentik, key click, crosstalk generator (LEAK), dan perkusi harmonik klasik.</li>
+    <li data-i18n="ch6.b1">Generator 91-tonewheel dengan rasio gear autentik, key click, crosstalk generator (LEAK), default +12 upper-manual, dan perkusi harmonik klasik.</li>
     <li data-i18n="ch6.b2">Vibrato / chorus scanner LC (V1-V3, C1-C3) dengan kontrol kedalaman warble.</li>
-    <li data-i18n="ch6.b3">Preamp tabung AO-28 dengan drive, tone, dan ekspresi swell (CC 11).</li>
-    <li data-i18n="ch6.b4">Kabinet Leslie 122 / 147 / 760 asinkron ganda, terbuka atau tertutup, dengan rocker slow / fast dan brake.</li>
+    <li data-i18n="ch6.b3">4 sirkuit overdrive tabung ADAA oversample 4x yang dapat dipilih (122 Tube, 147 Grind, Lord Stack, Warm Iron), Tone full-sweep dengan gigitan presence upper-mid, dan ekspresi swell (CC 11).</li>
+    <li data-i18n="ch6.b4">Kabinet Leslie 122 / 147 / 760 (belakang Open atau Closed) dengan refleksi ruangan berputar 360 derajat, rocker slow/fast, dan brake.</li>
     <li data-i18n="ch6.b5">Tuts registrasi terbalik opsional (P-KEYS) yang mengubah oktaf terbawah menjadi registrasi drawbar yang dapat diprogram.</li>
     <li data-i18n="ch6.b6">FX studio onboard: kurva voicing, reverb wood room, EQ 3-band, kompresi, dan delay ping-pong.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Kembali ke atas</a>
     <a href="index.html" data-i18n="m.foot.home">Halaman beranda Quadra</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Bagian dari Fanfare Live - stage host gratis</span></a>
     <span data-i18n="m.foot.license">Quadra adalah perangkat lunak gratis open-source di bawah GNU GPL v3. Bab instrumen diadaptasi dari manual Fanfare Live.</span>
   </div>
 </footer>

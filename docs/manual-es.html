@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Manual de Quadra - Instalación, onboarding, automatización y los cinco instrumentos</title>
-<meta name="description" content="El manual oficial de Quadra: instalación (VST3 / AU / Standalone), onboarding de primera ejecución y visita guiada, el selector de instrumentos y los 23 parámetros de automatización del DAW, la biblioteca de sonido compartida y un capítulo para cada uno de los cinco instrumentos." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Manual de Quadra - Estación de trabajo Multi de 4 slots, racks Aux FX, Master EQ y los cinco motores</title>
+<meta name="description" content="El manual oficial de Quadra: instalación (VST3 / AU / Standalone), estación de trabajo Multi de 4 slots (MIXER, FX, STACK), 3 racks modulares Aux FX, Master Graphic EQ de 10 bandas con FFT RTA, multi-out Out A-D, la biblioteca de sonido compartida y un capítulo para cada uno de los cinco motores." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-es.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Inicio de Quadra</a>
       <a href="manual.html" data-i18n="nav.manual">Manual</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Instalación</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding y visita guiada</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Selector de instrumentos y automatización del DAW</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Estación de trabajo Multi de 4 slots, Aux FX y Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Biblioteca de sonido compartida y Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Estación de trabajo Quadra SF2/SFZ</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (SF2/SFZ de 4 partes)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. Órgano de ruedas fónicas B3</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Sintetizador Poloshirt FM</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">Visita guiada de 7 paradas</h3>
   <p data-i18n="ch2.tour.b">Al final del onboarding (o en cualquier momento mediante el botón Tour del pie de página), una visita interactiva con resaltado presenta el plugin. Usa las teclas de flecha o los botones Back / Next; Esc la cierra.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Parada 1: la barra selectora de instrumentos 5 en 1</li>
-    <li data-i18n="ch2.tour.s2">Parada 2: el panel frontal de la estación de trabajo Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s1">Parada 1: la barra superior de 4 slots [1][2][3][4] | [MULTI] y el navegador SOUNDS unificado</li>
+    <li data-i18n="ch2.tour.s2">Parada 2: el panel frontal del Tapedeck (SF2/SFZ de 4 partes)</li>
     <li data-i18n="ch2.tour.s3">Parada 3: el órgano de ruedas fónicas B3 y el Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Parada 4: el piano eléctrico Rhodes y Wurlitzer</li>
     <li data-i18n="ch2.tour.s5">Parada 5: el sintetizador FM de 6 operadores Poloshirt</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Selector de instrumentos y automatización del DAW</span></h2>
-  <p data-i18n="ch3.intro">La barra superior del editor cambia entre los cinco instrumentos. El mismo selector se expone a tu DAW como el parámetro Instrument, así que puedes automatizar los cambios de motor desde una pista.</p>
-  <p data-i18n="ch3.switch">Cambiar de instrumento silencia limpiamente el motor anterior - las notas nunca quedan colgadas. Cada instrumento conserva su propio estado, y todo el estado del plugin se guarda con tu proyecto.</p>
-  <p data-i18n="ch3.params">Quadra expone 23 parámetros automatizables por el host. Los nombres de parámetro de abajo son los nombres literales que muestra tu DAW.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Estación de trabajo Multi de 4 slots, Aux FX y Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Quadra abre directamente en el espacio de trabajo MULTI (SOUNDS, MIXER, FX, STACK). Explora 700+ sonidos de los cinco motores en SOUNDS y carga cualquier preset en los slots 1-4 con un clic, o salta directamente al panel frontal boutique de cualquier slot desde la delgada barra superior.</p>
+  <p data-i18n="ch3.switch">Los cuatro slots funcionan a la vez con enrutamiento MIDI sin bloqueos, filtros Sust/Mod/CC por slot, protección contra notas colgadas en los cambios de mute/división, 3 racks modulares Aux FX de 4 slots y un Master Graphic EQ de 10 bandas + RTA en vivo sobre Out A.</p>
+  <p data-i18n="ch3.params">Quadra expone directamente a tu DAW los siguientes controles por slot: Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), envíos Aux 1-3, Aux Return/Bypass y Master.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">El navegador de la biblioteca de sonido compartida.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Como el almacenamiento se comparte, instalar Quadra junto a Fanfare Live nunca provoca una segunda descarga de ~2 GB: los packs, el estado del onboarding y la elección de carpeta soundLibraryRoot se recuerdan en ambas apps.</p>
-  <p data-i18n="ch4.p2">El navegador de biblioteca dentro del motor Quadra SF2/SFZ lee el mismo catálogo y los mismos packs instalados que el host de escenario, incluidos los patches de usuario y el navegador opcional de discos vintage Roland S-Series.</p>
+  <p data-i18n="ch4.p2">El navegador de biblioteca dentro de Tapedeck lee el mismo catálogo y los mismos packs instalados que el host de escenario, incluidos los patches de usuario y el navegador opcional de discos vintage Roland S-Series.</p>
   <p data-i18n="ch4.p3">El idioma de interfaz, el tema y los ajustes de UI también se comparten (ui_settings.json), y los 23 catálogos de idiomas de interfaz se copian en la carpeta i18n compartida la primera vez que se abre el editor.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">¿Nuevo en el ecosistema? Fanfare Live es el host de escenario gratuito del que provienen estos instrumentos.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Estación de trabajo Quadra SF2/SFZ</span></h2>
-  <p data-i18n="ch5.intro">El motor Quadra SF2/SFZ es una estación de trabajo SoundFont multitímbrica de 4 partes inspirada en los racks clásicos de bolo: crea pilas de 4 capas, divisiones de teclado y combinaciones conmutadas por velocidad sin ningún plugin de terceros.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (SF2/SFZ de 4 partes)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck es un motor SF2/SFZ multitímbrico de 4 partes inspirado en los racks clásicos de bolo: crea pilas de 4 capas, divisiones de teclado y combinaciones conmutadas por velocidad sin ningún plugin de terceros.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Vista performance de la estación de trabajo Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: cuatro bahías de parte con osciloscopios, medidores y barras de preset.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Vista performance del Tapedeck SF2/SFZ de 4 partes" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: cuatro decks con osciloscopios, medidores y barras de preset.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Vista Performance: un rack de hardware de 4 bahías (Partes A-D) con osciloscopios en vivo, VU metros, barras de preset, volumen, afinación y encendido por parte.</li>
-    <li data-i18n="ch5.b2">Vista Edit: las cuatro partes en una rejilla 2x2 con gráficos de envolvente ADSR arrastrables, cutoff/resonancia de filtro y afinación de clic para escribir.</li>
-    <li data-i18n="ch5.b3">Aprendizaje de rango de teclas no modal: haz clic en L: o H: en una parte y toca una tecla para fijar los puntos de división; curva de velocidad por parte (LIN / SOFT / HARD / FIX) y sensibilidad.</li>
+    <li data-i18n="ch5.b1">Vista Performance: un rack de hardware de 4 decks (Decks A-D) con osciloscopios en vivo, VU metros, barras de preset y volumen, afinación y encendido por deck.</li>
+    <li data-i18n="ch5.b2">Vista Edit: los cuatro decks en una rejilla 2x2 con gráficos de envolvente ADSR arrastrables, cutoff/resonancia de filtro y afinación de clic para escribir.</li>
+    <li data-i18n="ch5.b3">Aprendizaje de rango de teclas no modal: haz clic en L: o H: en un deck y toca una tecla para fijar los puntos de división; curva de velocidad (LIN / SOFT / HARD / FIX) y sensibilidad por deck.</li>
     <li data-i18n="ch5.b4">FX de estudio compartidos: Mod FX (off / suitcase tremolo / dual-rotor Leslie 122), chorus Juno, delay estéreo, LushReverb y un EQ de 3 bandas con barrido con nodos de curva arrastrables.</li>
     <li data-i18n="ch5.b5">Navegador de biblioteca de sonido integrado con los packs iniciales gratuitos y seguros para uso comercial, selector de presets agrupado y cajón de patches de usuario.</li>
     <li data-i18n="ch5.b6">Arrastra y suelta tus propios archivos .sf2 / .sfz directamente sobre el panel frontal.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Vista Edit de Quadra SF2/SFZ con cuatro partes en una rejilla" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Vista Edit (rejilla Quad 2x2).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Vista Edit de Tapedeck con cuatro decks en una rejilla" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Vista Edit (rejilla quad 2x2).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Órgano de ruedas fónicas B3</span></h2>
-  <p data-i18n="ch6.intro">El motor B3 modela una cadena de señal completa de órgano de ruedas fónicas en una consola de nogal y bronce cepillado - no requiere plugins externos.</p>
+  <p data-i18n="ch6.intro">El motor B3 modela una cadena de señal completa de órgano de ruedas fónicas en una consola de nogal y bronce cepillado - con presets ajustados de fábrica, incluidos Crowded Home, Basic Ballad y Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="Consola de órgano de ruedas fónicas B3" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: tiradores, escáner y controles del Leslie de doble rotor.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">Generador de 91 ruedas fónicas con relaciones de engranaje auténticas, key click, diafonía del generador (LEAK) y percusión armónica clásica.</li>
+    <li data-i18n="ch6.b1">Generador de 91 ruedas fónicas con relaciones de engranaje auténticas, key click, diafonía del generador (LEAK), valor +12 predeterminado en el manual superior y percusión armónica clásica.</li>
     <li data-i18n="ch6.b2">Vibrato / chorus de escáner LC (V1-V3, C1-C3) con control de profundidad de warble.</li>
-    <li data-i18n="ch6.b3">Preamplificador de válvulas AO-28 con drive, tono y expresión swell (CC 11).</li>
-    <li data-i18n="ch6.b4">Gabinetes Leslie 122 / 147 / 760 dobles asíncronos, abiertos o cerrados, con balancín lento / rápido y freno.</li>
+    <li data-i18n="ch6.b3">4 circuitos de overdrive de válvulas ADAA seleccionables con sobremuestreo 4x (122 Tube, 147 Grind, Lord Stack, Warm Iron), Tone de recorrido completo con mordida de presencia en los medios altos y expresión swell (CC 11).</li>
+    <li data-i18n="ch6.b4">Gabinetes Leslie 122 / 147 / 760 (trasera Open o Closed) con reflejos de sala giratorios de 360 grados, balancín slow/fast y freno.</li>
     <li data-i18n="ch6.b5">Teclas de registro invertidas opcionales (P-KEYS) que convierten la octava inferior en registros de tiradores programables.</li>
     <li data-i18n="ch6.b6">FX de estudio integrados: curva de voicing, reverb de sala de madera, EQ de 3 bandas, compresión y delay ping-pong.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Volver arriba</a>
     <a href="index.html" data-i18n="m.foot.home">Página de inicio de Quadra</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Parte de Fanfare Live - el host de escenario gratuito</span></a>
     <span data-i18n="m.foot.license">Quadra es software libre de código abierto bajo la GNU GPL v3. Capítulos de instrumentos adaptados del manual de Fanfare Live.</span>
   </div>
 </footer>

@@ -102,12 +102,49 @@ header.site .wrap {
 
 .brand {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: 0.04em;
   color: var(--text);
+}
+
+.brand-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.hero-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 10px;
+}
+
+.hero-logo {
+  width: 68px;
+  height: 68px;
+  border-radius: 14px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.fanfare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fanfare-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  object-fit: contain;
+  vertical-align: middle;
 }
 
 .brand:hover { text-decoration: none; color: var(--text); }

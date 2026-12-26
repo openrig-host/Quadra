@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Quadra kézikönyv - Telepítés, onboarding, automatizálás és az öt hangszer</title>
-<meta name="description" content="A hivatalos Quadra kézikönyv: telepítés (VST3 / AU / Standalone), első indításkori onboarding és a vezetett túra, a hangszer-váltó és mind a 23 DAW-automatizálási paraméter, a megosztott Sound Library, valamint egy fejezet mind az öt hangszerhez." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Quadra kézikönyv - 4 slotos multi munkaállomás, Aux FX rackek, Master EQ és az öt motor</title>
+<meta name="description" content="A hivatalos Quadra kézikönyv: telepítés (VST3 / AU / Standalone), 4 slotos Multi munkaállomás (MIXER, FX, STACK), 3 moduláris Aux FX rack, FFT RTA-val ellátott 10 sávos Master Graphic EQ, Out A-D multi-out, a megosztott Sound Library, valamint egy fejezet mind az öt motorhoz." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-hu.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Quadra főoldal</a>
       <a href="manual.html" data-i18n="nav.manual">Kézikönyv</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Telepítés</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding és vezetett túra</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Hangszer-váltó és DAW-automatizálás</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4 slotos multi munkaállomás, Aux FX és Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Megosztott Sound Library és Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ munkaállomás</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4 részes SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. B3 tonewheel-orgona</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM szintetizátor</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">7 állomásos vezetett túra</h3>
   <p data-i18n="ch2.tour.b">Az onboarding végén (vagy bármikor a lábléc Tour gombjával) egy interaktív spotlight túra bemutatja a plugint. Használd a nyílbillentyűket vagy a Vissza / Tovább gombokat; az Esc bezárja.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">1. állomás: az 5-in-1 hangszer-váltósáv</li>
-    <li data-i18n="ch2.tour.s2">2. állomás: a Quadra SF2/SFZ munkaállomás előlapja</li>
+    <li data-i18n="ch2.tour.s1">1. állomás: a 4 slotos [1][2][3][4] | [MULTI] felső sáv és az egységes SOUNDS böngésző</li>
+    <li data-i18n="ch2.tour.s2">2. állomás: a Tapedeck 4 részes SF2/SFZ előlapja</li>
     <li data-i18n="ch2.tour.s3">3. állomás: a B3 tonewheel-orgona és a Leslie 122</li>
     <li data-i18n="ch2.tour.s4">4. állomás: a Rhodes &amp; Wurlitzer elektromos zongora</li>
     <li data-i18n="ch2.tour.s5">5. állomás: a Poloshirt 6-op FM szintetizátor</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Hangszer-váltó és DAW-automatizálás</span></h2>
-  <p data-i18n="ch3.intro">A szerkesztő felső sávja vált az öt hangszer között. Ugyanez a váltó a DAW-d felé az Instrument paraméterként érhető el, így egy sávból automatizálhatod a motorváltásokat.</p>
-  <p data-i18n="ch3.switch">A hangszer-váltás tisztán elnémítja az előző motort - a hangok sosem ragadnak be. Minden hangszer megőrzi a saját állapotát, és a teljes plugin-állapot a projekteddel együtt mentődik.</p>
-  <p data-i18n="ch3.params">A Quadra 23 hoszt által automatizálható paramétert kínál. Az alábbi paraméternevek a szó szerinti nevek, amiket a DAW-d mutat.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4 slotos multi munkaállomás, Aux FX és Master EQ</span></h2>
+  <p data-i18n="ch3.intro">A Quadra közvetlenül a MULTI munkaterületre (SOUNDS, MIXER, FX, STACK) nyílik. Böngéssz a 700+ hang között mind az öt motornál a SOUNDS-ban, és tölts be bármely presetet egyetlen kattintással az 1-4 slotokba, vagy válts rögtön bármelyik slot boutique előlapjára a felső sávról.</p>
+  <p data-i18n="ch3.switch">Mind a négy slot egyszerre fut lock-free MIDI-útválasztással, slotonkénti Sust/Mod/CC szűrőkkel, beragadt hangok elleni védelemmel némítás/split váltáskor, 3 moduláris 4 slotos Aux FX rackkel és élő 10 sávos Master Graphic EQ + RTA-val az Out A-n.</p>
+  <p data-i18n="ch3.params">A Quadra a slotonkénti Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D) paramétereket, az Aux 1-3 sendeket, az Aux Return/Bypass és Master vezérlőket közvetlenül a DAW-d felé vezeti ki.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">A megosztott Sound Library böngésző.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Mivel a tárhely megosztott, a Quadra Fanfare Live mellé telepítése sosem indít el egy második ~2 GB-os letöltést: a csomagok, az onboarding állapot és a soundLibraryRoot mappa választása mindkét alkalmazásban megjegyzésre kerül.</p>
-  <p data-i18n="ch4.p2">A Quadra SF2/SFZ motoron belüli könyvtár-böngésző ugyanazt a katalógust és telepített csomagokat olvassa, mint a stage hoszt, beleértve a felhasználói patcheket és az opcionális vintage Roland S-Series lemez-böngészőt.</p>
+  <p data-i18n="ch4.p2">A Tapedeck belsejében lévő könyvtár-böngésző ugyanazt a katalógust és telepített csomagokat olvassa, mint a stage hoszt, beleértve a felhasználói patcheket és az opcionális vintage Roland S-Series lemez-böngészőt.</p>
   <p data-i18n="ch4.p3">A felület nyelve, a téma és a UI beállítások is megosztottak (ui_settings.json), és a 23 felületnyelv-katalógus az első szerkesztő-megnyitáskor a megosztott i18n mappába kerül.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Új vagy az ökoszisztémában? A Fanfare Live az ingyenes stage hoszt, amiből ezek a hangszerek származnak.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ munkaállomás</span></h2>
-  <p data-i18n="ch5.intro">A Quadra SF2/SFZ motor egy 4 részes multi-timbrális SoundFont munkaállomás, klasszikus koncertező rackek ihlette: építs 4 rétegű stack-eket, billentyűzet-spliteket és sebességváltós kombinációkat harmadik fél pluginje nélkül.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4 részes SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">A Tapedeck egy 4 részes multi-timbrális SF2/SFZ motor, klasszikus koncertező rackek ihlette: építs 4 rétegű stack-eket, billentyűzet-spliteket és sebességváltós kombinációkat harmadik fél pluginje nélkül.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ munkaállomás performance nézet" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: négy rész-rekesz scope-okkal, mérőkkel és preset-sávokkal.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tapedeck 4 részes SF2/SFZ performance nézet" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: négy tape deck scope-okkal, mérőkkel és preset-sávokkal.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Performance nézet: egy 4 rekeszes hardver-rack (A-D részek) élő scope-okkal, VU-mérőkkel, preset-sávokkal és részenkénti hangerővel, hangolással és tápkapcsolóval.</li>
-    <li data-i18n="ch5.b2">Edit nézet: mind a négy rész egy 2x2 rácsban húzható ADSR burkológörbe-grafikonokkal, szűrő cutoff/rezonanciával és kattintással gépelhető hangolással.</li>
-    <li data-i18n="ch5.b3">Nem modális billentyűtartomány-tanulás: kattints az L: vagy H: elemre egy résznél, és játssz le egy billentyűt a splitpontok beállításához; részenkénti sebességgörbe (LIN / SOFT / HARD / FIX) és érzékenység.</li>
+    <li data-i18n="ch5.b1">Performance nézet: egy 4 deckes hardver-rack (A-D deckek) élő scope-okkal, VU-mérőkkel, preset-sávokkal és deckenkénti hangerővel, hangolással és tápkapcsolóval.</li>
+    <li data-i18n="ch5.b2">Edit nézet: mind a négy deck egy 2x2 rácsban húzható ADSR burkológörbe-grafikonokkal, szűrő cutoff/rezonanciával és kattintással gépelhető hangolással.</li>
+    <li data-i18n="ch5.b3">Nem modális billentyűtartomány-tanulás: kattints az L: vagy H: elemre egy decknél, és játssz le egy billentyűt a splitpontok beállításához; deckenkénti sebességgörbe (LIN / SOFT / HARD / FIX) és érzékenység.</li>
     <li data-i18n="ch5.b4">Közös stúdió FX: mod FX (OFF / suitcase tremolo / dual-rotor Leslie 122), Juno chorus, sztereó delay, LushReverb és egy söpörhető 3 sávos EQ húzható görbepontokkal.</li>
     <li data-i18n="ch5.b5">Beépített Sound Library böngésző az ingyenes, kereskedelmileg biztonságos starter csomagokkal, csoportosított preset-választóval és felhasználói patch fiókkal.</li>
     <li data-i18n="ch5.b6">Húzd a saját .sf2 / .sfz fájljaidat közvetlenül az előlapra.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Quadra SF2/SFZ edit nézet négy résszel rácsban" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit nézet (2x2 rács).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Tapedeck edit nézet négy tape dekkel rácsban" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Edit nézet (2x2 négyes rács).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3 tonewheel-orgona</span></h2>
-  <p data-i18n="ch6.intro">A B3 motor egy teljes tonewheel-orgona jelláncot modellez diófa-erezetű, csiszolt bronz konzolban - külső pluginok nélkül.</p>
+  <p data-i18n="ch6.intro">A B3 motor egy teljes tonewheel-orgona jelláncot modellez diófa-erezetű, csiszolt bronz konzolban - behangolt presetekkel érkezik, köztük a Crowded Home, Basic Ballad és Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="B3 tonewheel-orgona konzol" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: drawbarok, szkenner és dupla rotoros Leslie-vezérlők.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">91-tonewheel generátor hiteles fogaskerék-áttételekkel, key clickkel, generátor-áthallással (LEAK) és klasszikus harmonikus perkusszióval.</li>
+    <li data-i18n="ch6.b1">91-tonewheel generátor hiteles fogaskerék-áttételekkel, key clickkel, generátor-áthallással (LEAK), +12-es felső manuál alapértelmezéssel és klasszikus harmonikus perkusszióval.</li>
     <li data-i18n="ch6.b2">LC szkenner vibrato / chorus (V1-V3, C1-C3) lebegés-mélység vezérléssel.</li>
-    <li data-i18n="ch6.b3">AO-28 csöves előerősítő drive-bal, tone-nal és swell-expresszióval (CC 11).</li>
-    <li data-i18n="ch6.b4">Dupla aszinkron Leslie 122 / 147 / 760 kabinetek, nyitva vagy zárva, lassú / gyors billenőkapcsolóval és fékkel.</li>
+    <li data-i18n="ch6.b3">4 választható 4x túlmintavételezésű ADAA csöves overdrive áramkör (122 Tube, 147 Grind, Lord Stack, Warm Iron), felső-közép tartományban harapós, teljes sweep-ű Tone és swell-expresszió (CC 11).</li>
+    <li data-i18n="ch6.b4">Leslie 122 / 147 / 760 kabinetek (nyitott vagy zárt hátlappal) 360 fokos forgó szobai visszaverődésekkel, lassú/gyors billenőkapcsolóval és fékkel.</li>
     <li data-i18n="ch6.b5">Opcionális inverz regisztrációs billentyűk (P-KEYS), amelyek az alsó oktávot programozható drawbar-regisztrációkká alakítják.</li>
     <li data-i18n="ch6.b6">Beépített stúdió FX: voicing-görbe, wood room zengető, 3 sávos EQ, kompresszió és ping-pong delay.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Vissza a tetejére</a>
     <a href="index.html" data-i18n="m.foot.home">Quadra főoldal</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">A Fanfare Live része - az ingyenes stage hoszt</span></a>
     <span data-i18n="m.foot.license">A Quadra ingyenes nyílt forráskódú szoftver a GNU GPL v3 alatt. A hangszer-fejezetek a Fanfare Live kézikönyvéből adaptálva.</span>
   </div>
 </footer>

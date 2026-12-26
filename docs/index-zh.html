@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.title">Quadra - 免费 5-in-1 乐器插件 (VST3 / AU / 独立版)</title>
-<meta name="description" content="Fanfare 出品的 Quadra 是一款面向 Windows 和 macOS 的免费、无 DRM、GPL v3 乐器插件:五款道地的精品乐器(SF2/SFZ 工作站、B3 风琴、电钢琴、6 算子 FM、虚拟模拟)集成于同一个 VST3 / AU / 独立版插件中,提供 23 个可由宿主自动化的参数、24 种界面语言和免费商用安全的 ~2 GB 音色库。" data-i18n-content="meta.desc">
+<title data-i18n="meta.title">Quadra - 免费 4 槽位多乐器工作站 (VST3 / AU / 独立版)</title>
+<meta name="description" content="Fanfare 出品的 Quadra 是一款面向 Windows 和 macOS 的免费、无 DRM、GPL v3 四槽位多乐器工作站:可将五款精品乐器(Tapedeck SF2/SFZ、B3 风琴、电钢琴、6 算子 FM、虚拟模拟)任意组合叠加或分区,并提供 3 个模块化 Aux FX 机架、10 段 Master EQ + RTA、Out A-D 多输出、24 种界面语言和免费 ~2 GB 音色库。" data-i18n-content="meta.desc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/index-zh.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/index-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/index-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="#instruments" data-i18n="nav.instruments">乐器</a>
       <a href="#features" data-i18n="nav.features">功能</a>
@@ -87,21 +87,24 @@
 
 <section class="hero">
   <span class="badge" data-i18n="hero.badge">免费 · 无 DRM · GPL v3 · Windows &amp; macOS</span>
-  <h1><span class="q">Quadra</span></h1>
-  <p class="subtitle" data-i18n="hero.title">五款乐器,一个插件。</p>
-  <p class="body" data-i18n="hero.subtitle">Quadra 将五款道地的 Fanfare 精品乐器装进同一个可直接用于 DAW 的插件——配备真正的硬件风格面板,而不是通用的旋钮阵列。</p>
-  <p class="body" data-i18n="hero.body">4 声部 SF2/SFZ 工作站、带双转子 Leslie 122 的音轮 B3 风琴、物理建模的 Rhodes 与 Wurlitzer 电钢琴、兼容 DX7 SysEx 的 6 算子 FM 合成器,以及双振荡器虚拟模拟复音合成器。免费、无 DRM、GPL v3,专为 DAW 自动化而生。</p>
+  <div class="hero-brand-row">
+    <img class="hero-logo" src="assets/img/quadra_icon.png" alt="Quadra logo">
+    <h1><span class="q">Quadra</span></h1>
+  </div>
+  <p class="subtitle" data-i18n="hero.title">四个槽位。五个引擎。一个工作站。</p>
+  <p class="body" data-i18n="hero.subtitle">Quadra 将五款道地的 Fanfare 精品乐器装进 4 槽位多音色工作站,直接打开统一的 700+ 音色浏览器、Omnisphere 风格的 MIXER、STACK 键盘分区、3 个模块化 Aux FX 机架和实时 10 段 Master Graphic EQ。</p>
+  <p class="body" data-i18n="hero.body">任意叠加或分区以下乐器的组合:Tapedeck(4 声部 SF2/SFZ)、带 4 种可选电子管驱动电路与 Leslie 122/147/760 的 91 音轮 B3 风琴、物理建模的 Rhodes 与 Wurlitzer 电钢琴、带 DX7 SysEx 的 6 算子 FM 合成器,以及双振荡器虚拟模拟复音合成器。免费、无 DRM、GPL v3,带 Out A-D 多输出与完整 DAW 状态召回。</p>
   <div class="cta-row">
     <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="hero.ctaDownload">下载 Quadra</a>
     <a class="btn" href="manual.html" data-i18n="hero.ctaManual">阅读手册</a>
   </div>
   <p class="formats" data-i18n="hero.formats">VST3 · AU (macOS) · 独立版 (ASIO / WASAPI / CoreAudio)</p>
-  <p class="paramnote" data-i18n="hero.paramNote">23 个宿主可自动化参数 · MIDI CC 桥接 · 完整 DAW 状态召回</p>
+  <p class="paramnote" data-i18n="hero.paramNote">4 个同时槽位 · 3 个模块化 Aux FX 机架 · Out A-D 多输出 · 10 段 Master EQ + RTA</p>
 </section>
 
 <section id="instruments">
-  <h2><span class="anch">01</span><span data-i18n="inst.title">五个引擎,一个切换栏</span></h2>
-  <p class="lede" data-i18n="inst.intro">顶部栏可在五款乐器之间切换——也可以从 DAW 自动化 Instrument 参数。切换时会干净地静音前一个引擎,音符绝不会悬挂。每个引擎都通过道地的 Fanfare 精品界面渲染。</p>
+  <h2><span class="anch">01</span><span data-i18n="inst.title">五个引擎,四个同时槽位</span></h2>
+  <p class="lede" data-i18n="inst.intro">直接打开统一的 SOUNDS 浏览器,把五个引擎共 700+ 预设中的任意一个一键加载到槽位 1-4。在纤薄的顶栏切换 [1][2][3][4] 与 [MULTI](SOUNDS、MIXER、FX、STACK)。</p>
 
   <div class="tabs" role="tablist">
     <button data-tab="sf2" aria-selected="true">Tapedeck</button>
@@ -114,14 +117,14 @@
   <div class="panel active" data-panel="sf2">
     <div class="inst-grid">
       <figure>
-        <img src="assets/img/quadra_perform_v2.jpg" alt="带四个声部槽位的 Quadra SF2/SFZ 工作站 Performance View" data-i18n-alt="inst.sf2.alt">
-        <figcaption data-i18n="cap.sf2">Quadra SF2/SFZ - Performance View</figcaption>
+        <img src="assets/img/quadra_perform_v2.jpg" alt="带四个磁带卡座的 Tapedeck 4 声部 SF2/SFZ 演奏视图" data-i18n-alt="inst.sf2.alt">
+        <figcaption data-i18n="cap.sf2">Tapedeck - 演奏视图</figcaption>
       </figure>
       <div>
-        <p class="tagline" data-i18n="inst.sf2.tagline">4 声部 SF2/SFZ 工作站</p>
-        <p class="desc" data-i18n="inst.sf2.desc">最多可叠加或分区四个 SoundFont 声部,每个声部独立包络、滤波与调音,另加共享 Mod FX、合唱、延迟、醇厚混响和三段 EQ。把自己的 .sf2 / .sfz 文件拖放进来,或浏览内置音色库抽屉。</p>
+        <p class="tagline" data-i18n="inst.sf2.tagline">Tapedeck:4 声部 SF2/SFZ 引擎</p>
+        <p class="desc" data-i18n="inst.sf2.desc">最多可叠加或分区四个 SoundFont 卡座,每卡座独立包络、滤波与调音,另加共享 Mod FX、合唱、延迟、Lush Reverb 与 3-Band EQ。把自己的 .sf2 / .sfz 文件拖放进来,或浏览内置音色库抽屉。</p>
         <ul class="feats">
-          <li data-i18n="inst.sf2.f1">4 个声部,支持键盘分区、力度曲线与逐声部音量 / 声像 / 静音</li>
+          <li data-i18n="inst.sf2.f1">4 个磁带卡座,支持键盘分区、力度曲线与逐卡座电平 / 声像 / 静音</li>
           <li data-i18n="inst.sf2.f2">带可拖拽包络曲线的 Performance View 与 Edit View</li>
           <li data-i18n="inst.sf2.f3">共享颤音 / Leslie 122、Juno 合唱、立体声延迟、LushReverb 与三段 EQ</li>
           <li data-i18n="inst.sf2.f4">内置库浏览器、用户音色与拖放加载</li>
@@ -144,13 +147,13 @@
         <figcaption data-i18n="cap.b3">B3 Organ - 音轮控制台</figcaption>
       </figure>
       <div>
-        <p class="tagline" data-i18n="inst.b3.tagline">音轮风琴 + 双转子 Leslie 122</p>
-        <p class="desc" data-i18n="inst.b3.desc">装在胡桃木与拉丝青铜控制台里的 91 音轮拉杆风琴:键噪、和声打击、扫描颤音/合唱、电子管过载,以及三种旋转音箱模型(122 / 147 / 760),带慢速/快速与刹车控制。</p>
+        <p class="tagline" data-i18n="inst.b3.tagline">音轮风琴 + 4 电路电子管驱动 + Leslie 122/147/760</p>
+        <p class="desc" data-i18n="inst.b3.desc">装在胡桃木与拉丝青铜控制台里的 91 音轮拉杆风琴:键噪、和声打击、扫描颤音/合唱、4 种可选的 4 倍过采样 ADAA 电子管过载电路(122 Tube、147 Grind、Lord Stack、Warm Iron),以及三种带 Open/Closed 背板的旋转音箱(122 / 147 / 760)。</p>
         <ul class="feats">
-          <li data-i18n="inst.b3.f1">9 根拉杆,带和声打击与键噪</li>
-          <li data-i18n="inst.b3.f2">带颤动深度的扫描颤音 / 合唱(V1-V3, C1-C3)</li>
-          <li data-i18n="inst.b3.f3">AO-28 电子管前级驱动与音量踏板表情</li>
-          <li data-i18n="inst.b3.f4">双异步 Leslie 122 / 147 / 760,开箱或闭箱</li>
+          <li data-i18n="inst.b3.f1">9 根拉杆,带和声打击、键噪与 +12 上手键盘默认</li>
+          <li data-i18n="inst.b3.f2">4 种可选 ADAA 电子管驱动电路(122 Tube、147 Grind、Lord Stack、Warm Iron) + 全扫频 Tone</li>
+          <li data-i18n="inst.b3.f3">扫描颤音 / 合唱(V1-V3, C1-C3)与音量踏板表情</li>
+          <li data-i18n="inst.b3.f4">带 360 度房间反射的 Leslie 122 / 147 / 760 音箱(Open 或 Closed)</li>
         </ul>
         <p class="dim" data-i18n="inst.listen">试听:</p>
         <div class="track">
@@ -171,7 +174,7 @@
       </figure>
       <div>
         <p class="tagline" data-i18n="inst.ep.tagline">Rhodes 与 Wurlitzer 物理模型</p>
-        <p class="desc" data-i18n="inst.ep.desc">两台物理建模的复古电钢琴——Room 73 琴叉与 Room 200A 簧片——带咬合声、铃音、立体声颤音、移相、合唱、Leslie、磁带延迟与复古功放驱动。无需下载任何采样即可开弹。</p>
+        <p class="desc" data-i18n="inst.ep.desc">两台物理建模的复古电钢琴（Room 73 琴叉与 Room 200A 簧片），带咬合声、铃音、立体声颤音、移相、合唱、Leslie、磁带延迟与复古功放驱动。无需下载任何采样即可开弹。</p>
         <ul class="feats">
           <li data-i18n="inst.ep.f1">Room 73 Rhodes:琴叉咬合、铃音 ping 与槌击起音</li>
           <li data-i18n="inst.ep.f2">Room 200A Wurlitzer:簧片咬合与双扬声器音色</li>
@@ -197,7 +200,7 @@
       </figure>
       <div>
         <p class="tagline" data-i18n="inst.fm.tagline">带 DX7 SysEx 的 6 算子 FM</p>
-        <p class="desc" data-i18n="inst.fm.desc">经典 FM 合成:32 种算法、五种硬件拓扑(DX7、DX21/DX100、TX81Z、双 4-op、双 6-op)、558 个分类复古出厂预设、实时算法图与 .syx 卡带导入——另加合唱、延迟与混响。</p>
+        <p class="desc" data-i18n="inst.fm.desc">经典 FM 合成:32 种算法、五种硬件拓扑(DX7、DX21/DX100、TX81Z、双 4-op、双 6-op)、558 个分类复古出厂预设、实时算法图与 .syx 卡带导入，另加合唱、延迟与混响。</p>
         <ul class="feats">
           <li data-i18n="inst.fm.f1">带可拖拽包络的 6-op / 4-op 算子卡片</li>
           <li data-i18n="inst.fm.f2">32 种算法,配实时载波/调制路由图</li>
@@ -243,23 +246,23 @@
 </section>
 
 <section id="features">
-  <h2><span class="anch">02</span><span data-i18n="feat.title">为 DAW 而生,不只是舞台</span></h2>
-  <p class="lede" data-i18n="feat.intro">Quadra 的每个部分都设计为由宿主驱动:可自动化参数、干净的引擎切换与完整状态召回。</p>
+  <h2><span class="anch">02</span><span data-i18n="feat.title">生为真正的 4 槽位多工作站</span></h2>
+  <p class="lede" data-i18n="feat.intro">现场分区、叠加音色与多音色 DAW 模板所需的一切,尽在一个无 DRM 插件中。</p>
   <div class="grid">
-    <div class="card"><h3 data-i18n="feat.p1.t">23 个宿主可自动化参数</h3><p data-i18n="feat.p1.b">Instrument 选择器、主音量、第 1-4 声部音量 / 声像 / 静音、Mod FX 深度与速率、混响与延迟混合、延迟时间与 tempo 同步、三段 EQ——全部暴露给 DAW 的自动化轨道。</p></div>
-    <div class="card"><h3 data-i18n="feat.p2.t">MIDI CC 桥接</h3><p data-i18n="feat.p2.b">硬件控制器直接映射到引擎,因此你现有的键盘与推子设备在插件内照常工作。</p></div>
-    <div class="card"><h3 data-i18n="feat.p3.t">无爆音乐器切换</h3><p data-i18n="feat.p3.b">切换引擎时前一个引擎干净静音,因此演出中途或通过自动化换乐器时音符绝不会悬挂。</p></div>
-    <div class="card"><h3 data-i18n="feat.p4.t">ASIO、WASAPI 与 CoreAudio</h3><p data-i18n="feat.p4.b">独立版程序在 Windows 上提供低延迟 ASIO 与 WASAPI,在 macOS 上提供 CoreAudio;在 DAW 内则由宿主管理音频设备。</p></div>
-    <div class="card"><h3 data-i18n="feat.p5.t">三步首次运行引导</h3><p data-i18n="feat.p5.b">语言、音频与 MIDI、免费音色库——支持 24 种界面语言,随时可从页脚 Setup 按钮重新打开。</p></div>
-    <div class="card"><h3 data-i18n="feat.p6.t">七站导览</h3><p data-i18n="feat.p6.b">交互式聚光导览带你走过切换栏、全部五块面板与页脚控件。随时可从页脚 Tour 按钮重播。</p></div>
-    <div class="card"><h3 data-i18n="feat.p7.t">完整 DAW 状态召回</h3><p data-i18n="feat.p7.b">工程会原样召回每个声部、分区、声像、效果设置与已加载的 SF2/SFZ 路径——外加全部 23 个宿主参数。</p></div>
+    <div class="card"><h3 data-i18n="feat.p1.t">4 槽位 MIXER + Out A-D 多输出</h3><p data-i18n="feat.p1.b">用校准的立体声分段 dB 电平表、逐槽位 MIDI 通道(Omni 或 1-16)、Mute/Solo、恒功率声像、Out A-D 立体声总线路由与 3 个 Aux FX 发送,混合全部四个槽位。</p></div>
+    <div class="card"><h3 data-i18n="feat.p2.t">STACK 分区 + 逐槽位 MIDI 过滤</h3><p data-i18n="feat.p2.b">在 C-2..G8 键盘标尺上拖动键区,用 Learn Low / Learn High 捕捉分区点,设置 +/-24 st 移调,并逐槽位门控 Sustain、Mod Wheel 与 CC(已分配的 B3 拉杆会自动穿透)。</p></div>
+    <div class="card"><h3 data-i18n="feat.p3.t">3 个模块化 4 槽位 Aux FX 机架</h3><p data-i18n="feat.p3.b">每个 Aux 机架最多可串联四个录音室模块(3-Band EQ、Juno Chorus、Ping-Pong Delay、Lush Reverb、Bus Comp、Tube Drive),并保存为可复用的 .quadra-fx.json 链。</p></div>
+    <div class="card"><h3 data-i18n="feat.p4.t">10 段 Master EQ + 实时 FFT RTA</h3><p data-i18n="feat.p4.b">用 Fanfare 可拖拽的 10 段 Graphic EQ(Curve Link、每段 Q、实时 RTA POST 频谱)塑造 Out A,其后是透明的 -0.3 dBFS 砖墙限幅器。</p></div>
+    <div class="card"><h3 data-i18n="feat.p5.t">ASIO、WASAPI 与 CoreAudio</h3><p data-i18n="feat.p5.b">独立版程序在 Windows 上提供低延迟 ASIO 与 WASAPI,在 macOS 上提供 CoreAudio;在 DAW 内则由宿主管理音频设备与多输出总线。</p></div>
+    <div class="card"><h3 data-i18n="feat.p6.t">右键 MIDI Learn + 24 种语言</h3><p data-i18n="feat.p6.b">右键任意拉杆或合成器旋钮即可让硬件控制器 MIDI 学习,并可从页脚实时切换内置的 24 种界面语言。</p></div>
+    <div class="card"><h3 data-i18n="feat.p7.t">完整 v2 Multi 与 DAW 状态召回</h3><p data-i18n="feat.p7.b">工程与 .quadra.json Multi 预设可召回全部 4 个槽位、分区、MIDI 过滤、Aux FX 链、10 段 Master EQ 与已加载的 Tapedeck 路径,并自动从 v1 迁移。</p></div>
     <div class="card"><h3 data-i18n="feat.p8.t">免费、无 DRM、GPL v3</h3><p data-i18n="feat.p8.b">没有许可证服务器、没有加密狗、没有试用期。Quadra 是基于 GNU GPL v3 的自由开源软件。</p></div>
   </div>
 </section>
 
 <section id="listen">
   <h2><span class="anch">03</span><span data-i18n="listen.title">试听各引擎</span></h2>
-  <p class="lede" data-i18n="listen.intro">这些演示全部由真实的 Quadra 引擎渲染——没有 mockup。按任意音轨的播放键,每次只播一首。</p>
+  <p class="lede" data-i18n="listen.intro">这些演示全部由真实的 Quadra 引擎渲染，没有 mockup。按任意音轨的播放键,每次只播一首。</p>
 
   <h3>Tapedeck</h3>
   <div class="track"><button class="play" type="button" aria-label="播放音频演示" data-i18n-aria="ui.playAria"></button><span class="name">Fanfare Grand</span><span class="eng">Tapedeck</span><audio src="assets/audio/quadra-fanfare-grand.mp3" preload="none"></audio></div>
@@ -282,20 +285,20 @@
   <div class="track"><button class="play" type="button" aria-label="播放音频演示" data-i18n-aria="ui.playAria"></button><span class="name">Jump 1984</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-jump.mp3" preload="none"></audio></div>
   <div class="track"><button class="play" type="button" aria-label="播放音频演示" data-i18n-aria="ui.playAria"></button><span class="name">Polysynth</span><span class="eng">Hairspray VA</span><audio src="assets/audio/hairspray-polysynth.mp3" preload="none"></audio></div>
 
-  <p class="dim" data-i18n="listen.note">所有演示均由实时引擎渲染——与插件内置完全相同的代码。</p>
+  <p class="dim" data-i18n="listen.note">所有演示均由实时引擎渲染，与插件内置完全相同的代码。</p>
 </section>
 
 <section id="library">
-  <h2><span class="anch">04</span><span data-i18n="lib.title">免费 ~2 GB 音色库——只需下载一次</span></h2>
+  <h2><span class="anch">04</span><span data-i18n="lib.title">免费 ~2 GB 音色库，只需下载一次</span></h2>
   <div class="callout">
-    <p data-i18n="lib.p1">Quadra SF2/SFZ 引擎自带免费商用安全采样库的内置浏览器。首次运行引导提供两个入门包,后台下载并带实时进度、SHA-256 校验、续传与取消:</p>
+    <p data-i18n="lib.p1">Tapedeck 引擎自带免费商用安全采样库的内置浏览器。首次运行引导提供两个入门包,后台下载并带实时进度、SHA-256 校验、续传与取消:</p>
     <div class="pack">
       <div class="pname">Fanfare Core v1.0</div>
-      <div class="pdesc" data-i18n="lib.pack1desc">Fanfare Core v1.0(~922 MB)——Chateau Grand 钢琴、6 层 Salamander C5、舞台键盘、风琴、GM 音色组与鼓。</div>
+      <div class="pdesc" data-i18n="lib.pack1desc">Fanfare Core v1.0(~922 MB)，包含 Chateau Grand 钢琴、6 层 Salamander C5、舞台键盘、风琴、GM 音色组与鼓。</div>
     </div>
     <div class="pack">
       <div class="pname">Fanfare Orchestra &amp; Guitars v1.0</div>
-      <div class="pdesc" data-i18n="lib.pack2desc">Fanfare Orchestra &amp; Guitars v1.0(~1.05 GB,CC0)——VSCO 2 CE 管弦乐声部、合奏与 Amped Strat 吉他。</div>
+      <div class="pdesc" data-i18n="lib.pack2desc">Fanfare Orchestra &amp; Guitars v1.0(~1.05 GB,CC0)，包含 VSCO 2 CE 管弦乐声部、合奏与 Amped Strat 吉他。</div>
     </div>
     <p data-i18n="lib.shared">存储与 Fanfare Live 共享(Windows 为 %APPDATA%\Fanfare,macOS 为 ~/Library/Application Support/Fanfare),因此如果你已在使用这个舞台宿主,音色库绝不会下载两遍。</p>
     <p data-i18n="lib.note">B3 Organ、Electric Piano、Poloshirt FM 与 Hairspray VA 无需下载即可发声。自己的 .sf2 / .sfz 文件随时可拖放导入。</p>
@@ -304,7 +307,7 @@
 
 <section id="downloads">
   <h2><span class="anch">05</span><span data-i18n="dl.title">下载 Quadra</span></h2>
-  <p class="lede" data-i18n="dl.body">Quadra 是自由开源软件(GNU GPL v3)。从 GitHub Releases 获取最新构建,或克隆仓库自行编译——插件直接编译实时的 Fanfare 引擎源码。</p>
+  <p class="lede" data-i18n="dl.body">Quadra 是自由开源软件(GNU GPL v3)。从 GitHub Releases 获取最新构建,或克隆仓库自行编译，插件直接编译实时的 Fanfare 引擎源码。</p>
   <div class="cta-row">
     <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="dl.releases">发布版与安装包</a>
     <a class="btn" href="https://github.com/openrig-host/Quadra" data-i18n="dl.repo">GitHub 仓库</a>
@@ -318,7 +321,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <span class="live"><a href="https://openrig-host.github.io/fanfare/" data-i18n="foot.live">免费舞台宿主 Fanfare Live 的一部分</a></span>
+    <span class="live"><a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">免费舞台宿主 Fanfare Live 的一部分</span></a></span>
     <span data-i18n="foot.copy">Quadra 是 Fanfare 的项目。基于 GNU GPL v3 的自由开源软件。</span>
     <a href="manual.html" data-i18n="foot.manual">阅读手册</a>
   </div>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Quadra Handleiding - Installatie, onboarding, automatisering en de vijf instrumenten</title>
-<meta name="description" content="De officiële Quadra-handleiding: installatie (VST3 / AU / Standalone), onboarding bij de eerste start en de rondleiding, de instrumentenschakelaar en alle 23 DAW-automatiseringsparameters, de gedeelde Sound Library en een hoofdstuk voor elk van de vijf instrumenten." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Quadra Handleiding - 4-slot Multi-workstation, Aux FX-racks, Master EQ en de vijf engines</title>
+<meta name="description" content="De officiële Quadra-handleiding: installatie (VST3 / AU / Standalone), 4-slot Multi-workstation (MIXER, FX, STACK), 3 modulaire Aux FX-racks, 10-bands Master Graphic EQ met FFT RTA, Out A-D multi-out, de gedeelde Sound Library en een hoofdstuk voor elk van de vijf engines." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-nl.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Quadra home</a>
       <a href="manual.html" data-i18n="nav.manual">Handleiding</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Installatie</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Onboarding &amp; rondleiding</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Instrumentenschakelaar &amp; DAW-automatisering</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. 4-slot Multi-workstation, Aux FX &amp; Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Gedeelde Sound Library &amp; Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Quadra SF2/SFZ-workstation</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (4-parts SF2/SFZ)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. B3-toonwielorgel</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Poloshirt FM synth</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">Rondleiding met 7 stops</h3>
   <p data-i18n="ch2.tour.b">Aan het einde van de onboarding (of altijd via de Tour-knop in de footer) stelt een interactieve spotlight-tour de plugin voor. Gebruik de pijltjestoetsen of de Terug- / Volgende-knoppen; Esc sluit hem.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Stop 1: de 5-in-1 instrumentenschakelbalk</li>
-    <li data-i18n="ch2.tour.s2">Stop 2: de frontplate van het Quadra SF2/SFZ-workstation</li>
+    <li data-i18n="ch2.tour.s1">Stop 1: de 4-slot [1][2][3][4] | [MULTI]-bovenbalk &amp; uniforme SOUNDS-browser</li>
+    <li data-i18n="ch2.tour.s2">Stop 2: de frontplate van Tapedeck 4-parts SF2/SFZ</li>
     <li data-i18n="ch2.tour.s3">Stop 3: de B3-toonwielorgel en de Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Stop 4: de Rhodes &amp; Wurlitzer e-piano</li>
     <li data-i18n="ch2.tour.s5">Stop 5: de Poloshirt 6-op FM-synth</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Instrumentenschakelaar &amp; DAW-automatisering</span></h2>
-  <p data-i18n="ch3.intro">De bovenbalk van de editor schakelt tussen de vijf instrumenten. Dezelfde schakelaar is voor je DAW beschikbaar als de parameter Instrument, zodat je engine-wissels vanaf een track kunt automatiseren.</p>
-  <p data-i18n="ch3.switch">Bij het wisselen van instrument wordt de vorige engine netjes gedempt - noten blijven nooit hangen. Elk instrument behoudt zijn eigen status en de volledige pluginstatus wordt met je project opgeslagen.</p>
-  <p data-i18n="ch3.params">Quadra biedt 23 door de host automatiseerbare parameters. De parameternamen hieronder zijn de letterlijke namen die je DAW toont.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. 4-slot Multi-workstation, Aux FX &amp; Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Quadra opent direct in de MULTI-werkruimte (SOUNDS, MIXER, FX, STACK). Blader door 700+ sounds van alle vijf engines in SOUNDS en laad met één klik een preset in Slots 1-4, of schakel direct naar de boutique-frontplate van een slot via de smalle bovenbalk.</p>
+  <p data-i18n="ch3.switch">Alle vier slots draaien gelijktijdig met lock-free MIDI-routing, Sust/Mod/CC-filters per slot, stuck-note-bescherming bij mute-/splitwissels, 3 modulaire 4-slot Aux FX-racks en een live 10-bands Master Graphic EQ + RTA op Out A.</p>
+  <p data-i18n="ch3.params">Quadra stelt per slot Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), Aux 1-3 sends, Aux Return/Bypass en Master-regelingen rechtstreeks beschikbaar aan je DAW.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">De gedeelde Sound Library-browser.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Omdat de opslag gedeeld wordt, veroorzaakt het installeren van Quadra naast Fanfare Live nooit een tweede ~2 GB-download: packs, onboarding-status en de soundLibraryRoot-mapkeuze worden in beide apps onthouden.</p>
-  <p data-i18n="ch4.p2">De library-browser in de Quadra SF2/SFZ-engine leest dezelfde catalogus en geïnstalleerde packs als de stage-host, inclusief gebruikerspatches en de optionele vintage Roland S-Series disk-browser.</p>
+  <p data-i18n="ch4.p2">De library-browser in Tapedeck leest dezelfde catalogus en geïnstalleerde packs als de stage-host, inclusief gebruikerspatches en de optionele vintage Roland S-Series disk-browser.</p>
   <p data-i18n="ch4.p3">Interfacetaal, thema en UI-instellingen worden ook gedeeld (ui_settings.json), en de 23 interfacetaalcatalogi worden bij de eerste opening van de editor in de gedeelde i18n-map gezet.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Nieuw in dit ecosysteem? Fanfare Live is de gratis stage-host waar deze instrumenten vandaan komen.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Quadra SF2/SFZ-workstation</span></h2>
-  <p data-i18n="ch5.intro">De Quadra SF2/SFZ-engine is een 4-parts multitimbraal SoundFont-workstation, geïnspireerd op klassieke gigracks: bouw 4-laags stacks, toetsenbordsplits en aanslaggeschakelde combinaties zonder plugin van derden.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (4-parts SF2/SFZ)</span></h2>
+  <p data-i18n="ch5.intro">Tapedeck is een 4-parts multitimbrale SF2/SFZ-engine, geïnspireerd op klassieke gigracks: bouw 4-laags stacks, toetsenbordsplits en velocity-geschakelde combinaties zonder plugin van derden.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Quadra SF2/SFZ-workstation performance-weergave" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: vier part-vakken met scopes, meters en presetbalken.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Tapedeck 4-parts SF2/SFZ performance-weergave" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: vier tapedecks met scopes, meters en presetbalken.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Performance-weergave: een 4-vaks hardware-rack (parts A-D) met live scopes, VU-meters, presetbalken en volume, tune en power per part.</li>
-    <li data-i18n="ch5.b2">Edit-weergave: alle vier parts in een 2x2-raster met versleepbare ADSR-envelopgrafieken, filter-cutoff/resonantie en klik-om-te-typen stemming.</li>
-    <li data-i18n="ch5.b3">Niet-modaal key-range-learn: klik op L: of H: bij een part en speel een toets om splitpunten in te stellen; velocity-curve (LIN / SOFT / HARD / FIX) en gevoeligheid per part.</li>
+    <li data-i18n="ch5.b1">Performance-weergave: een 4-decks hardware-rack (Decks A-D) met live scopes, VU-meters, presetbalken en volume, tune en power per deck.</li>
+    <li data-i18n="ch5.b2">Edit-weergave: alle vier decks in een 2x2-raster met versleepbare ADSR-envelopgrafieken, filter-cutoff/resonantie en klik-om-te-typen stemming.</li>
+    <li data-i18n="ch5.b3">Niet-modaal key-range-learn: klik op L: of H: bij een deck en speel een toets om splitpunten in te stellen; velocity-curve (LIN / SOFT / HARD / FIX) en gevoeligheid per deck.</li>
     <li data-i18n="ch5.b4">Gedeelde studio-FX: mod-FX (OFF / suitcase tremolo / dual-rotor Leslie 122), Juno-chorus, stereodelay, LushReverb en een sweepbare 3-bands EQ met versleepbare curveknopen.</li>
     <li data-i18n="ch5.b5">Ingebouwde Sound Library-browser met de gratis, commercieel veilige starterpacks, gegroepeerde presetkiezer en gebruikerspatch-lade.</li>
     <li data-i18n="ch5.b6">Sleep je eigen .sf2- / .sfz-bestanden rechtstreeks op de frontplate.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Quadra SF2/SFZ edit-weergave met vier parts in een raster" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Edit-weergave (2x2-raster).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Tapedeck edit-weergave met vier tapedecks in een raster" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Edit-weergave (2x2 quad-raster).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. B3-toonwielorgel</span></h2>
-  <p data-i18n="ch6.intro">De B3-engine modelleert een complete toonwielorgel-signaalketen in een console van notenhout en geborsteld brons - geen externe plugins nodig.</p>
+  <p data-i18n="ch6.intro">De B3-engine modelleert een complete toonwielorgel-signaalketen in een console van notenhout en geborsteld brons - geleverd met afgestemde presets waaronder Crowded Home, Basic Ballad en Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="B3-toonwielorgelconsole" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: drawbars, scanner en dual-rotor Leslie-bediening.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">91-toonwielgenerator met authentieke tandwielverhoudingen, key click, generator-overspraak (LEAK) en klassieke harmonische percussie.</li>
+    <li data-i18n="ch6.b1">91-toonwielgenerator met authentieke tandwielverhoudingen, key click, generator-overspraak (LEAK), standaard +12 op het bovenmanuaal en klassieke harmonische percussie.</li>
     <li data-i18n="ch6.b2">LC-scanner-vibrato / -chorus (V1-V3, C1-C3) met warble-diepteregeling.</li>
-    <li data-i18n="ch6.b3">AO-28-buizenvoorversterker met drive, tone en swell-expressie (CC 11).</li>
-    <li data-i18n="ch6.b4">Dubbele asynchrone Leslie 122 / 147 / 760-kasten, open of gesloten, met slow/fast-tuimelschakelaar en rem.</li>
+    <li data-i18n="ch6.b3">4 selecteerbare 4x-overgesamplede ADAA-buizenoverdrivecircuits (122 Tube, 147 Grind, Lord Stack, Warm Iron), full-sweep Tone met upper-mid presence-bite en swell-expressie (CC 11).</li>
+    <li data-i18n="ch6.b4">Leslie 122 / 147 / 760-kasten (Open of Closed achterkant) met 360-graden roterende ruimteweerkaatsingen, slow/fast-tuimelschakelaar en rem.</li>
     <li data-i18n="ch6.b5">Optionele omgekeerde registratietoetsen (P-KEYS) die het onderste octaaf veranderen in programmeerbare drawbar-registraties.</li>
     <li data-i18n="ch6.b6">Studio-FX aan boord: voicing-curve, wood room-reverb, 3-bands EQ, compressie en ping-pong-delay.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Terug naar boven</a>
     <a href="index.html" data-i18n="m.foot.home">Quadra homepagina</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Onderdeel van Fanfare Live - de gratis stage-host</span></a>
     <span data-i18n="m.foot.license">Quadra is gratis open-source-software onder de GNU GPL v3. Instrumenthoofdstukken aangepast uit de Fanfare Live-handleiding.</span>
   </div>
 </footer>

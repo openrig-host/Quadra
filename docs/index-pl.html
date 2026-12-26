@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.title">Quadra - Darmowa wtyczka instrumentów 5-in-1 (VST3 / AU / Standalone)</title>
-<meta name="description" content="Quadra od Fanfare to darmowa, wolna od DRM wtyczka instrumentów na licencji GPL v3 dla Windows i macOS: pięć prawdziwych boutique instrumentów (stacja robocza SF2/SFZ, B3 Organ, Electric Piano, 6-op FM, virtual analog) w jednej wtyczce VST3 / AU / Standalone z 23 parametrami automatyzowalnymi przez hosta, 24 językami interfejsu i darmową, komercyjnie bezpieczną biblioteką Sound Library o pojemności ~2 GB." data-i18n-content="meta.desc">
+<title data-i18n="meta.title">Quadra - Darmowa stacja robocza multi-instrumentów z 4 slotami (VST3 / AU / Standalone)</title>
+<meta name="description" content="Quadra od Fanfare to darmowa, wolna od DRM, objęta licencją GPL v3 stacja robocza multi-instrumentów z 4 slotami dla Windows i macOS: łącz lub dziel dowolną mieszankę pięciu boutique instrumentów (Tapedeck SF2/SFZ, organy B3, pianino elektryczne, FM 6-op, virtual analog) z 3 modułowymi rackami Aux FX, 10-pasmowym Master EQ + RTA, wyjściami multi Out A-D, 24 językami interfejsu i darmową biblioteką Sound Library ~2 GB." data-i18n-content="meta.desc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/index-pl.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/index-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/index-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="#instruments" data-i18n="nav.instruments">Instrumenty</a>
       <a href="#features" data-i18n="nav.features">Funkcje</a>
@@ -87,21 +87,24 @@
 
 <section class="hero">
   <span class="badge" data-i18n="hero.badge">Za darmo · Bez DRM · GPL v3 · Windows &amp; macOS</span>
-  <h1><span class="q">Quadra</span></h1>
-  <p class="subtitle" data-i18n="hero.title">Pięć instrumentów. Jedna wtyczka.</p>
-  <p class="body" data-i18n="hero.subtitle">Quadra zamyka pięć prawdziwych boutique instrumentów Fanfare w jednej wtyczce gotowej do DAW - z prawdziwymi panelami w stylu sprzętowym, a nie generyczną siatką gałek.</p>
-  <p class="body" data-i18n="hero.body">4-częściowa stacja robocza SF2/SFZ, organy tonewheel B3 z podwójnym rotorowym Leslie 122, fizycznie modelowane pianina elektryczne Rhodes i Wurlitzer, syntezator FM z 6 operatorami i zgodnością DX7 SysEx oraz polisyntezator virtual analog z dwoma oscylatorami. Za darmo, bez DRM, GPL v3 - i zbudowany do automatyzacji z poziomu Twojego DAW.</p>
+  <div class="hero-brand-row">
+    <img class="hero-logo" src="assets/img/quadra_icon.png" alt="Quadra logo">
+    <h1><span class="q">Quadra</span></h1>
+  </div>
+  <p class="subtitle" data-i18n="hero.title">Cztery sloty. Pięć silników. Jedna stacja robocza.</p>
+  <p class="body" data-i18n="hero.subtitle">Quadra zamyka pięć prawdziwych boutique instrumentów Fanfare w 4-slotowej multitimbralnej stacji roboczej - otwieranej bezpośrednio w ujednoliconą przeglądarkę 700+ brzmień, MIXER w stylu Omnisphere, podziały klawiatury STACK, 3 modułowe racki Aux FX i działający na żywo 10-pasmowy Master Graphic EQ.</p>
+  <p class="body" data-i18n="hero.body">Łącz lub dziel dowolną kombinację Tapedeck (SF2/SFZ z 4 partiami), organów B3 z 91 tonwheelami z 4 wybieralnymi obwodami przesteru lampowego i Leslie 122/147/760, fizycznie modelowanych pianin elektrycznych Rhodes i Wurlitzer, syntezatora FM z 6 operatorami i DX7 SysEx oraz polisyntezatora virtual analog z dwoma oscylatorami. Za darmo, bez DRM, GPL v3, z wyjściami multi Out A-D i pełnym przywoływaniem stanu DAW.</p>
   <div class="cta-row">
     <a class="btn primary" href="https://github.com/openrig-host/Quadra/releases" data-i18n="hero.ctaDownload">Pobierz Quadra</a>
     <a class="btn" href="manual.html" data-i18n="hero.ctaManual">Czytaj instrukcję</a>
   </div>
   <p class="formats" data-i18n="hero.formats">VST3 · AU (macOS) · Standalone z ASIO / WASAPI / CoreAudio</p>
-  <p class="paramnote" data-i18n="hero.paramNote">23 parametry automatyzowalne przez hosta · mostek MIDI CC · pełne przywoływanie stanu DAW</p>
+  <p class="paramnote" data-i18n="hero.paramNote">4 jednoczesne sloty · 3 modułowe racki Aux FX · wyjścia multi Out A-D · 10-pasmowy Master EQ + RTA</p>
 </section>
 
 <section id="instruments">
-  <h2><span class="anch">01</span><span data-i18n="inst.title">Pięć silników, jeden pasek przełączania</span></h2>
-  <p class="lede" data-i18n="inst.intro">Górny pasek przełącza między wszystkimi pięcioma instrumentami - albo automatyzuj parametr Instrument z poziomu swojego DAW. Przełączenie czysto wycisza poprzedni silnik, więc nuty nigdy nie zawisają. Każdy silnik renderuje przez swoje prawdziwe boutique UI Fanfare.</p>
+  <h2><span class="anch">01</span><span data-i18n="inst.title">Pięć silników, cztery jednoczesne sloty</span></h2>
+  <p class="lede" data-i18n="inst.intro">Otwiera się bezpośrednio w ujednoliconej przeglądarce SOUNDS, aby jednym kliknięciem załadować dowolny z 700+ presetów wszystkich pięciu silników do Slotów 1-4. Przełączaj między [1][2][3][4] a [MULTI] (SOUNDS, MIXER, FX, STACK) z smukłego górnego paska.</p>
 
   <div class="tabs" role="tablist">
     <button data-tab="sf2" aria-selected="true">Tapedeck</button>
@@ -114,14 +117,14 @@
   <div class="panel active" data-panel="sf2">
     <div class="inst-grid">
       <figure>
-        <img src="assets/img/quadra_perform_v2.jpg" alt="Widok performance stacji roboczej Quadra SF2/SFZ z czterema zatokami partii" data-i18n-alt="inst.sf2.alt">
-        <figcaption data-i18n="cap.sf2">Quadra SF2/SFZ - widok performance</figcaption>
+        <img src="assets/img/quadra_perform_v2.jpg" alt="Widok performance Tapedeck SF2/SFZ z 4 partiami i czterema deckami taśmowymi" data-i18n-alt="inst.sf2.alt">
+        <figcaption data-i18n="cap.sf2">Tapedeck - widok performance</figcaption>
       </figure>
       <div>
-        <p class="tagline" data-i18n="inst.sf2.tagline">4-częściowa stacja robocza SF2/SFZ</p>
-        <p class="desc" data-i18n="inst.sf2.desc">Łącz lub dziel do czterech partii SoundFont z obwiedniami, filtrami i strojeniem na partię, plus wspólne mod FX, chorus, delay, bujny pogłos i 3-pasmowy EQ. Przeciągnij i upuść własne pliki .sf2 / .sfz albo przeglądaj wbudowaną szufladę Sound Library.</p>
+        <p class="tagline" data-i18n="inst.sf2.tagline">Tapedeck: silnik SF2/SFZ z 4 partiami</p>
+        <p class="desc" data-i18n="inst.sf2.desc">Łącz lub dziel do czterech decków SoundFont z obwiedniami, filtrami i strojeniem na deck, plus wspólne mod FX, chorus, delay, Lush Reverb i 3-pasmowy EQ. Przeciągnij i upuść własne pliki .sf2 / .sfz albo przeglądaj wbudowaną szufladę Sound Library.</p>
         <ul class="feats">
-          <li data-i18n="inst.sf2.f1">4 partie z podziałami klawiatury, krzywymi velocity i poziomem / pan / wyciszeniem na partię</li>
+          <li data-i18n="inst.sf2.f1">4 decki taśmowe z podziałami klawiatury, krzywymi velocity i poziomem / pan / wyciszeniem na deck</li>
           <li data-i18n="inst.sf2.f2">Widoki Performance i Edit z przeciągalnymi wykresami obwiedni</li>
           <li data-i18n="inst.sf2.f3">Wspólne tremolo / Leslie 122, Juno chorus, stereo delay, LushReverb i 3-pasmowy EQ</li>
           <li data-i18n="inst.sf2.f4">Wbudowana przeglądarka biblioteki, patche użytkownika i ładowanie drag-and-drop</li>
@@ -144,13 +147,13 @@
         <figcaption data-i18n="cap.b3">B3 Organ - konsola tonewheel</figcaption>
       </figure>
       <div>
-        <p class="tagline" data-i18n="inst.b3.tagline">Organy tonewheel + podwójne rotorowe Leslie 122</p>
-        <p class="desc" data-i18n="inst.b3.desc">91-tonewheelowe organy drawbar w konsoli z orzechowego drewna i szczotkowanego brązu: key click, perkusja harmoniczna, vibrato/chorus skanera, przester lampowy i trzy modele kabin rotary (122 / 147 / 760) ze sterowaniem slow/fast i hamulcem.</p>
+        <p class="tagline" data-i18n="inst.b3.tagline">Organy tonewheel + przester lampowy z 4 obwodami + Leslie 122/147/760</p>
+        <p class="desc" data-i18n="inst.b3.desc">Organy drawbar z 91 tonwheelami w konsoli z orzechowego drewna i szczotkowanego brązu: key click, perkusja harmoniczna, vibrato/chorus skanera, 4 wybieralne obwody przesteru lampowego ADAA z oversamplingiem 4x (122 Tube, 147 Grind, Lord Stack, Warm Iron) oraz trzy kabiny rotary (122 / 147 / 760) z panelami tylnymi Open/Closed.</p>
         <ul class="feats">
-          <li data-i18n="inst.b3.f1">9 drawbarów z perkusją harmoniczną i key click</li>
-          <li data-i18n="inst.b3.f2">Vibrato / chorus skanera (V1-V3, C1-C3) z głębokością warble</li>
-          <li data-i18n="inst.b3.f3">Przester przedwzmacniacza lampowego AO-28 i ekspresja swell</li>
-          <li data-i18n="inst.b3.f4">Podwójne asynchroniczne Leslie 122 / 147 / 760, kabina otwarta lub zamknięta</li>
+          <li data-i18n="inst.b3.f1">9 drawbarów z perkusją harmoniczną, key click i domyślnym +12 na manuał górny</li>
+          <li data-i18n="inst.b3.f2">4 wybieralne obwody przesteru lampowego ADAA (122 Tube, 147 Grind, Lord Stack, Warm Iron) + Tone w pełnym zakresie</li>
+          <li data-i18n="inst.b3.f3">Vibrato / chorus skanera (V1-V3, C1-C3) i ekspresja swell</li>
+          <li data-i18n="inst.b3.f4">Kabiny Leslie 122 / 147 / 760 (Open lub Closed) z odbiciami pomieszczenia w 360 stopniach</li>
         </ul>
         <p class="dim" data-i18n="inst.listen">Posłuchaj:</p>
         <div class="track">
@@ -243,16 +246,16 @@
 </section>
 
 <section id="features">
-  <h2><span class="anch">02</span><span data-i18n="feat.title">Zbudowany dla DAW, nie tylko dla sceny</span></h2>
-  <p class="lede" data-i18n="feat.intro">Każda część Quadra jest zaprojektowana do sterowania z hosta: parametry automatyzowalne, czyste przełączanie silników i pełne przywoływanie stanu.</p>
+  <h2><span class="anch">02</span><span data-i18n="feat.title">Zbudowany jako prawdziwa stacja robocza multi z 4 slotami</span></h2>
+  <p class="lede" data-i18n="feat.intro">Wszystko, czego potrzebujesz do podziałów na żywo, warstwowych rigów i multitimbralnych szablonów DAW w jednej wtyczce bez DRM.</p>
   <div class="grid">
-    <div class="card"><h3 data-i18n="feat.p1.t">23 parametry automatyzowalne przez hosta</h3><p data-i18n="feat.p1.b">Selektor instrumentu, głośność master, poziom / pan / wyciszenie partii 1-4, głębokość i szybkość mod FX, miksy pogłosu i delayu, czas delayu i synchronizacja tempa oraz 3-pasmowy EQ - wszystko wystawione na ścieżki automatyzacji Twojego DAW.</p></div>
-    <div class="card"><h3 data-i18n="feat.p2.t">Mostek MIDI CC</h3><p data-i18n="feat.p2.b">Kontrolery sprzętowe mapują się bezpośrednio na silniki, więc Twój obecny zestaw klawiatur i suwaków nadal działa wewnątrz wtyczki.</p></div>
-    <div class="card"><h3 data-i18n="feat.p3.t">Beztrzaskowe przełączanie instrumentów</h3><p data-i18n="feat.p3.b">Przełączenie silnika czysto wycisza poprzedni, więc nuty nigdy nie zawisają, gdy zmieniasz instrument w trakcie występu lub przez automatyzację.</p></div>
-    <div class="card"><h3 data-i18n="feat.p4.t">ASIO, WASAPI i CoreAudio</h3><p data-i18n="feat.p4.b">Aplikacja standalone oferuje niskolatencyjne ASIO i WASAPI na Windows oraz CoreAudio na macOS; wewnątrz DAW urządzeniem audio zarządza Twój host.</p></div>
-    <div class="card"><h3 data-i18n="feat.p5.t">3-etapowy onboarding przy pierwszym uruchomieniu</h3><p data-i18n="feat.p5.b">Język, Audio i MIDI oraz darmowa biblioteka Sound Library - w 24 językach interfejsu, do ponownego otwarcia w każdej chwili przyciskiem Setup w stopce.</p></div>
-    <div class="card"><h3 data-i18n="feat.p6.t">Przewodnik z 7 przystankami</h3><p data-i18n="feat.p6.b">Interaktywny przewodnik spotlight prowadzi przez pasek przełączania, wszystkie pięć paneli i kontrolki stopki. Odtwórz go ponownie w każdej chwili przyciskiem Tour w stopce.</p></div>
-    <div class="card"><h3 data-i18n="feat.p7.t">Pełne przywoływanie stanu DAW</h3><p data-i18n="feat.p7.b">Projekty przywołują każdą partię, podział, pan, ustawienie FX i załadowaną ścieżkę SF2/SFZ - plus wszystkie 23 parametry hosta - dokładnie tak, jak je zostawiłeś.</p></div>
+    <div class="card"><h3 data-i18n="feat.p1.t">MIXER z 4 slotami + wyjścia multi Out A-D</h3><p data-i18n="feat.p1.b">Miksuj wszystkie cztery sloty z kalibrowanymi segmentowymi miernikami stereo dB, kanałem MIDI na slot (Omni lub 1-16), Mute/Solo, panem o stałej mocy, routingiem na szyny stereo Out A-D i 3 wysyłkami Aux FX.</p></div>
+    <div class="card"><h3 data-i18n="feat.p2.t">Podziały STACK + filtry MIDI na slot</h3><p data-i18n="feat.p2.b">Przeciągaj strefy klawiszy na linijce klawiatury C-2..G8, przechwytuj punkty podziału przez Learn Low / Learn High, transponuj o +/-24 st i bramkuj Sustain, Mod Wheel i CC na slot (przypisane drawbary B3 automatycznie je przebijają).</p></div>
+    <div class="card"><h3 data-i18n="feat.p3.t">3 modułowe racki Aux FX na 4 sloty</h3><p data-i18n="feat.p3.b">Łącz w łańcuchy do czterech modułów studyjnych na rack Aux (3-Band EQ, Juno Chorus, Ping-Pong Delay, Lush Reverb, Bus Comp, Tube Drive) i zapisuj łańcuchy .quadra-fx.json wielokrotnego użytku.</p></div>
+    <div class="card"><h3 data-i18n="feat.p4.t">10-pasmowy Master EQ + FFT RTA na żywo</h3><p data-i18n="feat.p4.b">Kształtuj Out A przeciąganym 10-pasmowym Graphic EQ Fanfare (Curve Link, Q na pasmo, widmo RTA POST na żywo), a za nim transparentny limiter brickwall -0.3 dBFS.</p></div>
+    <div class="card"><h3 data-i18n="feat.p5.t">ASIO, WASAPI i CoreAudio</h3><p data-i18n="feat.p5.b">Aplikacja standalone oferuje niskolatencyjne ASIO i WASAPI na Windows oraz CoreAudio na macOS; wewnątrz DAW urządzeniem audio i szynami multi-out zarządza Twój host.</p></div>
+    <div class="card"><h3 data-i18n="feat.p6.t">MIDI Learn prawym przyciskiem + 24 języki</h3><p data-i18n="feat.p6.b">Kliknij prawym przyciskiem dowolny drawbar lub gałkę syntezatora, aby nauczyć kontrolery sprzętowe MIDI, i przełączaj na żywo między 24 dołączonymi językami interfejsu ze stopki.</p></div>
+    <div class="card"><h3 data-i18n="feat.p7.t">Pełne przywoływanie stanu Multi v2 i DAW</h3><p data-i18n="feat.p7.b">Projekty i presety Multi .quadra.json przywołują wszystkie 4 sloty, podziały, filtry MIDI, łańcuchy Aux FX, 10-pasmowy Master EQ i załadowane ścieżki Tapedeck - z automatyczną migracją z v1.</p></div>
     <div class="card"><h3 data-i18n="feat.p8.t">Za darmo, bez DRM, GPL v3</h3><p data-i18n="feat.p8.b">Bez serwerów licencji, bez dongli, bez wersji próbnych. Quadra to darmowe oprogramowanie open-source na licencji GNU GPL v3.</p></div>
   </div>
 </section>
@@ -288,7 +291,7 @@
 <section id="library">
   <h2><span class="anch">04</span><span data-i18n="lib.title">Darmowa biblioteka Sound Library ~2 GB - pobierz ją raz</span></h2>
   <div class="callout">
-    <p data-i18n="lib.p1">Silnik Quadra SF2/SFZ jest dostarczany z wbudowaną przeglądarką darmowej, komercyjnie bezpiecznej biblioteki sampli. Onboarding przy pierwszym uruchomieniu oferuje dwa pakiety startowe, pobierane w tle z postępem na żywo, weryfikacją SHA-256, wznawianiem i anulowaniem:</p>
+    <p data-i18n="lib.p1">Silnik Tapedeck jest dostarczany z wbudowaną przeglądarką darmowej, komercyjnie bezpiecznej biblioteki sampli. Onboarding przy pierwszym uruchomieniu oferuje dwa pakiety startowe, pobierane w tle z postępem na żywo, weryfikacją SHA-256, wznawianiem i anulowaniem:</p>
     <div class="pack">
       <div class="pname">Fanfare Core v1.0</div>
       <div class="pdesc" data-i18n="lib.pack1desc">Fanfare Core v1.0 (~922 MB) - fortepian Chateau Grand, 6-warstwowy Salamander C5, stage keys, organy, banki GM i perkusja.</div>
@@ -318,7 +321,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <span class="live"><a href="https://openrig-host.github.io/fanfare/" data-i18n="foot.live">Część Fanfare Live - darmowego hosta scenicznego</a></span>
+    <span class="live"><a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Część Fanfare Live - darmowego hosta scenicznego</span></a></span>
     <span data-i18n="foot.copy">Quadra to projekt Fanfare. Darmowe oprogramowanie open-source na licencji GNU GPL v3.</span>
     <a href="manual.html" data-i18n="foot.manual">Czytaj instrukcję</a>
   </div>

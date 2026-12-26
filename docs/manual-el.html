@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="meta.mtitle">Εγχειρίδιο Quadra - Εγκατάσταση, Αρχική ρύθμιση, Αυτοματισμός και τα Πέντε Όργανα</title>
-<meta name="description" content="Το επίσημο εγχειρίδιο του Quadra: εγκατάσταση (VST3 / AU / Standalone), αρχική ρύθμιση πρώτης εκκίνησης και η ξενάγηση, ο εναλλάκτης οργάνων και όλες οι 23 παράμετροι αυτοματισμού DAW, η κοινόχρηστη Βιβλιοθήκη Ήχου και ένα κεφάλαιο για κάθε ένα από τα πέντε όργανα." data-i18n-content="meta.mdesc">
+<title data-i18n="meta.mtitle">Εγχειρίδιο Quadra - Σταθμός εργασίας Multi 4 slot, ρακ Aux FX, Master EQ και οι πέντε μηχανές</title>
+<meta name="description" content="Το επίσημο εγχειρίδιο του Quadra: εγκατάσταση (VST3 / AU / Standalone), σταθμός εργασίας Multi 4 slot (MIXER, FX, STACK), 3 αρθρωτά ρακ Aux FX, Master Graphic EQ 10 ζωνών με FFT RTA, multi-out Out A-D, η κοινόχρηστη Βιβλιοθήκη Ήχου και ένα κεφάλαιο για καθεμία από τις πέντε μηχανές." data-i18n-content="meta.mdesc">
 <meta name="robots" content="index, follow">
 <!--ALT-START-->
 <link rel="canonical" href="https://openrig-host.github.io/Quadra/manual-el.html">
@@ -34,14 +34,14 @@
 <link rel="alternate" hreflang="vi" href="https://openrig-host.github.io/Quadra/manual-vi.html">
 <link rel="alternate" hreflang="zh" href="https://openrig-host.github.io/Quadra/manual-zh.html">
 <!--ALT-END-->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111419'/%3E%3Crect x='6' y='14' width='4' height='10' fill='%23d99b38'/%3E%3Crect x='13' y='8' width='4' height='16' fill='%23d99b38'/%3E%3Crect x='20' y='11' width='4' height='13' fill='%23d99b38'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/quadra_icon.png">
 <link rel="stylesheet" href="assets/css/quadra.css">
 </head>
 <body>
 
 <header class="site">
   <div class="wrap">
-    <a class="brand" href="index.html">Quadra <span class="sub">by Fanfare</span></a>
+    <a class="brand" href="index.html"><img class="brand-logo" src="assets/img/quadra_icon.png" alt="Quadra"><span>Quadra <span class="sub">by Fanfare</span></span></a>
     <nav class="main">
       <a href="index.html" data-i18n="m.nav.home">Αρχική Quadra</a>
       <a href="manual.html" data-i18n="nav.manual">Εγχειρίδιο</a>
@@ -86,9 +86,9 @@
   <ol>
     <li><a href="#ch1" data-i18n="m.ch1.title">1. Εγκατάσταση</a></li>
     <li><a href="#ch2" data-i18n="m.ch2.title">2. Αρχική ρύθμιση &amp; Ξενάγηση</a></li>
-    <li><a href="#ch3" data-i18n="m.ch3.title">3. Εναλλάκτης οργάνων &amp; Αυτοματισμός DAW</a></li>
+    <li><a href="#ch3" data-i18n="m.ch3.title">3. Σταθμός εργασίας Multi 4 slot, Aux FX &amp; Master EQ</a></li>
     <li><a href="#ch4" data-i18n="m.ch4.title">4. Κοινόχρηστη Βιβλιοθήκη Ήχου &amp; Fanfare Live</a></li>
-    <li><a href="#ch5" data-i18n="m.ch5.title">5. Σταθμός εργασίας Quadra SF2/SFZ</a></li>
+    <li><a href="#ch5" data-i18n="m.ch5.title">5. Tapedeck (SF2/SFZ 4 μερών)</a></li>
     <li><a href="#ch6" data-i18n="m.ch6.title">6. Όργανο B3 tonewheel</a></li>
     <li><a href="#ch7" data-i18n="m.ch7.title">7. Electric Piano</a></li>
     <li><a href="#ch8" data-i18n="m.ch8.title">8. Συνθέτης Poloshirt FM</a></li>
@@ -133,8 +133,8 @@
   <h3 data-i18n="ch2.tour.t">Ξενάγηση 7 στάσεων</h3>
   <p data-i18n="ch2.tour.b">Στο τέλος της αρχικής ρύθμισης (ή οποτεδήποτε μέσω του κουμπιού Ξενάγηση του υποσέλιδου) μια διαδραστική ξενάγηση με spotlight συστήνει το plugin. Χρησιμοποιήστε τα βέλη ή τα κουμπιά Πίσω / Επόμενο· το Esc την κλείνει.</p>
   <ol>
-    <li data-i18n="ch2.tour.s1">Στάση 1: η μπάρα εναλλαγής οργάνων 5-σε-1</li>
-    <li data-i18n="ch2.tour.s2">Στάση 2: η πρόσοψη του σταθμού εργασίας Quadra SF2/SFZ</li>
+    <li data-i18n="ch2.tour.s1">Στάση 1: η επάνω μπάρα 4 slot [1][2][3][4] | [MULTI] και ο ενιαίος browser SOUNDS</li>
+    <li data-i18n="ch2.tour.s2">Στάση 2: η πρόσοψη του Tapedeck (SF2/SFZ 4 μερών)</li>
     <li data-i18n="ch2.tour.s3">Στάση 3: το όργανο B3 tonewheel και το Leslie 122</li>
     <li data-i18n="ch2.tour.s4">Στάση 4: το ηλεκτρικό πιάνο Rhodes &amp; Wurlitzer</li>
     <li data-i18n="ch2.tour.s5">Στάση 5: το synth FM 6-op Poloshirt</li>
@@ -144,10 +144,10 @@
 </section>
 
 <section id="ch3">
-  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Εναλλάκτης οργάνων &amp; Αυτοματισμός DAW</span></h2>
-  <p data-i18n="ch3.intro">Η επάνω μπάρα του επεξεργαστή εναλλάσσει τα πέντε όργανα. Ο ίδιος διακόπτης εκτίθεται στο DAW σας ως η παράμετρος Instrument, ώστε να αυτοματοποιείτε αλλαγές μηχανής από ένα κομμάτι.</p>
-  <p data-i18n="ch3.switch">Η εναλλαγή οργάνων σιγά καθαρά την προηγούμενη μηχανή - οι νότες δεν κρέμονται ποτέ. Κάθε όργανο κρατά τη δική του κατάσταση και όλη η κατάσταση του plugin αποθηκεύεται με το project σας.</p>
-  <p data-i18n="ch3.params">Το Quadra εκθέτει 23 παραμέτρους με αυτοματισμό host. Τα ονόματα παραμέτρων παρακάτω είναι τα κυριολεκτικά ονόματα που εμφανίζει το DAW σας.</p>
+  <h2><span class="anch">03</span><span data-i18n="m.ch3.title">3. Σταθμός εργασίας Multi 4 slot, Aux FX &amp; Master EQ</span></h2>
+  <p data-i18n="ch3.intro">Το Quadra ανοίγει απευθείας στον χώρο εργασίας MULTI (SOUNDS, MIXER, FX, STACK). Περιηγηθείτε σε 700+ ήχους και των πέντε μηχανών στο SOUNDS και φορτώστε οποιαδήποτε προεπιλογή στα slot 1-4 με ένα κλικ, ή μεταβείτε απευθείας στην boutique πρόσοψη οποιουδήποτε slot από τη λεπτή επάνω μπάρα.</p>
+  <p data-i18n="ch3.switch">Και τα τέσσερα slot λειτουργούν ταυτόχρονα με δρομολόγηση MIDI χωρίς κλειδώματα, φίλτρα Sust/Mod/CC ανά slot, προστασία από κολλημένες νότες στις αλλαγές mute/split, 3 αρθρωτά ρακ Aux FX 4 slot και ένα live Master Graphic EQ 10 ζωνών + RTA στο Out A.</p>
+  <p data-i18n="ch3.params">Το Quadra εκθέτει απευθείας στο DAW σας τα εξής χειριστήρια ανά slot: Engine, Level, Pan, Mute, Solo, MIDI Channel, Transpose, Out Bus (Out A-D), send Aux 1-3, Aux Return/Bypass και Master.</p>
   <table class="params">
     <thead>
       <tr>
@@ -200,44 +200,44 @@
     <figcaption data-i18n="ch4.lib.cap">Ο κοινόχρηστος περιηγητής Βιβλιοθήκης Ήχου.</figcaption>
   </figure>
   <p data-i18n="ch4.p1">Επειδή ο αποθηκευτικός χώρος είναι κοινόχρηστος, η εγκατάσταση του Quadra δίπλα στο Fanfare Live δεν ενεργοποιεί ποτέ δεύτερη λήψη ~2 GB: τα πακέτα, η κατάσταση αρχικής ρύθμισης και η επιλογή φακέλου soundLibraryRoot απομνημονεύονται και στις δύο εφαρμογές.</p>
-  <p data-i18n="ch4.p2">Ο περιηγητής βιβλιοθήκης μέσα στη μηχανή Quadra SF2/SFZ διαβάζει τον ίδιο κατάλογο και τα εγκατεστημένα πακέτα με το host σκηνής, συμπεριλαμβανομένων των πατς χρήστη και του προαιρετικού περιηγητή δίσκων vintage Roland S-Series.</p>
+  <p data-i18n="ch4.p2">Ο browser βιβλιοθήκης μέσα στο Tapedeck διαβάζει τον ίδιο κατάλογο και τα εγκατεστημένα πακέτα με το stage host, συμπεριλαμβανομένων των user patches και του προαιρετικού browser δίσκων vintage Roland S-Series.</p>
   <p data-i18n="ch4.p3">Η γλώσσα διεπαφής, το θέμα και οι ρυθμίσεις UI είναι επίσης κοινόχρηστα (ui_settings.json) και οι 23 κατάλογοι γλωσσών διεπαφής τοποθετούνται στον κοινόχρηστο φάκελο i18n κατά το πρώτο άνοιγμα του επεξεργαστή.</p>
   <p><a href="https://openrig-host.github.io/fanfare/" data-i18n="ch4.live">Νέοι στο οικοσύστημα; Το Fanfare Live είναι το δωρεάν host σκηνής από το οποίο προήλθαν αυτά τα όργανα.</a></p>
 </section>
 
 <section id="ch5">
-  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Σταθμός εργασίας Quadra SF2/SFZ</span></h2>
-  <p data-i18n="ch5.intro">Η μηχανή Quadra SF2/SFZ είναι ένας σταθμός εργασίας SoundFont 4 μερών με πολλαπλά ηχοχρώματα, εμπνευσμένος από κλασικά ρακ συναυλιών: χτίστε στοίβες 4 στρωμάτων, splits πληκτρολογίου και συνδυασμούς με εναλλαγή velocity χωρίς κανένα plugin τρίτων.</p>
+  <h2><span class="anch">05</span><span data-i18n="m.ch5.title">5. Tapedeck (SF2/SFZ 4 μερών)</span></h2>
+  <p data-i18n="ch5.intro">Το Tapedeck είναι μια μηχανή SF2/SFZ 4 μερών με πολλαπλά ηχοχρώματα, εμπνευσμένη από κλασικά ρακ συναυλιών: χτίστε στοίβες 4 στρωμάτων, splits πληκτρολογίου και συνδυασμούς με εναλλαγή velocity χωρίς κανένα plugin τρίτων.</p>
   <figure>
-    <img src="assets/img/quadra_perform_v2.jpg" alt="Προβολή performance του σταθμού εργασίας Quadra SF2/SFZ" data-i18n-alt="ch5.alt">
-    <figcaption data-i18n="ch5.cap">Quadra SF2: τέσσερις θέσεις μερών με παλμογράφους, μετρητές και μπάρες προεπιλογών.</figcaption>
+    <img src="assets/img/quadra_perform_v2.jpg" alt="Προβολή performance του Tapedeck SF2/SFZ 4 μερών" data-i18n-alt="ch5.alt">
+    <figcaption data-i18n="ch5.cap">Tapedeck: τέσσερα deck με παλμογράφους, meters και μπάρες προεπιλογών.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch5.b1">Προβολή Performance: ένα ρακ hardware 4 θέσεων (Μέρη A-D) με ζωντανούς παλμογράφους, μετρητές VU, μπάρες προεπιλογών και ένταση, κούρδισμα και ισχύ ανά μέρος.</li>
-    <li data-i18n="ch5.b2">Προβολή Edit: και τα τέσσερα μέρη σε πλέγμα 2x2 με συρόμενα γραφήματα envelope ADSR, cutoff/resonance φίλτρου και κούρδισμα με κλικ-για-πληκτρολόγηση.</li>
-    <li data-i18n="ch5.b3">Μάθηση εύρους πλήκτρων χωρίς παράθυρα: κάντε κλικ στο L: ή H: ενός μέρους και παίξτε ένα πλήκτρο για να ορίσετε σημεία split· καμπύλη velocity (LIN / SOFT / HARD / FIX) και ευαισθησία ανά μέρος.</li>
+    <li data-i18n="ch5.b1">Προβολή performance: ένα ρακ hardware με 4 deck (Decks A-D) με ζωντανούς παλμογράφους, VU meters, μπάρες προεπιλογών και ένταση, tune και power ανά deck.</li>
+    <li data-i18n="ch5.b2">Προβολή edit: και τα τέσσερα deck σε πλέγμα 2x2 με συρόμενα γραφήματα envelope ADSR, cutoff/resonance φίλτρου και κούρδισμα με κλικ-για-πληκτρολόγηση.</li>
+    <li data-i18n="ch5.b3">Μάθηση εύρους πλήκτρων χωρίς modal παράθυρα: κάντε κλικ στο L: ή H: ενός deck και παίξτε ένα πλήκτρο για να ορίσετε σημεία split· καμπύλη velocity (LIN / SOFT / HARD / FIX) και ευαισθησία ανά deck.</li>
     <li data-i18n="ch5.b4">Κοινόχρηστα studio FX: mod FX (off / suitcase tremolo / Leslie 122 διπλού ρότορα), chorus Juno, stereo delay, LushReverb και EQ 3 ζωνών με σάρωση και συρόμενους κόμβους καμπύλης.</li>
     <li data-i18n="ch5.b5">Ενσωματωμένος περιηγητής Βιβλιοθήκης Ήχου με τα δωρεάν, εμπορικά ασφαλή πακέτα εκκίνησης, ομαδοποιημένο επιλογέα προεπιλογών και συρτάρι πατς χρήστη.</li>
     <li data-i18n="ch5.b6">Σύρετε και αφήστε τα δικά σας αρχεία .sf2 / .sfz απευθείας πάνω στην πρόσοψη.</li>
   </ul>
   <figure>
-    <img src="assets/img/quadra_edit_v2.jpg" alt="Προβολή edit του Quadra SF2/SFZ με τέσσερα μέρη σε πλέγμα" data-i18n-alt="ch5.edit.alt" loading="lazy">
-    <figcaption data-i18n="ch5.edit.cap">Quadra SF2/SFZ - Προβολή Edit (πλέγμα 2x2).</figcaption>
+    <img src="assets/img/quadra_edit_v2.jpg" alt="Προβολή edit του Tapedeck με τέσσερα deck σε πλέγμα" data-i18n-alt="ch5.edit.alt" loading="lazy">
+    <figcaption data-i18n="ch5.edit.cap">Tapedeck - Προβολή edit (πλέγμα quad 2x2).</figcaption>
   </figure>
 </section>
 
 <section id="ch6">
   <h2><span class="anch">06</span><span data-i18n="m.ch6.title">6. Όργανο B3 tonewheel</span></h2>
-  <p data-i18n="ch6.intro">Η μηχανή B3 μοντελοποιεί μια πλήρη αλυσίδα σήματος οργάνου tonewheel σε κονσόλα από καρυδιά και βουρτσισμένο μπρούντζο - χωρίς εξωτερικά plugins.</p>
+  <p data-i18n="ch6.intro">Η μηχανή B3 μοντελοποιεί μια πλήρη αλυσίδα σήματος οργάνου tonewheel σε κονσόλα από καρυδιά και βουρτσισμένο μπρούντζο - με κουρδισμένες προεπιλογές από το εργοστάσιο, όπως Crowded Home, Basic Ballad και Tastefully Heavy.</p>
   <figure>
     <img src="assets/img/fanfare_b3_organ.jpg" alt="Κονσόλα οργάνου B3 tonewheel" data-i18n-alt="ch6.alt" loading="lazy">
     <figcaption data-i18n="ch6.cap">B3 Organ: drawbars, σαρωτής και χειριστήρια Leslie διπλού ρότορα.</figcaption>
   </figure>
   <ul>
-    <li data-i18n="ch6.b1">Γεννήτρια 91 tonewheel με αυθεντικές αναλογίες γραναζιών, key click, διαφωνία γεννήτριας (LEAK) και κλασικά αρμονικά κρουστά.</li>
+    <li data-i18n="ch6.b1">Γεννήτρια 91 tonewheel με αυθεντικές αναλογίες γραναζιών, key click, διαφωνία γεννήτριας (LEAK), προεπιλογή +12 στο άνω manual και κλασικά αρμονικά κρουστά.</li>
     <li data-i18n="ch6.b2">Βιμπράτο / chorus σαρωτή LC (V1-V3, C1-C3) με έλεγχο βάθους warble.</li>
-    <li data-i18n="ch6.b3">Προενισχυτής λυχνίας AO-28 με drive, τόνο και έκφραση swell (CC 11).</li>
-    <li data-i18n="ch6.b4">Διπλές ασύγχρονες καμπίνες Leslie 122 / 147 / 760, ανοιχτές ή κλειστές, με μοχλό slow / fast και φρένο.</li>
+    <li data-i18n="ch6.b3">4 επιλέξιμα κυκλώματα overdrive λυχνίας ADAA με oversampling 4x (122 Tube, 147 Grind, Lord Stack, Warm Iron), Tone πλήρους διαδρομής με δάγκωμα παρουσίας στις άνω μεσαίες συχνότητες και έκφραση swell (CC 11).</li>
+    <li data-i18n="ch6.b4">Καμπίνες Leslie 122 / 147 / 760 (πίσω μέρος Open ή Closed) με περιστρεφόμενες ανακλάσεις χώρου 360 μοιρών, μοχλό slow/fast και φρένο.</li>
     <li data-i18n="ch6.b5">Προαιρετικά ανεστραμμένα πλήκτρα μνήμης (P-KEYS) που μετατρέπουν την κάτω οκτάβα σε προγραμματιζόμενες μνήμες drawbar.</li>
     <li data-i18n="ch6.b6">Ενσωματωμένα studio FX: καμπύλη voicing, reverb ξύλινου δωματίου, EQ 3 ζωνών, συμπίεση και ping-pong delay.</li>
   </ul>
@@ -300,6 +300,7 @@
   <div class="wrap">
     <a href="#ch1" data-i18n="m.foot.top">Επιστροφή στην κορυφή</a>
     <a href="index.html" data-i18n="m.foot.home">Αρχική σελίδα του Quadra</a>
+    <a class="fanfare-link" href="https://openrig-host.github.io/fanfare/"><img class="fanfare-logo" src="assets/img/fanfare_icon.png" alt="Fanfare"><span data-i18n="foot.live">Μέρος του Fanfare Live - του δωρεάν host σκηνής</span></a>
     <span data-i18n="m.foot.license">Το Quadra είναι δωρεάν λογισμικό ανοιχτού κώδικα υπό την GNU GPL v3. Τα κεφάλαια οργάνων προσαρμόστηκαν από το εγχειρίδιο του Fanfare Live.</span>
   </div>
 </footer>
