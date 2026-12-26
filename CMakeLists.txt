@@ -440,6 +440,10 @@ target_link_libraries(Quadra_vst3_load_test PRIVATE
     PUBLIC
     juce::juce_recommended_config_flags
 )
+if(APPLE)
+    set(QUADRA_VST3_TEST_ARG "$<TARGET_BUNDLE_DIR:FanfareQuadra_VST3>")
+else()
+    set(QUADRA_VST3_TEST_ARG "$<TARGET_FILE:FanfareQuadra_VST3>")
+endif()
 add_test(NAME Quadra_vst3_load_test
-         COMMAND Quadra_vst3_load_test
-                 "$<TARGET_FILE_DIR:FanfareQuadra_VST3>/Quadra.vst3")
+         COMMAND Quadra_vst3_load_test "${QUADRA_VST3_TEST_ARG}")
